@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "comment": "Use the Fluent UI v8 ThemeProvider from @fluentui/react instead of @fluentui/react-theme-provider, and remove the @uifabric/icons, @uifabric/react-hooks and @uifabric/utilities dependencies. Fluent UI v8 controls inside EnhancedThemeProvider and VariantThemeProvider now receive the provided theme, and AdaptiveCardHost follows the surrounding theme. Breaking: the renderer prop, the provider's CSS variables and the theme's generated tokens are removed, and useTheme/ThemeContext must be imported from this library instead of @fluentui/react-theme-provider.",
+      "type": "major",
+      "packageName": "@pnp/spfx-controls-react"
+    }
+  ],
+  "packageName": "@pnp/spfx-controls-react",
+  "email": "aleksei.terentiev@gmail.com"
+}

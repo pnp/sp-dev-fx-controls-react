@@ -1,12 +1,69 @@
-# Migrating to v4: PnPjs removal
+# Migrating to v4
 
-This guide describes the PnPjs-related changes on the v4 development branch. It does not imply that v4 has been released or cover every change from earlier controls versions. The branch requires SPFx 1.24.1 or later (below 2.0.0), React 18 and the supported Node 22 development toolchain.
+This guide describes the PnPjs and Microsoft Graph Toolkit removal and the Fluent UI theme and utility package changes on the v4 development branch. It does not imply that v4 has been released or cover every change from earlier controls versions. The branch requires SPFx 1.24.1 or later (below 2.0.0), React 18 and the supported Node 22 development toolchain.
 
 ## Dependencies
 
 The controls no longer require `@pnp/sp`, `@pnp/common` or `@pnp/odata`. Requests use SPFx HTTP clients. Do not install PnPjs solely for these controls. Applications that use PnPjs themselves may keep their own dependency at their chosen version.
 
 All controls remain available, including DynamicForm, ModernTaxonomyPicker and classic TaxonomyPicker. `@pnp/telemetry-js` is separate from PnPjs and remains unchanged, including its opt-out mechanism.
+
+The controls also no longer depend on `@fluentui/react-theme-provider`, `@uifabric/icons`, `@uifabric/react-hooks` or `@uifabric/utilities`. These packages only support React 17 and earlier. The controls use their Fluent UI v8 equivalents instead. If your code imports one of the removed packages without listing it in your own `package.json`, switch to the replacement:
+
+| Previous import | Replacement |
+| --- | --- |
+| `@fluentui/react-theme-provider` | See [Fluent UI theme provider](#fluent-ui-theme-provider) |
+| `@uifabric/icons` | `@fluentui/react/lib/Icons` |
+| `@uifabric/icons/lib/data/AllIconNames.json` | `@fluentui/font-icons-mdl2/lib/data/AllIconNames.json` |
+| `@uifabric/react-hooks` | `@fluentui/react-hooks` |
+| `@uifabric/utilities` | `@fluentui/react/lib/Utilities` |
+
+`IconPicker` offers the same icons as before.
+
+## Fluent UI theme provider
+
+`EnhancedThemeProvider`, `VariantThemeProvider` and the controls that read a theme now use the Fluent UI v8 `ThemeProvider` from `@fluentui/react`. Previously they used `@fluentui/react-theme-provider`, which has a separate theme context, so Fluent UI v8 controls inside `EnhancedThemeProvider` got the default theme instead of the provided one. They now get the provided theme, so **some controls may change color**.
+
+### Breaking changes
+
+- **`renderer` is removed** from the `EnhancedThemeProvider` and `VariantThemeProvider` props. The Fluent UI v8 provider always uses `merge-styles`. Delete the prop.
+- **`@fluentui/react-theme-provider` no longer shares a theme with this library.** Its `useTheme` and `ThemeContext` do not see the theme from our providers, and our controls do not see the theme from its `ThemeProvider`. Replace its imports as shown below.
+- **The provider no longer adds CSS variables** such as `--color-body-background`, `--color-brand-background` or `--body-fontFamily` to its root element, and the theme has no generated `tokens`. Read `palette`, `semanticColors` and `fonts` from the theme instead.
+- **`AdaptiveCardHost` now uses the theme of a surrounding provider** when its `theme` property is not set and its theme type is SharePoint. This was always the documented behavior, but it did not work with `EnhancedThemeProvider`. The card is redrawn when that theme changes, which clears unsaved input values. Set the `theme` property to keep a specific theme.
+
+### Reading the theme
+
+Import `useTheme` and `ThemeContext` from this library:
+
+```tsx
+// Before
+import { useTheme, ThemeContext } from "@fluentui/react-theme-provider";
+
+// After
+import { useTheme, ThemeContext } from "@pnp/spfx-controls-react/lib/EnhancedThemeProvider";
+```
+
+Avoid importing them from `@fluentui/react` for this purpose. This library pins `@fluentui/react` 8.106.4 and SPFx 1.24 requires 8.125.0 or later, so a project normally has two copies, each with its own `ThemeContext`. Inside our providers:
+
+| What you use | Theme it gets |
+| --- | --- |
+| `useTheme` or `ThemeContext` from this library | The theme from our provider |
+| Fluent UI v8 controls from your copy of `@fluentui/react` | The theme from our provider |
+| `useTheme` from your copy of `@fluentui/react` | The theme from our provider, unless a `ThemeProvider` from your copy is also an ancestor. Then it gets that provider's theme, even if ours is closer |
+| `ThemeContext` from your copy of `@fluentui/react` | `undefined`, or the theme of a `ThemeProvider` from your copy |
+
+This relies on both copies sharing one `@fluentui/utilities` package, which is what npm installs by default.
+
+To theme this library's controls, wrap them in `EnhancedThemeProvider` or `VariantThemeProvider`. With a `ThemeProvider` from a different copy of `@fluentui/react`, `Placeholder` and `TreeView` use the page's default theme unless you set their `theme` property.
+
+## Microsoft Graph Toolkit
+
+The controls no longer depend on `@microsoft/mgt-react` and `@microsoft/mgt-spfx`, because the Microsoft Graph Toolkit is retired. Only `MyTeams` used them, and its properties have not changed.
+
+- **The `mgt-spfx` solution package is no longer needed** in the tenant app catalog for this library. Before you remove it, check that no other solution uses it.
+- **`MyTeams` no longer sets the toolkit's global provider.** If your code uses toolkit components and relied on `MyTeams` for this, add the toolkit packages to your own `package.json` and set the provider yourself.
+- **`MyTeams` needs fewer permissions.** It uses `Presence.Read.All` for presence and `User.ReadBasic.All` for person cards. Both are optional. See [MyTeams permissions](../controls/MyTeams.md#msgraph-permissions-required).
+- **`MyTeams` looks slightly different.** Members are shown with Fluent UI v8 avatars. With `enablePersonCardInteraction`, the SharePoint person card opens instead of the toolkit's card.
 
 ## Public type imports
 

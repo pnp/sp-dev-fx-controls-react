@@ -20,8 +20,6 @@ import { useGraphUserAPI } from '../hooks/useGraphUserAPI';
 import { IUserInfo } from '../models/IUserInfo';
 import { useUserCardStyles } from './useUserCardStyles';
 
-/* import { MgtTemplateProps, Person } from "@microsoft/mgt-react";
-import { Caption1, Caption1Strong } from "@fluentui/react-components"; */
 export interface IuserCardProps {
   userId?: string;
   showOverCard?: boolean;

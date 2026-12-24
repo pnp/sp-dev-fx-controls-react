@@ -7,7 +7,6 @@ import { Customizer } from '@fluentui/react/lib/Utilities';
 import * as React from 'react';
 import { IMyTeamsProps } from './IMyTeamsProps';
 import { getMyTeamsStyles } from './MyTeamsStyles';
-import { Providers, SharePointProvider } from '@microsoft/mgt-spfx';
 import { Team } from '../MyTeams/components/Team';
 import { ITeam } from '.././MyTeams/components/Team';
 import { useTeams } from './../../hooks';
@@ -41,13 +40,6 @@ export const MyTeams: React.FunctionComponent<IMyTeamsProps> = (
     enablePersonCardInteraction,
   } = props;
   const [state, dispatch] = React.useReducer(myTeamsReducer, initialState);
-
-  Providers.globalProvider = React.useMemo(() => {
-    if (!Providers.globalProvider) {
-      return new SharePointProvider(webPartContext);
-    }
-    return;
-  }, [props.webPartContext]);
 
   const { getMyTeams } = useTeams(webPartContext.serviceScope);
 

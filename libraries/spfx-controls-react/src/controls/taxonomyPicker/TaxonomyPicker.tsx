@@ -18,7 +18,7 @@ import { sortBy, cloneDeep, isEqual } from '@microsoft/sp-lodash-subset';
 import uniqBy from 'lodash/uniqBy';
 import TermParent from './TermParent';
 import FieldErrorMessage from '../errorMessage/ErrorMessage';
-import { initializeIcons } from '@uifabric/icons';
+import { initializeIcons } from '@fluentui/react/lib/Icons';
 import * as telemetry from '../../common/telemetry';
 import { EmptyGuid } from '../../common/Constants';
 import { Autofill } from '@fluentui/react/lib/Autofill';

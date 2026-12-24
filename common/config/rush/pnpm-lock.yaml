@@ -146,6 +146,9 @@ importers:
       '@emotion/css':
         specifier: ^11.13.4
         version: 11.13.5
+      '@fluentui/font-icons-mdl2':
+        specifier: ^8.5.12
+        version: 8.5.75(@types/react@18.2.79)(react@18.3.1)
       '@fluentui/merge-styles':
         specifier: 8.5.12
         version: 8.5.12
@@ -182,9 +185,6 @@ importers:
       '@fluentui/react-text':
         specifier: 9.4.26
         version: 9.4.26(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@fluentui/react-theme-provider':
-        specifier: ^0.19.16
-        version: 0.19.16(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
       '@fluentui/scheme-utilities':
         specifier: ^8.2.12
         version: 8.3.74(@types/react@18.2.79)(react@18.3.1)
@@ -206,27 +206,15 @@ importers:
       '@microsoft/decorators':
         specifier: 1.24.1
         version: 1.24.1
-      '@microsoft/mgt-react':
-        specifier: 3.1.3
-        version: 3.1.3(react-dom@18.3.1)(react@18.3.1)
-      '@microsoft/mgt-spfx':
-        specifier: 3.1.3
-        version: 3.1.3
+      '@microsoft/microsoft-graph-types':
+        specifier: ^2.1.0
+        version: 2.43.1
       '@monaco-editor/loader':
         specifier: ^1.3.1
         version: 1.7.0
       '@pnp/telemetry-js':
         specifier: 2.0.0
         version: 2.0.0
-      '@uifabric/icons':
-        specifier: 7.9.5
-        version: 7.9.5(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@uifabric/react-hooks':
-        specifier: 7.16.4
-        version: 7.16.4(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@uifabric/utilities':
-        specifier: 7.38.2
-        version: 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
       adaptive-expressions:
         specifier: 4.22.3
         version: 4.22.3
@@ -318,9 +306,6 @@ importers:
       '@microsoft/eslint-plugin-spfx':
         specifier: 1.24.1
         version: 1.24.1(eslint@9.37.0)(typescript@5.8.3)
-      '@microsoft/microsoft-graph-types':
-        specifier: ^2.1.0
-        version: 2.43.1
       '@microsoft/sp-adaptive-card-extension-base':
         specifier: 1.24.1
         version: 1.24.1(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)(scheduler@0.20.2)
@@ -1792,24 +1777,6 @@ packages:
       - react-dom
       - scheduler
 
-  /@fluentui/react-compose@0.19.24(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-mQOUENTJrXc+b7bVwcnfcb1Aaps=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      react: 18.3.1
-    dependencies:
-      '@types/classnames': 2.3.4
-      '@types/react': 18.2.79
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      classnames: 2.5.1
-      react: 18.3.1
-      tslib: 1.14.1
-    transitivePeerDependencies:
-      - '@types/react-dom'
-      - react-dom
-    dev: false
-
   /@fluentui/react-context-selector@9.2.20(@types/react@18.2.79)(react@18.3.1)(scheduler@0.20.2):
     resolution: {integrity: sha512-7AcVVBYIedph3S5yNLhwBQUO5yYE8shfroAt8b7Z0pkLqrWaFulUC7Ysi6mkzPhKgnKRrrNZkZfrZ9kWkLWzQg==}
     peerDependencies:
@@ -2750,18 +2717,6 @@ packages:
       '@types/react': 18.2.79
       react: 18.3.1
 
-  /@fluentui/react-stylesheets@0.2.9(@types/react@18.2.79)(react@18.3.1):
-    resolution: {integrity: sha1-ZRDrNgYU6k9wk34Y4cHoNMu1Lfs=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      react: 18.3.1
-    dependencies:
-      '@types/react': 18.2.79
-      '@uifabric/set-version': 7.0.24
-      react: 18.3.1
-      tslib: 1.14.1
-    dev: false
-
   /@fluentui/react-swatch-picker@9.6.2(@types/react@18.2.79)(react@18.3.1)(scheduler@0.20.2):
     resolution: {integrity: sha512-ytqquh7zHpFvv90wpMTDPPo6nlN4mG4htw08Ykz3Ns2D8WAdXl0dkq8k3gCzqDWBGjjqvoPnQkMu7H6nAkkA5w==}
     peerDependencies:
@@ -3025,29 +2980,6 @@ packages:
     transitivePeerDependencies:
       - scheduler
 
-  /@fluentui/react-theme-provider@0.19.16(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-saNUUPcjW76jweh7MC27LpTMiZs=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      react: 18.3.1
-    dependencies:
-      '@fluentui/react-compose': 0.19.24(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@fluentui/react-stylesheets': 0.2.9(@types/react@18.2.79)(react@18.3.1)
-      '@fluentui/react-window-provider': 1.0.6(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@fluentui/theme': 1.7.13(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@types/react': 18.2.79
-      '@uifabric/merge-styles': 7.20.2
-      '@uifabric/react-hooks': 7.16.4(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      classnames: 2.5.1
-      react: 18.3.1
-      tslib: 1.14.1
-    transitivePeerDependencies:
-      - '@types/react-dom'
-      - react-dom
-    dev: false
-
   /@fluentui/react-theme@9.2.2:
     resolution: {integrity: sha1-XJwhq80rSQc6sl9zb0HDhs/84KQ=}
     dependencies:
@@ -3197,22 +3129,6 @@ packages:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
-  /@fluentui/react-window-provider@1.0.6(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-pJ2u7MeQMvhJsykHJr86quMrUP0=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': '>=16.8.0 <18.0.0'
-      react: 18.3.1
-      react-dom: 18.3.1
-    dependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': 18.2.25
-      '@uifabric/set-version': 7.0.24
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-      tslib: 1.14.1
-    dev: false
-
   /@fluentui/react-window-provider@2.3.2(@types/react@18.2.79)(react@18.3.1):
     resolution: {integrity: sha1-tID99NqGAYF9hGl3Xk8xjCXov1M=}
     peerDependencies:
@@ -3322,24 +3238,6 @@ packages:
       lodash: 4.17.23
     dev: false
 
-  /@fluentui/theme@1.7.13(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-+KbuTiU8E7THtsveUarTDWORAoE=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': '>=16.8.0 <18.0.0'
-      react: 18.3.1
-      react-dom: 18.3.1
-    dependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': 18.2.25
-      '@uifabric/merge-styles': 7.20.2
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-      tslib: 1.14.1
-    dev: false
-
   /@fluentui/theme@2.7.3(@types/react@18.2.79)(react@18.3.1):
     resolution: {integrity: sha512-DrzVYJS8gIxMsbZ8CI/hFQu4LcDsPyVag5McKCytrrvRLBAskD4bRdkTlyljhK2jUEDCsVMl9KWxnqsqy7SVHw==}
     peerDependencies:
@@ -3371,16 +3269,6 @@ packages:
       '@types/react': 18.2.79
       react: 18.3.1
       tslib: 2.3.1
-
-  /@fluentui/web-components@2.6.1:
-    resolution: {integrity: sha1-Sch3bRC7JWBeuyOf7o88euxlo7o=}
-    dependencies:
-      '@microsoft/fast-colors': 5.3.1
-      '@microsoft/fast-element': 1.14.0
-      '@microsoft/fast-foundation': 2.50.0
-      '@microsoft/fast-web-utilities': 5.4.1
-      tslib: 2.3.1
-    dev: false
 
   /@griffel/core@1.21.4:
     resolution: {integrity: sha512-Pt6tjaBCOYYC76L7U5yl3r+UqOGXEbeskvYuqUsUzaVQR2ueoMErA2+bRjvVPFr8NvvhPVU+QNBqd9Deg5st2A==}
@@ -4289,16 +4177,6 @@ packages:
     resolution: {integrity: sha1-T8VsFcWAua233DwzOhNOVAtEv7E=}
     dev: true
 
-  /@lit-labs/ssr-dom-shim@1.6.0:
-    resolution: {integrity: sha1-aT4Sm4CXQf0j6Y/LV+Qf09CC2xo=}
-    dev: false
-
-  /@lit/reactive-element@1.6.3:
-    resolution: {integrity: sha1-JbTuziWSEyhF0wPgkbrZsEzc/gM=}
-    dependencies:
-      '@lit-labs/ssr-dom-shim': 1.6.0
-    dev: false
-
   /@mapbox/jsonlint-lines-primitives@2.0.3:
     resolution: {integrity: sha1-fXsLlx+69tYJUycttN8DAg0/sAQ=}
     engines: {node: '>= 22'}
@@ -4454,110 +4332,12 @@ packages:
       - typescript
     dev: true
 
-  /@microsoft/fast-colors@5.3.1:
-    resolution: {integrity: sha1-3vxZh0F25CMWvn5tJMMYherYylY=}
-    dev: false
-
-  /@microsoft/fast-element@1.14.0:
-    resolution: {integrity: sha1-ZSKxbVV4hkOwRBP6sCBeXpuk1ck=}
-    dev: false
-
-  /@microsoft/fast-foundation@2.50.0:
-    resolution: {integrity: sha1-YGdlYd9c6LrQYOS3/refjc6VJDE=}
-    dependencies:
-      '@microsoft/fast-element': 1.14.0
-      '@microsoft/fast-web-utilities': 5.4.1
-      tabbable: 5.3.3
-      tslib: 1.14.1
-    dev: false
-
-  /@microsoft/fast-web-utilities@5.4.1:
-    resolution: {integrity: sha1-jjCC7i/ytUZ/F+fLH7AbDkkGtx8=}
-    dependencies:
-      exenv-es6: 1.1.1
-    dev: false
-
   /@microsoft/load-themed-styles@1.10.292:
     resolution: {integrity: sha1-VYdafoMQyd1J0mVH1lu9W6ohrGQ=}
     dev: true
 
   /@microsoft/load-themed-styles@1.10.295:
     resolution: {integrity: sha1-08jXqxhvQicnuhEtbr5f6OQQUdk=}
-
-  /@microsoft/mgt-components@3.1.3:
-    resolution: {integrity: sha1-wmwlMg6rs/hp8iYFrB0ns1qtrr4=}
-    dependencies:
-      '@fluentui/web-components': 2.6.1
-      '@microsoft/mgt-element': 3.1.3
-      '@microsoft/microsoft-graph-client': 3.0.2
-      '@microsoft/microsoft-graph-types': 2.43.1
-      '@microsoft/microsoft-graph-types-beta': 0.29.0-preview
-      office-ui-fabric-core: 11.1.0
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - buffer
-      - stream-browserify
-    dev: false
-
-  /@microsoft/mgt-element@3.1.3:
-    resolution: {integrity: sha1-Jp0MAoCJsMPnHOW8uMkO4MGHbVY=}
-    dependencies:
-      '@microsoft/microsoft-graph-client': 3.0.2
-      idb: 6.0.0
-      lit: 2.8.0
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - buffer
-      - stream-browserify
-    dev: false
-
-  /@microsoft/mgt-react@3.1.3(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-NoZX0z/8MBLfyjFrcpqS2nbRSus=}
-    peerDependencies:
-      react: 18.3.1
-      react-dom: 18.3.1
-    dependencies:
-      '@microsoft/mgt-components': 3.1.3
-      '@microsoft/mgt-element': 3.1.3
-      '@microsoft/microsoft-graph-types': 2.43.1
-      '@microsoft/microsoft-graph-types-beta': 0.29.0-preview
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-      wc-react: 0.5.1
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - buffer
-      - stream-browserify
-    dev: false
-
-  /@microsoft/mgt-sharepoint-provider@3.1.3:
-    resolution: {integrity: sha1-6seRhdtu96xNIF2wDsdFgR2anJ8=}
-    dependencies:
-      '@microsoft/mgt-element': 3.1.3
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - buffer
-      - stream-browserify
-    dev: false
-
-  /@microsoft/mgt-spfx@3.1.3:
-    resolution: {integrity: sha1-KwElQYEk/lGKM8DlMfy5DfFunZg=}
-    engines: {node: '>=16.13.0 <17.0.0 || >=18.17.1 <19.0.0'}
-    dependencies:
-      '@microsoft/mgt-components': 3.1.3
-      '@microsoft/mgt-element': 3.1.3
-      '@microsoft/mgt-sharepoint-provider': 3.1.3
-      tslib: 2.3.1
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - buffer
-      - stream-browserify
-    dev: false
 
   /@microsoft/microsoft-graph-client@1.7.2-spfx:
     resolution: {integrity: sha1-lHa1lMy7GC4Yg9LGPoDqn3/Duqw=}
@@ -4589,12 +4369,9 @@ packages:
       '@babel/runtime': 7.29.7
       tslib: 2.3.1
 
-  /@microsoft/microsoft-graph-types-beta@0.29.0-preview:
-    resolution: {integrity: sha1-D1ceK7Ca033iS75ro0cD/v4xQpQ=}
-    dev: false
-
   /@microsoft/microsoft-graph-types@2.43.1:
     resolution: {integrity: sha1-T6F4qdGxNypctkgBOsnu1LEYRyU=}
+    dev: false
 
   /@microsoft/recognizers-text-data-types-timex-expression@1.3.0:
     resolution: {integrity: sha1-/F1YbIJuR46Ed7f8sh6eKDDoHGc=}
@@ -6010,13 +5787,6 @@ packages:
       '@types/node': 26.6.4
     dev: true
 
-  /@types/classnames@2.3.4:
-    resolution: {integrity: sha1-Gh/fUCPvIWIZ8T5wJUP5zps5RWA=}
-    deprecated: This is a stub types definition. classnames provides its own type definitions, so you do not need this installed.
-    dependencies:
-      classnames: 2.5.1
-    dev: false
-
   /@types/color-convert@3.0.1:
     resolution: {integrity: sha1-fDNGE2/nQj3+E9TQz5LT11UyCMg=}
     deprecated: This is a stub types definition. color-convert provides its own type definitions, so you do not need this installed.
@@ -6336,10 +6106,6 @@ packages:
     resolution: {integrity: sha1-y24qaRtwyxd8bjrpwdLosuqM0wQ=}
     dev: true
 
-  /@types/trusted-types@2.0.7:
-    resolution: {integrity: sha1-usywepcLkXB986PoumiWxX6tLRE=}
-    dev: false
-
   /@types/uuid@8.3.4:
     resolution: {integrity: sha1-vYakNhffBZR4fTi3NfVcgFvs8bw=}
     dev: true
@@ -6527,83 +6293,9 @@ packages:
       - supports-color
     dev: true
 
-  /@uifabric/icons@7.9.5(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-LFxDLIYdrHT6/D/ngwDRFF2+m30=}
-    dependencies:
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/styling': 7.25.1(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      tslib: 1.14.1
-    transitivePeerDependencies:
-      - '@types/react'
-      - '@types/react-dom'
-      - react
-      - react-dom
-    dev: false
-
-  /@uifabric/merge-styles@7.20.2:
-    resolution: {integrity: sha1-39jyCvOS0ECBBgAV2B077JyMU/o=}
-    dependencies:
-      '@uifabric/set-version': 7.0.24
-      tslib: 1.14.1
-    dev: false
-
-  /@uifabric/react-hooks@7.16.4(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-XzhuNV3rkSerWYqhO3WqyWnHA6o=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': '>=16.8.0 <18.0.0'
-      react: 18.3.1
-      react-dom: 18.3.1
-    dependencies:
-      '@fluentui/react-window-provider': 1.0.6(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@types/react': 18.2.79
-      '@types/react-dom': 18.2.25
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-      tslib: 1.14.1
-    dev: false
-
   /@uifabric/set-version@7.0.24:
     resolution: {integrity: sha1-jGfY8dZ8FjahcO+otiITLaLSlKk=}
     dependencies:
-      tslib: 1.14.1
-    dev: false
-
-  /@uifabric/styling@7.25.1(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-sDul3+SUeZjaVlOaGfLoFcI/0Q8=}
-    dependencies:
-      '@fluentui/theme': 1.7.13(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@microsoft/load-themed-styles': 1.10.295
-      '@uifabric/merge-styles': 7.20.2
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      tslib: 1.14.1
-    transitivePeerDependencies:
-      - '@types/react'
-      - '@types/react-dom'
-      - react
-      - react-dom
-    dev: false
-
-  /@uifabric/utilities@7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-W8ut/9ZyUmhrxk5dW5LA1b4iWKc=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': '>=16.8.0 <18.0.0'
-      react: 18.3.1
-      react-dom: 18.3.1
-    dependencies:
-      '@fluentui/dom-utilities': 1.1.2
-      '@types/react': 18.2.79
-      '@types/react-dom': 18.2.25
-      '@uifabric/merge-styles': 7.20.2
-      '@uifabric/set-version': 7.0.24
-      prop-types: 15.8.1
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
       tslib: 1.14.1
     dev: false
 
@@ -9744,11 +9436,6 @@ packages:
       strip-final-newline: 2.0.0
     dev: true
 
-  /exenv-es6@1.1.1:
-    resolution: {integrity: sha1-gLeoxa8k1TMx91W6wH6Eq7H23mc=}
-    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
-    dev: false
-
   /exit-x@0.2.2:
     resolution: {integrity: sha1-H5BS3juNmaaWsQ2tW87ZvdXDqmQ=}
     engines: {node: '>= 0.8.0'}
@@ -11102,10 +10789,6 @@ packages:
     dependencies:
       postcss: 8.5.28
     dev: true
-
-  /idb@6.0.0:
-    resolution: {integrity: sha1-ANYJK5SBOM+b68nc3cTfi/YL8Kw=}
-    dev: false
 
   /identity-obj-proxy@3.0.0:
     resolution: {integrity: sha1-lNK9qWCERT7zb7xarsN+D3nx/BQ=}
@@ -13020,28 +12703,6 @@ packages:
       uc.micro: 2.1.0
     dev: false
 
-  /lit-element@3.3.3:
-    resolution: {integrity: sha1-ELwZcCuW71QWz3pwF3JVv7F7Mgk=}
-    dependencies:
-      '@lit-labs/ssr-dom-shim': 1.6.0
-      '@lit/reactive-element': 1.6.3
-      lit-html: 2.8.0
-    dev: false
-
-  /lit-html@2.8.0:
-    resolution: {integrity: sha1-lkVqS7TucXuafS+UVioWUJ05v/o=}
-    dependencies:
-      '@types/trusted-types': 2.0.7
-    dev: false
-
-  /lit@2.8.0:
-    resolution: {integrity: sha1-TYOK4DBZv5yvoG5cYdiswAgel04=}
-    dependencies:
-      '@lit/reactive-element': 1.6.3
-      lit-element: 3.3.3
-      lit-html: 2.8.0
-    dev: false
-
   /load-json-file@1.1.0:
     resolution: {integrity: sha1-lWkFcI1YtLq0wiYbBPWfMcmTdMA=}
     engines: {node: '>=0.10.0'}
@@ -13827,10 +13488,6 @@ packages:
 
   /office-ui-fabric-core@11.0.1:
     resolution: {integrity: sha1-9HaWgK+uSfBnq00XfJhfxHJ6VdQ=}
-
-  /office-ui-fabric-core@11.1.0:
-    resolution: {integrity: sha1-N1j47yRMakOttVf1NO0hAvO8nyE=}
-    dev: false
 
   /on-finished@2.4.1:
     resolution: {integrity: sha1-WMjEQRblSEWtV/FKsQsDUzGErD8=}
@@ -16557,10 +16214,6 @@ packages:
       '@pkgr/core': 0.3.6
     dev: true
 
-  /tabbable@5.3.3:
-    resolution: {integrity: sha1-qsD/iMc7ItbDxaULFYYxAAa0f78=}
-    dev: false
-
   /tabster@8.8.1:
     resolution: {integrity: sha1-GNEwslS66xE9A7dgbon6kLdncSI=}
     dependencies:
@@ -17374,10 +17027,6 @@ packages:
     dependencies:
       minimalistic-assert: 1.0.1
     dev: true
-
-  /wc-react@0.5.1:
-    resolution: {integrity: sha1-FRbnHV3M8uCljA2mv8GUo+NDwQ4=}
-    dev: false
 
   /web-streams-polyfill@3.3.3:
     resolution: {integrity: sha1-IHO5Gi/bH7+9QB594KyfghTOy0s=}
