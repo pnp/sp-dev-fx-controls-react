@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "comment": "Remove the Microsoft Graph Toolkit dependencies (@microsoft/mgt-react and @microsoft/mgt-spfx). MyTeams shows members with Fluent UI v8 avatars, presence and the SharePoint person card, and needs fewer Microsoft Graph permissions; the mgt-spfx solution package is no longer needed in the tenant. LivePersona has a new optional alwaysShowTemplate property. Breaking: MyTeams no longer sets the toolkit's global provider, and enablePersonCardInteraction opens the SharePoint person card instead of the toolkit's card.",
+      "type": "major",
+      "packageName": "@pnp/spfx-controls-react"
+    }
+  ],
+  "packageName": "@pnp/spfx-controls-react",
+  "email": "aleksei.terentiev@gmail.com"
+}
