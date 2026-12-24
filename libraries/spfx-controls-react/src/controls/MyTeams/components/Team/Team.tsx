@@ -1,7 +1,5 @@
 import * as React from "react";
 import { ITeamProps } from "./ITeamProps";
-import { PersonCardInteraction } from "@microsoft/mgt-spfx";
-import { People } from "@microsoft/mgt-react/dist/es6/spfx";
 import { getMyTeamsStyles } from "../../MyTeamsStyles";
 import { CommandButton } from "@fluentui/react/lib/Button";
 import { FontIcon } from "@fluentui/react/lib/Icon";
@@ -17,6 +15,7 @@ import { useTeams } from "../../../../hooks";
 import { ITeamMenber } from "../../../../common/model/ITeamMember";
 import { EMembershipType } from "../../../../common/model/EMembershipType";
 import { IShowMessageProps, ShowMessage } from "../ShowMessage";
+import { TeamMembers } from "../TeamMembers";
 import { MessageBarType } from "@fluentui/react/lib/MessageBar";
 import strings from "ControlStrings";
 import { ITeamState } from "./ITeamState";
@@ -119,14 +118,10 @@ export const Team: React.FunctionComponent<ITeamProps> = (
 
         const publicChannels: IContextualMenuItem[] = [];
         const privateChannels: IContextualMenuItem[] = [];
-        const _renderMembers: string[] = [];
 
-        for (const teamMember of _members) {
-          _renderMembers.push(teamMember.userId);
-        }
         dispatch({
           type: ETeamTypes.SET_TEAM_MEMBERS,
-          payload: _renderMembers,
+          payload: _members,
         });
 
         // get Channels
@@ -261,15 +256,10 @@ export const Team: React.FunctionComponent<ITeamProps> = (
               verticalAlign="center"
               tokens={{ childrenGap: 10 }}
             >
-              <People
-                userIds={teamMembers}
-                showPresence
-                showMax={6}
-                personCardInteraction={
-                  enablePersonCardInteraction
-                    ? PersonCardInteraction.hover
-                    : PersonCardInteraction.none
-                }
+              <TeamMembers
+                members={teamMembers}
+                serviceScope={serviceScope}
+                enablePersonCardInteraction={enablePersonCardInteraction}
               />
               <CommandButton
                 iconProps={{ iconName: "PageList" }}

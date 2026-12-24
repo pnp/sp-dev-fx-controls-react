@@ -15,9 +15,13 @@ Object.defineProperty(SPHttpClientResponse.prototype, 'statusText', { get: funct
 
 function SPHttpClientConfiguration() {}
 
+function MSGraphClientFactory() {}
+MSGraphClientFactory.serviceKey = 'MSGraphClientFactory';
+
 module.exports = {
   SPHttpClient: SPHttpClient,
   SPHttpClientConfiguration: SPHttpClientConfiguration,
   SPHttpClientResponse: SPHttpClientResponse,
-  HttpClient: HttpClient
+  HttpClient: HttpClient,
+  MSGraphClientFactory: MSGraphClientFactory
 };

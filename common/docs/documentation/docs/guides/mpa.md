@@ -84,7 +84,7 @@ You can also debug the controls in any supported language by running one of the 
 Run this command inside `apps/controls-tests`. Both argument and value have to be lower case. Supported control locales are listed in `libraries/spfx-controls-react/src/loc`.
 
 !!! warning
-    As long as you have access to a SharePoint Online environment (for v2 and after), you can test the components from your machine. But to test the web part as a Teams Tab, you have to first deploy the SPFx solution (and sync it to Teams). You also have to deploy the [SharePoint Framework library for Microsoft Graph Toolkit](https://learn.microsoft.com/en-us/graph/toolkit/get-started/mgt-spfx) v2.9.0. So be sure to be at least **SharePoint Administrator**.
+    As long as you have access to a SharePoint Online environment (for v2 and after), you can test the components from your machine. But to test the web part as a Teams Tab, you have to first deploy the SPFx solution (and sync it to Teams). So be sure to be at least **SharePoint Administrator**.
 
 #### SPFx web part
 

@@ -43,3 +43,4 @@ The `LivePersona` control can be configured with the following properties:
 | upn          | string                | yes      | User UPN.                                                                  |
 | disableHover | boolean               | no       | If info should not appear on hover.                                        |
 | template     | string \| JSX.Element | yes      | The content to wrap with persona info.                                     |
+| alwaysShowTemplate | boolean         | no       | Show the template on its own while the persona card is loading or when it can't be loaded. By default nothing is shown in that case. |

@@ -3,7 +3,7 @@
 This control show all Teams the user has access (joined),and for each Team the user can see the channels has permissions and quick open the channel or if callback is specified can return the Team Id and Channel Id for use in App.
 
 The user can quick see the members and owner of the group.
-This control uses the [People](https://docs.microsoft.com/graph/toolkit/components/people) component from [mgt-toolkit](https://docs.microsoft.com/graph/toolkit/overview) that can be configured to show Person Card on hover. Please refer to required dependencies section to install the [mgt-spfx](https://docs.microsoft.com/graph/toolkit/get-started/mgt-spfx) library in your tenant.
+For each team the control shows up to six members with their photo and presence, followed by the number of other members. Set `enablePersonCardInteraction` to show the SharePoint person card when the user points to a member. The card uses the [LivePersona](./LivePersona.md) control.
 
 Here is an example of the control:
 
@@ -12,16 +12,6 @@ Here is an example of the control:
 ![myTeams](../assets/myteams02.gif)
 
 ![myTeams](../assets/myteams01.png)
-
-## Required dependencies
-
-In order to resolve an issue using controls from [mgt-toolkit](https://docs.microsoft.com/graph/toolkit/overview) within SharePoint Framework solutions, the mgt team created an SPFx library that should be deployed to your tenant. For the MyTeams control to work, we had no other option but to add a dependency on the mgt-spfx library. More information about mgt-spfx is available [here](https://docs.microsoft.com/graph/toolkit/get-started/mgt-spfx)
-
-Simply download the `mgt-spfx-2.2.0.sppkg` file from the link below and deploy to the SharePoint app catalog, making the solution available to all sites in the tenant.
-
-[mgt-spfx direct download link](https://github.com/microsoftgraph/microsoft-graph-toolkit/releases/download/v2.2.0/mgt-spfx-2.2.0.sppkg)
-
-![myTeams](../assets/mgtSPFxPackageDeploy.png)
 
 ## How to use this control in your solutions
 
@@ -73,9 +63,24 @@ The `MyTeams` control can be configured with the following properties:
 
 ## MSGraph Permissions required
 
-This control requires at least the following scopes:
+The control uses these delegated permissions:
 
-- `Channel.ReadBasic.All`
-- `Team.ReadBasic.All`
-- `TeamMember.Read.All`
-- All scopes used by [mgt-people](https://docs.microsoft.com/graph/toolkit/components/people) and [mgt-person](https://docs.microsoft.com//graph/toolkit/components/person-card) components
+| Permission | Required | Used for |
+| --- | --- | --- |
+| `Team.ReadBasic.All` | yes | The user's teams |
+| `Channel.ReadBasic.All` | yes | The channels of each team |
+| `TeamMember.Read.All` | yes | The members and owners of each team |
+| `Presence.Read.All` | no | The presence of members. Without it, members are shown without presence |
+| `User.ReadBasic.All` | no | Person cards, when `enablePersonCardInteraction` is `true`. Without it, members are shown without a card |
+
+Request them in `config/package-solution.json` of your solution, then ask an administrator to approve them on the **API access** page of the SharePoint admin center:
+
+```json
+"webApiPermissionRequests": [
+  { "resource": "Microsoft Graph", "scope": "Team.ReadBasic.All" },
+  { "resource": "Microsoft Graph", "scope": "Channel.ReadBasic.All" },
+  { "resource": "Microsoft Graph", "scope": "TeamMember.Read.All" },
+  { "resource": "Microsoft Graph", "scope": "Presence.Read.All" },
+  { "resource": "Microsoft Graph", "scope": "User.ReadBasic.All" }
+]
+```

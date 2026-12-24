@@ -1,3 +1,4 @@
+import { Presence, User } from "@microsoft/microsoft-graph-types";
 import { ServiceScope } from "@microsoft/sp-core-library";
 import { MSGraphClientFactory, MSGraphClientV3 } from '@microsoft/sp-http';
 import { PageContext } from "@microsoft/sp-page-context";
@@ -78,13 +79,40 @@ export const useTeams = (serviceScope: ServiceScope) => {
     return usersResults?.value as ITeamMenber[];
   }, [init]);
 
+  const getUsersPresence = React.useCallback(async (userIds: string[]): Promise<
+    Presence[]
+  > => {
+    await init();
+    if (!_msgGraphClient.current) return [];
+    const presenceResults = await _msgGraphClient.current
+      .api(`/communications/getPresencesByUserId`)
+      .post({ ids: userIds });
 
+    return presenceResults.value;
+  }, [init]);
+
+  // Microsoft Graph accepts at most 15 values in the "in" filter.
+  const getUserPrincipalNames = React.useCallback(async (userIds: string[]): Promise<
+    Pick<User, "id" | "userPrincipalName">[]
+  > => {
+    await init();
+    if (!_msgGraphClient.current) return [];
+    const usersResults = await _msgGraphClient.current
+      .api(`/users`)
+      .filter(`id in (${userIds.map(id => `'${id}'`).join(",")})`)
+      .select("id,userPrincipalName")
+      .get();
+
+    return usersResults.value;
+  }, [init]);
 
   return {
     init,
     getMyTeams,
     getTeamChannels,
     getTeamMembers,
-    getTeamOwners
+    getTeamOwners,
+    getUsersPresence,
+    getUserPrincipalNames
   };
 };
