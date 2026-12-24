@@ -30,7 +30,6 @@
     "@microsoft/sp-http": "<rootDir>/tests/__mocks__/sp-http.js",
     "@microsoft/sp-application-base": "identity-obj-proxy",
     "office-ui-fabric-react/lib/(.*)$": "office-ui-fabric-react/lib-commonjs/$1",
-    "@fluentui/react-theme-provider/lib/(.*)$": "@fluentui/react-theme-provider/lib-commonjs/$1",
     "src/common/telemetry/(.*)$": "identity-obj-proxy",
     "ControlStrings": "<rootDir>/tests/__mocks__/ControlStrings.js",
     "\\.(css|scss)$": "identity-obj-proxy"

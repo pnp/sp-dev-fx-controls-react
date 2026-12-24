@@ -6,7 +6,7 @@ import { Provider } from "./AccordionContext";
 import { UUID } from "./ItemContext";
 import { IPartialTheme, ITheme } from '@fluentui/react/lib/Styling';
 import { getFluentUIThemeOrDefault } from "../../../common/utilities/ThemeUtility";
-import { useTheme } from "@fluentui/react-theme-provider/lib/useTheme";
+import { useTheme } from "@fluentui/react/lib/Theme";
 import { useEffect, useRef } from "react";
 
 type AccordionProps = Pick<

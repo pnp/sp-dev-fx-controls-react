@@ -14,7 +14,7 @@ import {
   Theme,
 } from "@fluentui/react-components";
 import { createV9Theme } from "@fluentui/react-migration-v8-v9";
-import { useTheme } from "@fluentui/react-theme-provider";
+import { useTheme } from "@fluentui/react/lib/Theme";
 import { WebPartContext } from "@microsoft/sp-webpart-base";
 
 import { IUserPickerProps } from "./IUserPickerProps";

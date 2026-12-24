@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useCallback } from 'react';
-import { ThemeProvider } from '@fluentui/react-theme-provider';
+import { ThemeProvider } from '@fluentui/react/lib/Theme';
 import { IPartialTheme, ITheme } from '@fluentui/react';
 import {
   generateThemeFromColors,

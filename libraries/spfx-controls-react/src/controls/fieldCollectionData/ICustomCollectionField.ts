@@ -1,5 +1,5 @@
 import { IDropdownOption } from '@fluentui/react/lib/Dropdown';
-import { IRenderFunction } from '@uifabric/utilities/lib/IRenderFunction';
+import { IRenderFunction } from '@fluentui/react/lib/Utilities';
 import { ISelectableOption } from '@fluentui/react/lib/utilities/selectableOption/SelectableOption.types';
 import { IComboBoxOption } from '@fluentui/react/lib/ComboBox';
 
