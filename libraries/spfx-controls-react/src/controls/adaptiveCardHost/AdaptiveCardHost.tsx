@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useCallback, useEffect, useRef } from 'react';
-import { ThemeProvider } from '@fluentui/react-theme-provider';
+import { ThemeProvider } from '@fluentui/react/lib/Theme';
 import { mergeThemes } from '@fluentui/theme';
 import {
   Action,
@@ -14,6 +14,8 @@ import {
   SubmitAction,
 } from 'adaptivecards';
 import { Template } from 'adaptivecards-templating';
+import isEqual from 'lodash/isEqual';
+import omit from 'lodash/omit';
 import { IPartialTheme, ITheme, CustomizerContext } from '@fluentui/react';
 import { fluentUIDefaultTheme } from '../../common/fluentUIThemes/FluentUIDefaultTheme';
 import { initializeAdaptiveCardHost } from './AdaptiveCardHost.HostConfig';
@@ -34,6 +36,22 @@ export const AdaptiveCardHost = (
   const serializationContextInstanceRef = useRef<SerializationContext>(null);
   const fluentUIThemeInstanceRef = useRef<ITheme>(null);
   const fluentUICustomizerContext = React.useContext(CustomizerContext);
+  const contextThemeRef = useRef<ITheme | IPartialTheme>(undefined);
+
+  // if this control is wrapped on "ThemeProvider" take the theme from the context
+  // (AdaptiveCardHostThemeType.SharePoint is 0, the Teams types have their own themes)
+  const isContextThemeUsed = !props.theme && !props.themeType;
+  const currentContextTheme: ITheme | IPartialTheme = isContextThemeUsed
+    ? fluentUICustomizerContext.customizations.settings.theme
+    : undefined;
+  // Theme providers can create an equal theme with a new id on every render.
+  // Compare by value, because redrawing the card discards the user's input.
+  if (!isEqual(omit(contextThemeRef.current, 'id'), omit(currentContextTheme, 'id'))) {
+    contextThemeRef.current = currentContextTheme;
+  }
+  const contextTheme = contextThemeRef.current;
+  // *****
+
   const adaptiveCardInstanceRefDependencies = [
     props.card,
     props.onSetCustomElements,
@@ -111,11 +129,6 @@ export const AdaptiveCardHost = (
       inputThemeType = AdaptiveCardHostThemeType.SharePoint;
     }
 
-    // if this control is wrapped on "ThemeProvider" take the theme from the context
-    const contextTheme: ITheme | IPartialTheme =
-      fluentUICustomizerContext.customizations.settings.theme;
-    // *****
-
     if (props.theme) {
       inputFluentUITheme = props.theme;
     } else if (contextTheme) {
@@ -139,7 +152,7 @@ export const AdaptiveCardHost = (
     }
   }, [
     ...adaptiveCardInstanceRefDependencies,
-    fluentUICustomizerContext,
+    contextTheme,
     props.theme,
     props.themeType,
     props.hostConfig,
@@ -213,6 +226,7 @@ export const AdaptiveCardHost = (
     }
   }, [
     ...adaptiveCardInstanceRefDependencies,
+    contextTheme,
     props.data,
     props.hostConfig,
     props.onError,

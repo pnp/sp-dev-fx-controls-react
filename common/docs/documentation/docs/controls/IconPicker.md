@@ -1,9 +1,9 @@
 # IconPicker control
 
-Control that allows to search and select an icon from office-ui-fabric-react icons.
+Control that allows to search and select an icon from the Fluent UI icons.
 
 ## Overview
-The control allows selecting an icon from the list of icons available in the office-ui-fabric-react library. Icon list is a static copy of available icons. Currently, only one icon selection is supported.
+The control allows selecting an icon from the list of icons available in the `@fluentui/font-icons-mdl2` package. Icon list is a static copy of available icons. Currently, only one icon selection is supported.
 ![Icon Picker overview](../assets/IconPickerOverview.png)
 
 

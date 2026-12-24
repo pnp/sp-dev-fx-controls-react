@@ -48,7 +48,8 @@ const Version = {
 };
 
 const Text = {
-  format: (...args) => args.join(' ')
+  format: (...args) => args.join(' '),
+  replaceAll: (input, searchValue, replaceValue) => input.split(searchValue).join(replaceValue)
 };
 
 const FormDisplayMode = {

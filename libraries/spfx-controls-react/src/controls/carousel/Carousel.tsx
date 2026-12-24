@@ -1,13 +1,13 @@
 
 import { IconButton } from "@fluentui/react/lib/Button";
-import { initializeIcons } from '@uifabric/icons';
+import { initializeIcons } from '@fluentui/react/lib/Icons';
 initializeIcons();
 
 import * as React from "react";
 import styles from "./Carousel.module.scss";
 import { ICarouselProps, CarouselButtonsDisplay, CarouselButtonsLocation, CarouselIndicatorShape } from "./ICarouselProps";
 import { ICarouselState } from "./ICarouselState";
-import { css, ICssInput } from "@uifabric/utilities/lib";
+import { css, ICssInput } from "@fluentui/react/lib/Utilities";
 import { ProcessingState } from "./ICarouselState";
 import { Spinner } from "@fluentui/react/lib/Spinner";
 import * as telemetry from '../../common/telemetry';

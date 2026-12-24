@@ -1,6 +1,5 @@
 import * as React from 'react';
-import { ThemeContext } from '@fluentui/react-theme-provider/lib/ThemeContext';
-import { Theme } from '@fluentui/react-theme-provider/lib/types';
+import { Theme, ThemeContext } from '@fluentui/react/lib/Theme';
 import uniqBy from 'lodash/uniqBy';
 import * as telemetry from '../../common/telemetry';
 import { getFluentUIThemeOrDefault } from '../../common/utilities/ThemeUtility';

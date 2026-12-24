@@ -38,7 +38,7 @@ import { UploadImageFiles } from './Upload';
 import { useImagePickerStyles } from './useImagePickerStyles';
 import { has } from 'lodash';
 import { WebPartContext } from '@microsoft/sp-webpart-base';
-import { useTheme } from '@fluentui/react-theme-provider';
+import { useTheme } from '@fluentui/react/lib/Theme';
 import { createV9Theme } from '@fluentui/react-migration-v8-v9';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
