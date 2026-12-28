@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { useCallback, useEffect, useRef } from 'react';
 import { ThemeProvider } from '@fluentui/react/lib/Theme';
-import { mergeThemes } from '@fluentui/theme';
 import {
   Action,
   AdaptiveCard,
@@ -16,13 +15,13 @@ import {
 import { Template } from 'adaptivecards-templating';
 import isEqual from 'lodash/isEqual';
 import omit from 'lodash/omit';
-import { IPartialTheme, ITheme, CustomizerContext } from '@fluentui/react';
-import { fluentUIDefaultTheme } from '../../common/fluentUIThemes/FluentUIDefaultTheme';
+import { ITheme, CustomizerContext } from '@fluentui/react';
 import { initializeAdaptiveCardHost } from './AdaptiveCardHost.HostConfig';
 import {
   initProcessMarkdown,
   injectContextProperty,
 } from './AdaptiveCardHost.Utilities';
+import { resolveTheme } from './AdaptiveCardHost.Theme';
 import { registerFluentUIActions, registerFluentUIElements } from './fluentUI';
 import { IAdaptiveCardHostProps } from './IAdaptiveCardHostProps';
 import { AdaptiveCardHostThemeType } from './models/AdaptiveCardHostThemeType';
@@ -34,22 +33,21 @@ export const AdaptiveCardHost = (
   const renderElementRef = useRef<HTMLDivElement>(null);
   const adaptiveCardInstanceRef = useRef<AdaptiveCard>(null);
   const serializationContextInstanceRef = useRef<SerializationContext>(null);
-  const fluentUIThemeInstanceRef = useRef<ITheme>(null);
   const fluentUICustomizerContext = React.useContext(CustomizerContext);
-  const contextThemeRef = useRef<ITheme | IPartialTheme>(undefined);
+  const themeRef = useRef<ITheme>(null);
+  const themeType = props.themeType || AdaptiveCardHostThemeType.SharePoint;
 
   // if this control is wrapped on "ThemeProvider" take the theme from the context
-  // (AdaptiveCardHostThemeType.SharePoint is 0, the Teams types have their own themes)
-  const isContextThemeUsed = !props.theme && !props.themeType;
-  const currentContextTheme: ITheme | IPartialTheme = isContextThemeUsed
-    ? fluentUICustomizerContext.customizations.settings.theme
-    : undefined;
-  // Theme providers can create an equal theme with a new id on every render.
+  const currentTheme = resolveTheme(
+    themeType,
+    props.theme || fluentUICustomizerContext.customizations.settings.theme
+  );
+  // Callers and theme providers can create an equal theme (with a new id) on every render.
   // Compare by value, because redrawing the card discards the user's input.
-  if (!isEqual(omit(contextThemeRef.current, 'id'), omit(currentContextTheme, 'id'))) {
-    contextThemeRef.current = currentContextTheme;
+  if (!isEqual(omit(themeRef.current, 'id'), omit(currentTheme, 'id'))) {
+    themeRef.current = currentTheme;
   }
-  const contextTheme = contextThemeRef.current;
+  const theme = themeRef.current;
   // *****
 
   const adaptiveCardInstanceRefDependencies = [
@@ -121,40 +119,17 @@ export const AdaptiveCardHost = (
 
   // set hostConfig
   useEffect(() => {
-    // set the input Fluent UI Theme
-    let inputFluentUITheme: IPartialTheme | ITheme;
-    let inputThemeType = props.themeType;
+    const currentHostConfig = initializeAdaptiveCardHost(themeType, theme).hostConfig;
 
-    if (!inputThemeType) {
-      inputThemeType = AdaptiveCardHostThemeType.SharePoint;
-    }
-
-    if (props.theme) {
-      inputFluentUITheme = props.theme;
-    } else if (contextTheme) {
-      inputFluentUITheme = contextTheme;
-    } else {
-      inputFluentUITheme = fluentUIDefaultTheme();
-    }
-    // **********
-
-    const hostConfigResult = initializeAdaptiveCardHost(
-      inputThemeType,
-      mergeThemes(fluentUIDefaultTheme(), inputFluentUITheme)
-    );
-    const currentHostConfig = hostConfigResult.hostConfig;
-
-    fluentUIThemeInstanceRef.current = hostConfigResult.theme;
-    adaptiveCardInstanceRef.current.hostConfig = hostConfigResult.hostConfig;
+    adaptiveCardInstanceRef.current.hostConfig = currentHostConfig;
 
     if (props.onUpdateHostCapabilities) {
       props.onUpdateHostCapabilities(currentHostConfig.hostCapabilities);
     }
   }, [
     ...adaptiveCardInstanceRefDependencies,
-    contextTheme,
-    props.theme,
-    props.themeType,
+    theme,
+    themeType,
     props.hostConfig,
   ]);
   // *****
@@ -203,7 +178,7 @@ export const AdaptiveCardHost = (
       const template = new Template(props.card);
       const evaluationContext = injectContextProperty(
         props.data,
-        fluentUIThemeInstanceRef.current,
+        theme,
         props.context
       );
       const cardPayload = template.expand(evaluationContext);
@@ -226,7 +201,8 @@ export const AdaptiveCardHost = (
     }
   }, [
     ...adaptiveCardInstanceRefDependencies,
-    contextTheme,
+    theme,
+    themeType,
     props.data,
     props.hostConfig,
     props.onError,
@@ -234,13 +210,7 @@ export const AdaptiveCardHost = (
   // *****
 
   return (
-    <ThemeProvider
-      theme={
-        fluentUIThemeInstanceRef.current
-          ? fluentUIThemeInstanceRef.current
-          : fluentUIDefaultTheme()
-      }
-    >
+    <ThemeProvider theme={theme}>
       <div
         ref={renderElementRef}
         className={`${props.className ? props.className : ''}`}
