@@ -1,8 +1,12 @@
 ///<reference types="jest" />
+import * as fs from 'fs';
+import * as path from 'path';
 import * as React from 'react';
 import { createRoot, Root } from 'react-dom/client';
 import { createTheme, setIconOptions } from '@fluentui/react/lib/Styling';
 import { SPComponentLoader } from '@microsoft/sp-loader';
+import strings from 'ControlStrings';
+import { transpile } from 'typescript';
 import { act } from '../../utils/act';
 
 jest.mock('@microsoft/sp-loader', () => ({ SPComponentLoader: { loadComponentById: jest.fn() } }));
@@ -146,8 +150,34 @@ describe('<MyTeams /> members', () => {
     expect(callsTo('/communications/getPresencesByUserId').map(call => call.body)).toEqual([
       { ids: ['id-1', 'id-2', 'id-3', 'id-4', 'id-5', 'id-6'] }
     ]);
-    expect(avatarNames(root).slice(0, 3)).toEqual(['Member 1, Busy', 'Member 2, Do not disturb', 'Member 3']);
+    expect(avatarNames(root).slice(0, 3)).toEqual(['Member 1, MyTeamsPresenceBusy', 'Member 2, MyTeamsPresenceDoNotDisturb', 'Member 3']);
     expect(root.querySelectorAll('.ms-Persona-presence')).toHaveLength(2);
+  });
+
+  test.each([
+    ['Available', 'MyTeamsPresenceAvailable'],
+    ['AvailableIdle', 'MyTeamsPresenceAvailable'],
+    ['Away', 'MyTeamsPresenceAway'],
+    ['BeRightBack', 'MyTeamsPresenceBeRightBack'],
+    ['Busy', 'MyTeamsPresenceBusy'],
+    ['BusyIdle', 'MyTeamsPresenceBusy'],
+    ['DoNotDisturb', 'MyTeamsPresenceDoNotDisturb'],
+    ['Offline', 'MyTeamsPresenceOffline']
+  ])('describes the %s presence in the page language', async (availability, key) => {
+    members = createMembers(1);
+    handlers['/communications/getPresencesByUserId'] = () => ({ value: [{ id: 'id-1', availability }] });
+    const localizedStrings = strings as unknown as { [key: string]: string };
+    // Set after the control is imported, so this also fails if the control reads the strings too early.
+    localizedStrings[key] = 'localized text';
+
+    try {
+      const avatar = (await render()).querySelector('[role="img"][aria-label^="Member"]');
+
+      expect(avatar.getAttribute('aria-label')).toBe('Member 1, localized text');
+      expect(avatar.getAttribute('title')).toBe('Member 1, localized text');
+    } finally {
+      delete localizedStrings[key];
+    }
   });
 
   test('shows members without presence when the presence request fails', async () => {
@@ -206,7 +236,7 @@ describe('<MyTeams /> members', () => {
     const root = await render({ enablePersonCardInteraction: true });
 
     expect(cardUpns(root)).toEqual([]);
-    expect(avatarNames(root)).toEqual(['Member 1, Available', 'Member 2, Available']);
+    expect(avatarNames(root)).toEqual(['Member 1, MyTeamsPresenceAvailable', 'Member 2, MyTeamsPresenceAvailable']);
     expect(root.querySelector('.ms-MessageBar')).toBeNull();
   });
 
@@ -216,6 +246,25 @@ describe('<MyTeams /> members', () => {
     const root = await render({ enablePersonCardInteraction: true });
 
     expect(loadComponent).toHaveBeenCalled();
-    expect(avatarNames(root)).toEqual(['Member 1, Available', 'Member 2, Available']);
+    expect(avatarNames(root)).toEqual(['Member 1, MyTeamsPresenceAvailable', 'Member 2, MyTeamsPresenceAvailable']);
+  });
+});
+
+describe('MyTeams presence strings', () => {
+  const localeFolder = path.join(__dirname, '../../../src/loc');
+  const localeFiles = fs.readdirSync(localeFolder).filter(file => file !== 'mystrings.d.ts');
+
+  test.each(localeFiles)('%s has every presence', file => {
+    let localeStrings: { [key: string]: string };
+    const define = (_dependencies: string[], factory: () => typeof localeStrings): void => {
+      localeStrings = factory();
+    };
+    new Function('define', transpile(fs.readFileSync(path.join(localeFolder, file), 'utf8')))(define);
+
+    const missing = ['Available', 'Away', 'BeRightBack', 'Busy', 'DoNotDisturb', 'Offline']
+      .map(presence => `MyTeamsPresence${presence}`)
+      .filter(key => !localeStrings[key]?.trim());
+
+    expect(missing).toEqual([]);
   });
 });

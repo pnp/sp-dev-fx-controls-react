@@ -4,6 +4,7 @@ import { Log } from "@microsoft/sp-core-library";
 import { Persona, PersonaPresence, PersonaSize } from "@fluentui/react/lib/Persona";
 import { Stack } from "@fluentui/react/lib/Stack";
 import { Text } from "@fluentui/react/lib/Text";
+import strings from "ControlStrings";
 
 import { ITeamMenber } from "../../../../common/model/ITeamMember";
 import { useTeams } from "../../../../hooks";
@@ -14,15 +15,25 @@ const MAX_MEMBERS = 6;
 const PHOTO_URL = "/_layouts/15/userphoto.aspx?size=M&accountname=";
 const LOG_SOURCE = "[MyTeams]";
 
-const PRESENCES: { [availability: string]: { presence: PersonaPresence; title: string } } = {
-  Available: { presence: PersonaPresence.online, title: "Available" },
-  AvailableIdle: { presence: PersonaPresence.online, title: "Available" },
-  Away: { presence: PersonaPresence.away, title: "Away" },
-  BeRightBack: { presence: PersonaPresence.away, title: "Be right back" },
-  Busy: { presence: PersonaPresence.busy, title: "Busy" },
-  BusyIdle: { presence: PersonaPresence.busy, title: "Busy" },
-  DoNotDisturb: { presence: PersonaPresence.dnd, title: "Do not disturb" },
-  Offline: { presence: PersonaPresence.offline, title: "Offline" },
+const getPresence = (availability: string): { presence: PersonaPresence; title?: string } => {
+  switch (availability) {
+    case "Available":
+    case "AvailableIdle":
+      return { presence: PersonaPresence.online, title: strings.MyTeamsPresenceAvailable };
+    case "Away":
+      return { presence: PersonaPresence.away, title: strings.MyTeamsPresenceAway };
+    case "BeRightBack":
+      return { presence: PersonaPresence.away, title: strings.MyTeamsPresenceBeRightBack };
+    case "Busy":
+    case "BusyIdle":
+      return { presence: PersonaPresence.busy, title: strings.MyTeamsPresenceBusy };
+    case "DoNotDisturb":
+      return { presence: PersonaPresence.dnd, title: strings.MyTeamsPresenceDoNotDisturb };
+    case "Offline":
+      return { presence: PersonaPresence.offline, title: strings.MyTeamsPresenceOffline };
+    default:
+      return { presence: PersonaPresence.none };
+  }
 };
 
 interface IMemberAvatarProps {
@@ -32,7 +43,7 @@ interface IMemberAvatarProps {
 
 const MemberAvatar: React.FunctionComponent<IMemberAvatarProps> = ({ member, availability }) => {
   const { displayName, email } = member;
-  const { presence, title } = PRESENCES[availability] ?? { presence: PersonaPresence.none, title: undefined };
+  const { presence, title } = getPresence(availability);
   const label = title ? `${displayName}, ${title}` : displayName;
 
   return (

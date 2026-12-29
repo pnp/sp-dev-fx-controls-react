@@ -79,6 +79,12 @@ KPIPercentOfTotal: string;
   MyTeamsLoadingMessage: string;
   MyTeamsTeamChannelPublicMessage: string;
   MyTeamsTeamChannelTypeMessage: string;
+  MyTeamsPresenceAvailable: string;
+  MyTeamsPresenceAway: string;
+  MyTeamsPresenceBeRightBack: string;
+  MyTeamsPresenceBusy: string;
+  MyTeamsPresenceDoNotDisturb: string;
+  MyTeamsPresenceOffline: string;
 
   TeamPickerButtonRemoveTitle: string;
   TeamPickerSugestionsHeaderText: string;
