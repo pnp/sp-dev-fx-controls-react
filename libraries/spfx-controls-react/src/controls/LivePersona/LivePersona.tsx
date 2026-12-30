@@ -12,7 +12,7 @@ export const LivePersona: React.FunctionComponent<ILivePersonatProps> = (
 ) => {
   const [isComponentLoaded, setIsComponentLoaded] = useState<boolean>(false);
   const sharedLibrary = useRef<any>(); // eslint-disable-line @typescript-eslint/no-explicit-any
-  const { upn, template, disableHover, serviceScope } = props;
+  const { upn, template, disableHover, serviceScope, alwaysShowTemplate } = props;
 
   useEffect(() => {
     (async () => {
@@ -27,7 +27,7 @@ export const LivePersona: React.FunctionComponent<ILivePersonatProps> = (
     })().then(() => { /* no-op; */ }).catch(() => { /* no-op; */ });
   }, []);
 
-let renderPersona: JSX.Element = null;
+let renderPersona: JSX.Element = alwaysShowTemplate ? <div>{template}</div> : null;
 if (isComponentLoaded) {
     renderPersona = createElement(sharedLibrary.current.LivePersonaCard, {
         className: 'livePersonaCard',

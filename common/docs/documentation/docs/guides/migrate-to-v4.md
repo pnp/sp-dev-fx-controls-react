@@ -1,6 +1,6 @@
 # Migrating to v4
 
-This guide describes the PnPjs removal and the Fluent UI theme and utility package changes on the v4 development branch. It does not imply that v4 has been released or cover every change from earlier controls versions. The branch requires SPFx 1.24.1 or later (below 2.0.0), React 18 and the supported Node 22 development toolchain.
+This guide describes the PnPjs and Microsoft Graph Toolkit removal and the Fluent UI theme and utility package changes on the v4 development branch. It does not imply that v4 has been released or cover every change from earlier controls versions. The branch requires SPFx 1.24.1 or later (below 2.0.0), React 18 and the supported Node 22 development toolchain.
 
 ## Dependencies
 
@@ -55,6 +55,15 @@ Avoid importing them from `@fluentui/react` for this purpose. This library pins 
 This relies on both copies sharing one `@fluentui/utilities` package, which is what npm installs by default.
 
 To theme this library's controls, wrap them in `EnhancedThemeProvider` or `VariantThemeProvider`. With a `ThemeProvider` from a different copy of `@fluentui/react`, `Placeholder` and `TreeView` use the page's default theme unless you set their `theme` property.
+
+## Microsoft Graph Toolkit
+
+The controls no longer depend on `@microsoft/mgt-react` and `@microsoft/mgt-spfx`, because the Microsoft Graph Toolkit is retired. Only `MyTeams` used them, and its properties have not changed.
+
+- **The `mgt-spfx` solution package is no longer needed** in the tenant app catalog for this library. Before you remove it, check that no other solution uses it.
+- **`MyTeams` no longer sets the toolkit's global provider.** If your code uses toolkit components and relied on `MyTeams` for this, add the toolkit packages to your own `package.json` and set the provider yourself.
+- **`MyTeams` needs fewer permissions.** It uses `Presence.Read.All` for presence and `User.ReadBasic.All` for person cards. Both are optional. See [MyTeams permissions](../controls/MyTeams.md#msgraph-permissions-required).
+- **`MyTeams` looks slightly different.** Members are shown with Fluent UI v8 avatars. With `enablePersonCardInteraction`, the SharePoint person card opens instead of the toolkit's card.
 
 ## Public type imports
 

@@ -10,8 +10,12 @@ const strings = {
   DetailsListNoItems: 'No items to display',
 };
 
-module.exports = new Proxy(strings, {
+const controlStrings = new Proxy(strings, {
   get(target, property) {
+    if (property === 'default') {
+      return controlStrings;
+    }
+
     if (property in target) {
       return target[property];
     }
@@ -19,3 +23,5 @@ module.exports = new Proxy(strings, {
     return typeof property === 'string' ? property : undefined;
   },
 });
+
+module.exports = controlStrings;

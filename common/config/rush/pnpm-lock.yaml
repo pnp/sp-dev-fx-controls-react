@@ -206,12 +206,9 @@ importers:
       '@microsoft/decorators':
         specifier: 1.24.1
         version: 1.24.1
-      '@microsoft/mgt-react':
-        specifier: 3.1.3
-        version: 3.1.3(react-dom@18.3.1)(react@18.3.1)
-      '@microsoft/mgt-spfx':
-        specifier: 3.1.3
-        version: 3.1.3
+      '@microsoft/microsoft-graph-types':
+        specifier: ^2.1.0
+        version: 2.43.1
       '@monaco-editor/loader':
         specifier: ^1.3.1
         version: 1.7.0
@@ -309,9 +306,6 @@ importers:
       '@microsoft/eslint-plugin-spfx':
         specifier: 1.24.1
         version: 1.24.1(eslint@9.37.0)(typescript@5.8.3)
-      '@microsoft/microsoft-graph-types':
-        specifier: ^2.1.0
-        version: 2.43.1
       '@microsoft/sp-adaptive-card-extension-base':
         specifier: 1.24.1
         version: 1.24.1(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)(scheduler@0.20.2)
@@ -3276,16 +3270,6 @@ packages:
       react: 18.3.1
       tslib: 2.3.1
 
-  /@fluentui/web-components@2.6.1:
-    resolution: {integrity: sha1-Sch3bRC7JWBeuyOf7o88euxlo7o=}
-    dependencies:
-      '@microsoft/fast-colors': 5.3.1
-      '@microsoft/fast-element': 1.14.0
-      '@microsoft/fast-foundation': 2.50.0
-      '@microsoft/fast-web-utilities': 5.4.1
-      tslib: 2.3.1
-    dev: false
-
   /@griffel/core@1.21.4:
     resolution: {integrity: sha512-Pt6tjaBCOYYC76L7U5yl3r+UqOGXEbeskvYuqUsUzaVQR2ueoMErA2+bRjvVPFr8NvvhPVU+QNBqd9Deg5st2A==}
     dependencies:
@@ -4193,16 +4177,6 @@ packages:
     resolution: {integrity: sha1-T8VsFcWAua233DwzOhNOVAtEv7E=}
     dev: true
 
-  /@lit-labs/ssr-dom-shim@1.6.0:
-    resolution: {integrity: sha1-aT4Sm4CXQf0j6Y/LV+Qf09CC2xo=}
-    dev: false
-
-  /@lit/reactive-element@1.6.3:
-    resolution: {integrity: sha1-JbTuziWSEyhF0wPgkbrZsEzc/gM=}
-    dependencies:
-      '@lit-labs/ssr-dom-shim': 1.6.0
-    dev: false
-
   /@mapbox/jsonlint-lines-primitives@2.0.3:
     resolution: {integrity: sha1-fXsLlx+69tYJUycttN8DAg0/sAQ=}
     engines: {node: '>= 22'}
@@ -4358,110 +4332,12 @@ packages:
       - typescript
     dev: true
 
-  /@microsoft/fast-colors@5.3.1:
-    resolution: {integrity: sha1-3vxZh0F25CMWvn5tJMMYherYylY=}
-    dev: false
-
-  /@microsoft/fast-element@1.14.0:
-    resolution: {integrity: sha1-ZSKxbVV4hkOwRBP6sCBeXpuk1ck=}
-    dev: false
-
-  /@microsoft/fast-foundation@2.50.0:
-    resolution: {integrity: sha1-YGdlYd9c6LrQYOS3/refjc6VJDE=}
-    dependencies:
-      '@microsoft/fast-element': 1.14.0
-      '@microsoft/fast-web-utilities': 5.4.1
-      tabbable: 5.3.3
-      tslib: 1.14.1
-    dev: false
-
-  /@microsoft/fast-web-utilities@5.4.1:
-    resolution: {integrity: sha1-jjCC7i/ytUZ/F+fLH7AbDkkGtx8=}
-    dependencies:
-      exenv-es6: 1.1.1
-    dev: false
-
   /@microsoft/load-themed-styles@1.10.292:
     resolution: {integrity: sha1-VYdafoMQyd1J0mVH1lu9W6ohrGQ=}
     dev: true
 
   /@microsoft/load-themed-styles@1.10.295:
     resolution: {integrity: sha1-08jXqxhvQicnuhEtbr5f6OQQUdk=}
-
-  /@microsoft/mgt-components@3.1.3:
-    resolution: {integrity: sha1-wmwlMg6rs/hp8iYFrB0ns1qtrr4=}
-    dependencies:
-      '@fluentui/web-components': 2.6.1
-      '@microsoft/mgt-element': 3.1.3
-      '@microsoft/microsoft-graph-client': 3.0.2
-      '@microsoft/microsoft-graph-types': 2.43.1
-      '@microsoft/microsoft-graph-types-beta': 0.29.0-preview
-      office-ui-fabric-core: 11.1.0
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - buffer
-      - stream-browserify
-    dev: false
-
-  /@microsoft/mgt-element@3.1.3:
-    resolution: {integrity: sha1-Jp0MAoCJsMPnHOW8uMkO4MGHbVY=}
-    dependencies:
-      '@microsoft/microsoft-graph-client': 3.0.2
-      idb: 6.0.0
-      lit: 2.8.0
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - buffer
-      - stream-browserify
-    dev: false
-
-  /@microsoft/mgt-react@3.1.3(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-NoZX0z/8MBLfyjFrcpqS2nbRSus=}
-    peerDependencies:
-      react: 18.3.1
-      react-dom: 18.3.1
-    dependencies:
-      '@microsoft/mgt-components': 3.1.3
-      '@microsoft/mgt-element': 3.1.3
-      '@microsoft/microsoft-graph-types': 2.43.1
-      '@microsoft/microsoft-graph-types-beta': 0.29.0-preview
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-      wc-react: 0.5.1
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - buffer
-      - stream-browserify
-    dev: false
-
-  /@microsoft/mgt-sharepoint-provider@3.1.3:
-    resolution: {integrity: sha1-6seRhdtu96xNIF2wDsdFgR2anJ8=}
-    dependencies:
-      '@microsoft/mgt-element': 3.1.3
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - buffer
-      - stream-browserify
-    dev: false
-
-  /@microsoft/mgt-spfx@3.1.3:
-    resolution: {integrity: sha1-KwElQYEk/lGKM8DlMfy5DfFunZg=}
-    engines: {node: '>=16.13.0 <17.0.0 || >=18.17.1 <19.0.0'}
-    dependencies:
-      '@microsoft/mgt-components': 3.1.3
-      '@microsoft/mgt-element': 3.1.3
-      '@microsoft/mgt-sharepoint-provider': 3.1.3
-      tslib: 2.3.1
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - buffer
-      - stream-browserify
-    dev: false
 
   /@microsoft/microsoft-graph-client@1.7.2-spfx:
     resolution: {integrity: sha1-lHa1lMy7GC4Yg9LGPoDqn3/Duqw=}
@@ -4493,12 +4369,9 @@ packages:
       '@babel/runtime': 7.29.7
       tslib: 2.3.1
 
-  /@microsoft/microsoft-graph-types-beta@0.29.0-preview:
-    resolution: {integrity: sha1-D1ceK7Ca033iS75ro0cD/v4xQpQ=}
-    dev: false
-
   /@microsoft/microsoft-graph-types@2.43.1:
     resolution: {integrity: sha1-T6F4qdGxNypctkgBOsnu1LEYRyU=}
+    dev: false
 
   /@microsoft/recognizers-text-data-types-timex-expression@1.3.0:
     resolution: {integrity: sha1-/F1YbIJuR46Ed7f8sh6eKDDoHGc=}
@@ -6232,10 +6105,6 @@ packages:
   /@types/tough-cookie@4.0.5:
     resolution: {integrity: sha1-y24qaRtwyxd8bjrpwdLosuqM0wQ=}
     dev: true
-
-  /@types/trusted-types@2.0.7:
-    resolution: {integrity: sha1-usywepcLkXB986PoumiWxX6tLRE=}
-    dev: false
 
   /@types/uuid@8.3.4:
     resolution: {integrity: sha1-vYakNhffBZR4fTi3NfVcgFvs8bw=}
@@ -9567,11 +9436,6 @@ packages:
       strip-final-newline: 2.0.0
     dev: true
 
-  /exenv-es6@1.1.1:
-    resolution: {integrity: sha1-gLeoxa8k1TMx91W6wH6Eq7H23mc=}
-    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
-    dev: false
-
   /exit-x@0.2.2:
     resolution: {integrity: sha1-H5BS3juNmaaWsQ2tW87ZvdXDqmQ=}
     engines: {node: '>= 0.8.0'}
@@ -10925,10 +10789,6 @@ packages:
     dependencies:
       postcss: 8.5.28
     dev: true
-
-  /idb@6.0.0:
-    resolution: {integrity: sha1-ANYJK5SBOM+b68nc3cTfi/YL8Kw=}
-    dev: false
 
   /identity-obj-proxy@3.0.0:
     resolution: {integrity: sha1-lNK9qWCERT7zb7xarsN+D3nx/BQ=}
@@ -12843,28 +12703,6 @@ packages:
       uc.micro: 2.1.0
     dev: false
 
-  /lit-element@3.3.3:
-    resolution: {integrity: sha1-ELwZcCuW71QWz3pwF3JVv7F7Mgk=}
-    dependencies:
-      '@lit-labs/ssr-dom-shim': 1.6.0
-      '@lit/reactive-element': 1.6.3
-      lit-html: 2.8.0
-    dev: false
-
-  /lit-html@2.8.0:
-    resolution: {integrity: sha1-lkVqS7TucXuafS+UVioWUJ05v/o=}
-    dependencies:
-      '@types/trusted-types': 2.0.7
-    dev: false
-
-  /lit@2.8.0:
-    resolution: {integrity: sha1-TYOK4DBZv5yvoG5cYdiswAgel04=}
-    dependencies:
-      '@lit/reactive-element': 1.6.3
-      lit-element: 3.3.3
-      lit-html: 2.8.0
-    dev: false
-
   /load-json-file@1.1.0:
     resolution: {integrity: sha1-lWkFcI1YtLq0wiYbBPWfMcmTdMA=}
     engines: {node: '>=0.10.0'}
@@ -13650,10 +13488,6 @@ packages:
 
   /office-ui-fabric-core@11.0.1:
     resolution: {integrity: sha1-9HaWgK+uSfBnq00XfJhfxHJ6VdQ=}
-
-  /office-ui-fabric-core@11.1.0:
-    resolution: {integrity: sha1-N1j47yRMakOttVf1NO0hAvO8nyE=}
-    dev: false
 
   /on-finished@2.4.1:
     resolution: {integrity: sha1-WMjEQRblSEWtV/FKsQsDUzGErD8=}
@@ -16380,10 +16214,6 @@ packages:
       '@pkgr/core': 0.3.6
     dev: true
 
-  /tabbable@5.3.3:
-    resolution: {integrity: sha1-qsD/iMc7ItbDxaULFYYxAAa0f78=}
-    dev: false
-
   /tabster@8.8.1:
     resolution: {integrity: sha1-GNEwslS66xE9A7dgbon6kLdncSI=}
     dependencies:
@@ -17197,10 +17027,6 @@ packages:
     dependencies:
       minimalistic-assert: 1.0.1
     dev: true
-
-  /wc-react@0.5.1:
-    resolution: {integrity: sha1-FRbnHV3M8uCljA2mv8GUo+NDwQ4=}
-    dev: false
 
   /web-streams-polyfill@3.3.3:
     resolution: {integrity: sha1-IHO5Gi/bH7+9QB594KyfghTOy0s=}
