@@ -1,4 +1,4 @@
-import { ThemeProvider } from '@fluentui/react-theme-provider';
+import { ThemeContext, ThemeProvider, useTheme } from '@fluentui/react/lib/Theme';
 import { getVariant, VariantThemeType } from "@fluentui/scheme-utilities";
 import { initializeIcons } from '@fluentui/react/lib/Icons';
 import { createTheme, getTheme, IPalette, ITheme } from "@fluentui/react/lib/Styling";
@@ -8,7 +8,6 @@ import { fluentUITeamsDarkTheme } from '../../common/fluentUIThemes/FluentUITeam
 import { fluentUITeamsDefaultTheme } from '../../common/fluentUIThemes/FluentUITeamsDefaultTheme';
 import { fluentUITeamsHighContrastTheme } from '../../common/fluentUIThemes/FluentUITeamsHighContrastTheme';
 import IEnhancedThemeProviderProps from './IEnhancedThemeProviderProps';
-import { ThemeContext, useTheme } from '@fluentui/react-theme-provider';
 import * as telemetry from '../../common/telemetry';
 import { IMicrosoftTeams, WebPartContext } from '@microsoft/sp-webpart-base';
 

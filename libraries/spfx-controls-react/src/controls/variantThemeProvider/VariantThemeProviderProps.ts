@@ -1,4 +1,4 @@
-import { ThemeProviderProps } from "@fluentui/react-theme-provider/lib/ThemeProvider.types";
+import { ThemeProviderProps } from "@fluentui/react/lib/Theme";
 
 export interface VariantThemeProviderProps extends ThemeProviderProps {
     variantType?: VariantType;

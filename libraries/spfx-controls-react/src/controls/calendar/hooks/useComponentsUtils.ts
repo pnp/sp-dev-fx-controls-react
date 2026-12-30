@@ -3,7 +3,7 @@ import * as React from 'react';
 import { EBreakPoints } from '../constants';
 
 import { tokens } from '@fluentui/react-components';
-import { IBaseProps } from '@uifabric/utilities';
+import { IBaseProps } from '@fluentui/react/lib/Utilities';
 import { THorizontalSpacing } from '../baseComponentProps/THorizontalSpacing';
 import { TPading } from '../baseComponentProps/TPading';
 import { TVerticalSpacing } from '../baseComponentProps/TVerticalSpacing';

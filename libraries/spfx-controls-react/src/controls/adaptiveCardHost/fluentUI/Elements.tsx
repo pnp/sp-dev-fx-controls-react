@@ -1,4 +1,4 @@
-import { IStyle, ThemeProvider } from "@fluentui/react-theme-provider";
+import { ThemeProvider } from "@fluentui/react/lib/Theme";
 import { Action, ActionProperty, CardElement, Choice, Input, TimeProperty } from "adaptivecards/lib/card-elements";
 import { ValidationResults } from "adaptivecards/lib/card-object";
 import { CardObjectRegistry } from "adaptivecards/lib/registry";
@@ -14,7 +14,7 @@ import { IDropdown, IDropdownOption } from "@fluentui/react/lib/Dropdown";
 import { initializeIcons } from "@fluentui/react/lib/Icons";
 import { ISpinButton, SpinButton } from "@fluentui/react/lib/SpinButton";
 import { Stack } from "@fluentui/react/lib/Stack";
-import { ITheme } from "@fluentui/react/lib/Styling";
+import { IStyle, ITheme } from "@fluentui/react/lib/Styling";
 import { ITextField, TextField } from "@fluentui/react/lib/TextField";
 import { IToggle, Toggle } from "@fluentui/react/lib/Toggle";
 import * as React from "react";

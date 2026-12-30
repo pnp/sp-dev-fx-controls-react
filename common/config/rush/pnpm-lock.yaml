@@ -146,6 +146,9 @@ importers:
       '@emotion/css':
         specifier: ^11.13.4
         version: 11.13.5
+      '@fluentui/font-icons-mdl2':
+        specifier: ^8.5.12
+        version: 8.5.75(@types/react@18.2.79)(react@18.3.1)
       '@fluentui/merge-styles':
         specifier: 8.5.12
         version: 8.5.12
@@ -182,9 +185,6 @@ importers:
       '@fluentui/react-text':
         specifier: 9.4.26
         version: 9.4.26(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@fluentui/react-theme-provider':
-        specifier: ^0.19.16
-        version: 0.19.16(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
       '@fluentui/scheme-utilities':
         specifier: ^8.2.12
         version: 8.3.74(@types/react@18.2.79)(react@18.3.1)
@@ -218,15 +218,6 @@ importers:
       '@pnp/telemetry-js':
         specifier: 2.0.0
         version: 2.0.0
-      '@uifabric/icons':
-        specifier: 7.9.5
-        version: 7.9.5(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@uifabric/react-hooks':
-        specifier: 7.16.4
-        version: 7.16.4(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@uifabric/utilities':
-        specifier: 7.38.2
-        version: 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
       adaptive-expressions:
         specifier: 4.22.3
         version: 4.22.3
@@ -1792,24 +1783,6 @@ packages:
       - react-dom
       - scheduler
 
-  /@fluentui/react-compose@0.19.24(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-mQOUENTJrXc+b7bVwcnfcb1Aaps=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      react: 18.3.1
-    dependencies:
-      '@types/classnames': 2.3.4
-      '@types/react': 18.2.79
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      classnames: 2.5.1
-      react: 18.3.1
-      tslib: 1.14.1
-    transitivePeerDependencies:
-      - '@types/react-dom'
-      - react-dom
-    dev: false
-
   /@fluentui/react-context-selector@9.2.20(@types/react@18.2.79)(react@18.3.1)(scheduler@0.20.2):
     resolution: {integrity: sha512-7AcVVBYIedph3S5yNLhwBQUO5yYE8shfroAt8b7Z0pkLqrWaFulUC7Ysi6mkzPhKgnKRrrNZkZfrZ9kWkLWzQg==}
     peerDependencies:
@@ -2750,18 +2723,6 @@ packages:
       '@types/react': 18.2.79
       react: 18.3.1
 
-  /@fluentui/react-stylesheets@0.2.9(@types/react@18.2.79)(react@18.3.1):
-    resolution: {integrity: sha1-ZRDrNgYU6k9wk34Y4cHoNMu1Lfs=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      react: 18.3.1
-    dependencies:
-      '@types/react': 18.2.79
-      '@uifabric/set-version': 7.0.24
-      react: 18.3.1
-      tslib: 1.14.1
-    dev: false
-
   /@fluentui/react-swatch-picker@9.6.2(@types/react@18.2.79)(react@18.3.1)(scheduler@0.20.2):
     resolution: {integrity: sha512-ytqquh7zHpFvv90wpMTDPPo6nlN4mG4htw08Ykz3Ns2D8WAdXl0dkq8k3gCzqDWBGjjqvoPnQkMu7H6nAkkA5w==}
     peerDependencies:
@@ -3025,29 +2986,6 @@ packages:
     transitivePeerDependencies:
       - scheduler
 
-  /@fluentui/react-theme-provider@0.19.16(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-saNUUPcjW76jweh7MC27LpTMiZs=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      react: 18.3.1
-    dependencies:
-      '@fluentui/react-compose': 0.19.24(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@fluentui/react-stylesheets': 0.2.9(@types/react@18.2.79)(react@18.3.1)
-      '@fluentui/react-window-provider': 1.0.6(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@fluentui/theme': 1.7.13(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@types/react': 18.2.79
-      '@uifabric/merge-styles': 7.20.2
-      '@uifabric/react-hooks': 7.16.4(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      classnames: 2.5.1
-      react: 18.3.1
-      tslib: 1.14.1
-    transitivePeerDependencies:
-      - '@types/react-dom'
-      - react-dom
-    dev: false
-
   /@fluentui/react-theme@9.2.2:
     resolution: {integrity: sha1-XJwhq80rSQc6sl9zb0HDhs/84KQ=}
     dependencies:
@@ -3197,22 +3135,6 @@ packages:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
-  /@fluentui/react-window-provider@1.0.6(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-pJ2u7MeQMvhJsykHJr86quMrUP0=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': '>=16.8.0 <18.0.0'
-      react: 18.3.1
-      react-dom: 18.3.1
-    dependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': 18.2.25
-      '@uifabric/set-version': 7.0.24
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-      tslib: 1.14.1
-    dev: false
-
   /@fluentui/react-window-provider@2.3.2(@types/react@18.2.79)(react@18.3.1):
     resolution: {integrity: sha1-tID99NqGAYF9hGl3Xk8xjCXov1M=}
     peerDependencies:
@@ -3320,24 +3242,6 @@ packages:
       '@babel/runtime': 7.29.7
       csstype: 3.2.3
       lodash: 4.17.23
-    dev: false
-
-  /@fluentui/theme@1.7.13(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-+KbuTiU8E7THtsveUarTDWORAoE=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': '>=16.8.0 <18.0.0'
-      react: 18.3.1
-      react-dom: 18.3.1
-    dependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': 18.2.25
-      '@uifabric/merge-styles': 7.20.2
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-      tslib: 1.14.1
     dev: false
 
   /@fluentui/theme@2.7.3(@types/react@18.2.79)(react@18.3.1):
@@ -6010,13 +5914,6 @@ packages:
       '@types/node': 26.6.4
     dev: true
 
-  /@types/classnames@2.3.4:
-    resolution: {integrity: sha1-Gh/fUCPvIWIZ8T5wJUP5zps5RWA=}
-    deprecated: This is a stub types definition. classnames provides its own type definitions, so you do not need this installed.
-    dependencies:
-      classnames: 2.5.1
-    dev: false
-
   /@types/color-convert@3.0.1:
     resolution: {integrity: sha1-fDNGE2/nQj3+E9TQz5LT11UyCMg=}
     deprecated: This is a stub types definition. color-convert provides its own type definitions, so you do not need this installed.
@@ -6527,83 +6424,9 @@ packages:
       - supports-color
     dev: true
 
-  /@uifabric/icons@7.9.5(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-LFxDLIYdrHT6/D/ngwDRFF2+m30=}
-    dependencies:
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/styling': 7.25.1(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      tslib: 1.14.1
-    transitivePeerDependencies:
-      - '@types/react'
-      - '@types/react-dom'
-      - react
-      - react-dom
-    dev: false
-
-  /@uifabric/merge-styles@7.20.2:
-    resolution: {integrity: sha1-39jyCvOS0ECBBgAV2B077JyMU/o=}
-    dependencies:
-      '@uifabric/set-version': 7.0.24
-      tslib: 1.14.1
-    dev: false
-
-  /@uifabric/react-hooks@7.16.4(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-XzhuNV3rkSerWYqhO3WqyWnHA6o=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': '>=16.8.0 <18.0.0'
-      react: 18.3.1
-      react-dom: 18.3.1
-    dependencies:
-      '@fluentui/react-window-provider': 1.0.6(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@types/react': 18.2.79
-      '@types/react-dom': 18.2.25
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-      tslib: 1.14.1
-    dev: false
-
   /@uifabric/set-version@7.0.24:
     resolution: {integrity: sha1-jGfY8dZ8FjahcO+otiITLaLSlKk=}
     dependencies:
-      tslib: 1.14.1
-    dev: false
-
-  /@uifabric/styling@7.25.1(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-sDul3+SUeZjaVlOaGfLoFcI/0Q8=}
-    dependencies:
-      '@fluentui/theme': 1.7.13(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      '@microsoft/load-themed-styles': 1.10.295
-      '@uifabric/merge-styles': 7.20.2
-      '@uifabric/set-version': 7.0.24
-      '@uifabric/utilities': 7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1)
-      tslib: 1.14.1
-    transitivePeerDependencies:
-      - '@types/react'
-      - '@types/react-dom'
-      - react
-      - react-dom
-    dev: false
-
-  /@uifabric/utilities@7.38.2(@types/react-dom@18.2.25)(@types/react@18.2.79)(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha1-W8ut/9ZyUmhrxk5dW5LA1b4iWKc=}
-    peerDependencies:
-      '@types/react': 18.2.79
-      '@types/react-dom': '>=16.8.0 <18.0.0'
-      react: 18.3.1
-      react-dom: 18.3.1
-    dependencies:
-      '@fluentui/dom-utilities': 1.1.2
-      '@types/react': 18.2.79
-      '@types/react-dom': 18.2.25
-      '@uifabric/merge-styles': 7.20.2
-      '@uifabric/set-version': 7.0.24
-      prop-types: 15.8.1
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
       tslib: 1.14.1
     dev: false
 

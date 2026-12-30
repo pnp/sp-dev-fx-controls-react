@@ -1,4 +1,4 @@
-import Icons from '@uifabric/icons/lib/data/AllIconNames.json';
+import Icons from '@fluentui/font-icons-mdl2/lib/data/AllIconNames.json';
 
 interface IFluentIcon {
   name: string;

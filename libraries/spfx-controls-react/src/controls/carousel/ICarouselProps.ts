@@ -1,5 +1,5 @@
 import * as  React from 'react';
-import { ICssInput } from "@uifabric/utilities/lib";
+import { ICssInput } from "@fluentui/react/lib/Utilities";
 import { ICarouselImageProps } from "./CarouselImage";
 
 /**

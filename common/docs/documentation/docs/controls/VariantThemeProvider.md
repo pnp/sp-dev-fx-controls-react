@@ -46,16 +46,17 @@ const customThemeColors: IThemeColors = {
 </VariantThemeProvider>
 ```
 
+To read the theme in a child component, import `useTheme` or `ThemeContext` from `@pnp/spfx-controls-react/lib/EnhancedThemeProvider`. See [Fluent UI theme provider](../guides/migrate-to-v4.md#fluent-ui-theme-provider).
+
 ## Implementation
 
-The `VariantThemeProvider` control can be configured with the following properties (inherits all the properties present in the FluentUI ThemeProvider control):
+The `VariantThemeProvider` control can be configured with the following properties (inherits all the properties present in the Fluent UI v8 `ThemeProvider` control from `@fluentui/react`):
 
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
 | as | React.ElementType | no | A component that should be used as the root element of the ThemeProvider component. |
 | ref | React.Ref&lt;HTMLElement&gt; | no | Optional ref to the root element. |
 | theme | PartialTheme \| Theme | no | Defines the theme provided by the user. |
-| renderer | StyleRenderer | no | Optional interface for registering dynamic styles. Defaults to using `merge-styles`. Use this to opt into a particular rendering implementation, such as `emotion`, `styled-components`, or `jss`. Note: performance will differ between all renders. Please measure your scenarios before using an alternative implementation. |
 | applyTo | element \| body \| none | no | Defines where body-related theme is applied to. Setting to 'element' will apply body styles to the root element of this control. Setting to 'body' will apply body styles to document body. Setting to 'none' will not apply body styles to either element or body. |
 | variantType | VariantType | no | Variant type to apply to the theme. |
 | themeColors | IThemeColors | no | Object used to generate a new theme from colors. |

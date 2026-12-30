@@ -1,5 +1,4 @@
-import { ThemeContext } from '@fluentui/react-theme-provider/lib/ThemeContext';
-import { Theme } from '@fluentui/react-theme-provider/lib/types';
+import { Theme, ThemeContext } from '@fluentui/react/lib/Theme';
 import { PrimaryButton } from '@fluentui/react/lib/Button';
 import { Icon } from '@fluentui/react/lib/Icon';
 import * as React from 'react';

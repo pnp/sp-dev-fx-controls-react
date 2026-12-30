@@ -8,7 +8,7 @@ The reasons behind this control are many and concern the use of Fluent UI contro
 
 Therefore, the control is to be considered as a sort of `wrapper for all react and non-react controls` that you want to add to the web part.
 
-The control `extends the functionality of the Fluent UI ThemeProvider control` (currently in version 7) by adding some logic thanks to the information contained in the 'context' property, that is:
+The control `extends the functionality of the Fluent UI v8 ThemeProvider control` from `@fluentui/react` by adding some logic thanks to the information contained in the 'context' property, that is:
 
 - If the web part is hosted inside SharePoint, the theme passed through the 'Theme' property will be used or the default one of the current site will be taken.
 - If the web part is hosted within Teams, the "Theme" property will be ignored and using the "Context" property checks which theme is currently applied and adds a handler to notify when the theme is changed. This allows you to manage the change of theme in Teams in real-time, without having to reload the Tab or the Personal App.
@@ -61,6 +61,8 @@ import { EnhancedThemeProvider, getDefaultTheme, useTheme, ThemeContext } from "
 The control provides the passage and/or creation of the theme according to what has been said before.
 In order to access the theme, from child controls, there are two modes, one for function-based controls, one for class-based controls.
 
+Import `useTheme` and `ThemeContext` from `@pnp/spfx-controls-react/lib/EnhancedThemeProvider`, as shown above. Your project can have a different copy of `@fluentui/react` from this library, and each copy has its own `ThemeContext`. See [Fluent UI theme provider](../guides/migrate-to-v4.md#fluent-ui-theme-provider) for what works across copies.
+
 - Access the theme from the child control using a function component:
 
 ```TypeScript
@@ -108,7 +110,6 @@ The `EnhancedThemeProvider` control can be configured with the following propert
 | as |  React.ElementType | no | A component that should be used as the root element of the ThemeProvider component. |
 | ref | React.Ref&lt;HTMLElement&gt; | no | Optional ref to the root element. |
 | theme | PartialTheme \| Theme | no | Defines the theme provided by the user. |
-| renderer | StyleRenderer | no | Optional interface for registering dynamic styles. Defaults to using `merge-styles`. Use this to opt into a particular rendering implementation, such as `emotion`, `styled-components`, or `jss`. Note: performance will differ between all renders. Please measure your scenarios before using an alternative implementation. |
 | applyTo | 'element' \| 'body' \| 'none' | no | Defines where body-related theme is applied to. Setting to 'element' will apply body styles to the root element of ThemeProvider. Setting to 'body' will apply body styles to document body. Setting to 'none' will not apply body styles to either element or body.|
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/EnhancedThemeProvider)

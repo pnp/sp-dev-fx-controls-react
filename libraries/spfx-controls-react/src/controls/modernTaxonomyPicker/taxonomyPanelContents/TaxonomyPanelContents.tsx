@@ -15,7 +15,7 @@ import { ITermInfo,
        } from '../../../services/SPTaxonomyService.types';
 import { Guid } from '@microsoft/sp-core-library';
 import * as strings from 'ControlStrings';
-import { useForceUpdate } from '@uifabric/react-hooks';
+import { useForceUpdate } from '@fluentui/react-hooks';
 import { ModernTermPicker } from '../modernTermPicker/ModernTermPicker';
 import { IReadonlyTheme } from "@microsoft/sp-component-base";
 import { IModernTermPickerProps } from '../modernTermPicker/ModernTermPicker.types';

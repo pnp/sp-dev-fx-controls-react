@@ -6,7 +6,7 @@ import {
   ITermStoreInfo,
   TaxonomyTreeUpdateCallback
 } from '../../services/SPTaxonomyService.types';
-import { useId } from '@uifabric/react-hooks';
+import { useId } from '@fluentui/react-hooks';
 import * as strings from 'ControlStrings';
 import {
   DefaultButton, IButtonStyles, IconButton, PrimaryButton
