@@ -15,7 +15,7 @@ Here is an example of the control in action:
 
 ## Installation
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ## Importing the Calendar Control
@@ -23,8 +23,7 @@ Here is an example of the control in action:
 To use the Calendar Control in your React project, import it as follows:
 
 ```typescript
-import { Calendar } from '@pnp/spfx-controls-react/lib/calendar';
-import { IEvent } from '@pnp/spfx-controls-react/lib/calendar/IEvent';
+import { Calendar, IEvent } from '@pnp/spfx-controls-react/lib/Calendar';
 ```
 
 ## Calendar Props
@@ -34,15 +33,16 @@ The Calendar Control accepts the following props:
 | Property       | Type                   | Required | Description                                                                    |
 | -------------- | ---------------------- | -------- | ------------------------------------------------------------------------------ |
 | events         | IEvent[]               | Yes      | List of events to display in the calendar.                                     |
-| height         | string \| number       | No       | Height of the calendar.                                                        |
-| theme          | Theme                  | No       | Theme to apply to the calendar.                                                |
+| height         | string \| number       | No       | Height of the calendar. Defaults to `800`.                                     |
+| theme          | Theme                  | No       | Fluent UI v9 theme to apply to the calendar. Defaults to `webLightTheme`.      |
 | onMonthChange  | (date: Date) => void   | No       | Callback function triggered when the month changes.                            |
 | onDayChange    | (date: Date) => void   | No       | Callback function triggered when the day changes.                              |
 | onWeekChange   | (date: Date) => void   | No       | Callback function triggered when the week changes.                             |
 | onNext         | (date: Date) => void   | No       | Callback function triggered when navigating to the next period.                |
 | onPrev         | (date: Date) => void   | No       | Callback function triggered when navigating to the previous period.            |
 | onViewChange   | (view: string) => void | No       | Callback function triggered when the view changes.                             |
-| onDaySlotClick | (date: Date) => void   | No       | Callback function triggered when an event is clicked on day slot on Month view |
+| onDaySlotClick | (date: Date) => void   | No       | Callback function triggered when a day slot is clicked in the Month view.      |
+| defaultView    | ECalendarViews         | No       | View shown first: `Day`, `Week` or `Month`. Defaults to `Month`. Import `ECalendarViews` from `@pnp/spfx-controls-react/lib/controls/calendar/models/ECalendarViews`. |
 
 ## Event Object (IEvent)
 
@@ -72,8 +72,7 @@ Events displayed in the calendar are represented using the `IEvent` interface:
 | enableOnHover       | boolean                        | No       | Whether to enable hover effects on events.                     |
 | imageUrl            | string                         | No       | URL for an event-related image.                                |
 | webLink             | string                         | No       | URL to navigate to event details.                              |
-| color               | string                         | No       | Custom color for the event.                                    |
-| backgroundColor     | string                         | No       | Custom background color for the event.                         |
+| color               | AvatarNamedColor               | No       | Named Fluent UI v9 avatar color for the event, for example `"blue"` or `"dark-red"`. |
 
 ## Attendee Object (IAttendee)
 
@@ -83,7 +82,7 @@ The `IAttendee` interface represents an attendee of an event:
 | -------- | ------ | -------- | ----------------------------------- |
 | id       | string | Yes      | Unique identifier for the attendee. |
 | name     | string | Yes      | Name of the attendee.               |
-| email    | string | No       | Email of the attendee.              |
+| email    | string | Yes      | Email of the attendee.              |
 | role     | string | No       | Role of the attendee in the event.  |
 | imageUrl | string | No       | URL for the attendee's image.       |
 
@@ -92,9 +91,8 @@ The `IAttendee` interface represents an attendee of an event:
 Here’s an example of how to integrate the Calendar Control in a React component:
 
 ```typescript
-import React from 'react';
-import { Calendar } from '@pnp/spfx-controls-react/lib/calendar';
-import { IEvent } from '@pnp/spfx-controls-react/lib/calendar/IEvent';
+import * as React from 'react';
+import { Calendar, IEvent } from '@pnp/spfx-controls-react/lib/Calendar';
 
 const events: IEvent[] = [
   {
@@ -103,7 +101,10 @@ const events: IEvent[] = [
     start: '2025-02-15T10:00:00',
     end: '2025-02-15T11:00:00',
     location: 'Microsoft Teams',
-    attendees: [{ name: 'AJ' }, { name: 'ML' }],
+    attendees: [
+      { id: '1', name: 'Alex Johnson', email: 'alex.johnson@contoso.com' },
+      { id: '2', name: 'Maria Lopez', email: 'maria.lopez@contoso.com' },
+    ],
     category: 'Meeting',
     isOnlineMeeting: true,
   },
@@ -122,7 +123,6 @@ const MyCalendar = () => {
     <Calendar
       events={events}
       height={800}
-      theme={theme}
       onViewChange={(view) => console.log(`View changed to: ${view}`)}
       onDayChange={(date) => console.log(`Day changed to: ${date}`)}
       onWeekChange={(date) => console.log(`Week changed to: ${date}`)}

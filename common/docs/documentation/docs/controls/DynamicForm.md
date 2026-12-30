@@ -1,16 +1,13 @@
 # Dynamic Form
 
-The v4 development branch retains both taxonomy modes and the form's existing
-features while removing PnPjs. `onSubmitted` now receives saved data plus a plain
-item reference; rename `returnListItemInstanceOnSubmit` to
-`returnListItemReferenceOnSubmit`. See the [before/after migration examples](../guides/migrate-to-v4.md#dynamicform-submission)
-and notes about ETags, retries and a successful write followed by a failed read.
-
 This control can dynamically generate SharePoint list or SharePoint document library form and everything controlled through list setting.
+
+!!! note
+    In v4, `onSubmitted` receives a plain item reference instead of a PnPjs item, and `returnListItemInstanceOnSubmit` is renamed to `returnListItemReferenceOnSubmit`. See [DynamicForm submission](../guides/migrate-to-v4.md#dynamicform-submission) for examples and error handling.
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
@@ -62,14 +59,17 @@ The `DynamicForm` can be configured with the following properties:
 | hiddenFields | string[] | no | InternalName of fields that should be hidden. Default value is `false`|
 | onListItemLoaded | (listItemData: any) => Promise&lt;void&gt; | no | List item loaded handler. Allows to access list item information after it's loaded.|
 | onBeforeSubmit | (listItemData: any) => Promise&lt;boolean&gt; | no | Before submit handler. Allows to modify the object to be submitted or cancel the submission. To cancel, return `true`.|
-| onSubmitted | (listItemData: any, listItem?: IDynamicFormItemReference) => void or Promise<void> | no | Receives saved item data and an optional reference containing webAbsoluteUrl, listId, listItemId and etag. The reference is not an SDK object. Callback failures are reported through `onSubmitError` with committed-item context and `failedPhase: "callback"`. |
+| onSubmitted | (listItemData: any, listItem?: IDynamicFormItemReference) => void or Promise&lt;void&gt; | no | Receives saved item data and an optional reference containing webAbsoluteUrl, listId, listItemId and etag. The reference is not an SDK object. Callback failures are reported through `onSubmitError` with committed-item context and `failedPhase: "callback"`. |
 | onSubmitError | (listItemData: any, error: Error) => void | no | Handler of submission error. Save failures, including document download/upload and partial-commit failures, receive the submitted values. Failures before the save payload is prepared may receive `null`. |
 | onCancelled | () => void | no | Handler when form has been cancelled. |
 | returnListItemReferenceOnSubmit | boolean | no | Pass the item reference as the second `onSubmitted` argument. Default - `true`; `false` omits it. Replaces `returnListItemInstanceOnSubmit`. |
 | supportedFileExtensions | string[] | no | Specify the supported file extensions for the file picker. Only used when enableFileSelection is `true`. Default value is `["docx", "doc", "pptx", "ppt", "xlsx", "xls", "pdf"]`. |
 | webAbsoluteUrl | string | no | Absolute Web Url of target site (user requires permissions). |
 | fieldOverrides | {[columnInternalName: string] : {(fieldProperties: IDynamicFieldProps): React.ReactElement\<IDynamicFieldProps\>}} | no | Key value pair for fields you want to override.  Key is the internal field name, value is the function to be called for the custom element to render. |
-| respectEtag | boolean | no | Specifies if the form should respect the ETag of the item. Default - `true` |
+| respectETag | boolean | no | Specifies if the form should respect the ETag of the item. Default - `true` |
+| useCustomFormatting | boolean | no | Specifies if the form should use the custom formatting configured for the list form. Default - `true` |
+| useClientSideValidation | boolean | no | Specifies if the form should use client side validation. Default - `true` |
+| useFieldValidation | boolean | no | Specifies if the form should use the validation set in the column settings. Default - `true` |
 | saveDisabled | boolean | no | Specifies if save button is disabled. |
 | validationErrorDialogProps | IValidationErrorDialogProps | no | Specifies validation error dialog properties |
 | customIcons | { [ columnInternalName: string ]: string } | no | Specifies custom icons for the form. The key of this dictionary is the column internal name, the value is the Fluent UI icon name. |
@@ -78,7 +78,7 @@ The `DynamicForm` can be configured with the following properties:
 | useModernTaxonomyPicker | boolean | no | Specifies if the form should render [ModernTaxonomyPicker](./ModernTaxonomyPicker.md) control for Managed metadata fields. If set to `true`, Dynamic form will render ModernTaxonomyPicker control. If set to `false`, Dynamic form will render TaxonomyPicker control. Default is `false` |
 | className | string | no | Set CSS Class. |
 | styles | IStyleFunctionOrObject&lt;IDynamicFormStyleProps, [IDynamicFormStyles](#idynamicformstyles-interface)&gt; | no | Styles to apply on control.  See the example [here](#how-to-use-styles-property) |
-| itemsQueryCountLimit | number | no | 	Number of items to display in the lookup fields of the form |                                                            |
+| itemsQueryCountLimit | number | no | Number of items to display in the lookup fields of the form |
 
 ## Validation Error Dialog Properties `IValidationErrorDialogProps`
 
@@ -125,6 +125,10 @@ The `DynamicForm` can be configured with the following properties:
 | richText | IStyle | styles for richText sub control |
 | thumbnailFieldButtons | IStyle | styles for button when field type is 'Thumbnail' |
 | selectedFileContainer | IStyle | styles for File Selection Control |
+| appendOnlyHistoryContainer | IStyle | styles for the change history of note fields with "Append Changes to Existing Text" |
+| appendOnlyHistoryEntry | IStyle | styles for an entry in the change history |
+| appendOnlyHistoryAuthor | IStyle | styles for the author of an entry |
+| appendOnlyHistoryDate | IStyle | styles for the date of an entry |
 
 ## Public Methods
 
@@ -141,11 +145,14 @@ Updates the ETag stored in the component's state. This is useful when the list i
 
 ```TypeScript
 import * as React from 'react';
-import { DynamicForm } from '@pnp/spfx-controls-react/lib/DynamicForm';
+import { DynamicForm, DynamicFormBase, IDynamicFormProps } from '@pnp/spfx-controls-react/lib/DynamicForm';
 import { ListItemAttachments } from '@pnp/spfx-controls-react/lib/ListItemAttachments';
 
-export class MyComponent extends React.Component {
-  private dynamicFormRef = React.createRef<DynamicForm>();
+// The type of DynamicForm doesn't declare `ref`, so add it here
+const DynamicFormWithRef = DynamicForm as React.FunctionComponent<IDynamicFormProps & React.RefAttributes<DynamicFormBase>>;
+
+export class MyComponent extends React.Component<IMyComponentProps> {
+  private dynamicFormRef = React.createRef<DynamicFormBase>();
 
   private onAttachmentChange = (itemData: any): void => {
     // Update the DynamicForm's ETag when attachments are modified
@@ -163,7 +170,7 @@ export class MyComponent extends React.Component {
           context={this.props.context}
           onAttachmentChange={this.onAttachmentChange}
         />
-        <DynamicForm
+        <DynamicFormWithRef
           ref={this.dynamicFormRef}
           context={this.props.context}
           listId={this.props.listId}

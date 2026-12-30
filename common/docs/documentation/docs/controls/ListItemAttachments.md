@@ -18,7 +18,7 @@ Here is an example of the control:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component:
 
 ```TypeScript
@@ -110,11 +110,14 @@ When using `ListItemAttachments` within a `DynamicForm` or any component that us
 
 ```TypeScript
 import * as React from 'react';
-import { DynamicForm } from '@pnp/spfx-controls-react/lib/DynamicForm';
+import { DynamicForm, DynamicFormBase, IDynamicFormProps } from '@pnp/spfx-controls-react/lib/DynamicForm';
 import { ListItemAttachments } from '@pnp/spfx-controls-react/lib/ListItemAttachments';
 
+// The type of DynamicForm doesn't declare `ref`, so add it here
+const DynamicFormWithRef = DynamicForm as React.FunctionComponent<IDynamicFormProps & React.RefAttributes<DynamicFormBase>>;
+
 export class MyFormComponent extends React.Component<any, any> {
-  private dynamicFormRef = React.createRef<DynamicForm>();
+  private dynamicFormRef = React.createRef<DynamicFormBase>();
 
   /**
    * Callback invoked when attachments are added or removed
@@ -136,7 +139,7 @@ export class MyFormComponent extends React.Component<any, any> {
           onAttachmentChange={this.onAttachmentChange}
         />
         
-        <DynamicForm
+        <DynamicFormWithRef
           ref={this.dynamicFormRef}
           context={this.props.context}
           listId={listId}

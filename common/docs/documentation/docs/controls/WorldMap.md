@@ -1,4 +1,4 @@
-# WorldMapControl Documentation
+# WorldMap
 
 A React component for displaying interactive world maps with markers, search functionality, and customizable styling using MapLibre GL JS.
 
@@ -19,19 +19,17 @@ To Get the API key, you can register on [MapTiler](https://www.maptiler.com/) an
 
 ## Installation
 
-```bash
-npm install @pnp/spfx-controls-react
-```
+Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 
-## Example of WorldMapControl
-![WorldMapControl Example](../assets/WorldMap.png)
+## Example of the control
+
+![WorldMap example](../assets/WorldMap.png)
 
 ## Basic Usage
 
 ```tsx
-import React from 'react';
-import { MaplibreWorldMap } from '@pnp/spfx-controls-react/lib/WorldMapControl';
-import { IData } from '@pnp/spfx-controls-react/lib/worldMap';
+import * as React from 'react';
+import { MaplibreWorldMap, IData } from '@pnp/spfx-controls-react/lib/WorldMap';
 
 const MyMapComponent: React.FC = () => {
   const locations: IData[] = [
@@ -277,9 +275,8 @@ const sampleData: IData[] = [
 ### Complete Example with All Features
 
 ```tsx
-import React from 'react';
-import { MaplibreWorldMap } from '@pnp/spfx-controls-react/lib/WorldMapControl';
-import { IData } from '@pnp/spfx-controls-react/lib/worldMap';
+import * as React from 'react';
+import { MaplibreWorldMap, IData } from '@pnp/spfx-controls-react/lib/WorldMap';
 
 const AdvancedMapExample: React.FC = () => {
   const locations: IData[] = [
@@ -380,7 +377,7 @@ export default AdvancedMapExample;
 The component is fully typed with TypeScript. Import the interfaces for type safety:
 
 ```tsx
-import { IMaplibreWorldMapProps, IData } from '@pnp/spfx-controls-react/lib/worldMap';
+import { IMaplibreWorldMapProps, IData } from '@pnp/spfx-controls-react/lib/WorldMap';
 
 const MyComponent: React.FC<{locations: IData[]}> = ({ locations }) => {
   const mapProps: IMaplibreWorldMapProps = {

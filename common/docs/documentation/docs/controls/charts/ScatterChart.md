@@ -175,7 +175,7 @@ For example, to render the above chart, use the following code:
 
 You can also control point configurations at the dataset level.
 
- ```TypeScript
+```TypeScript
  const data: Chart.ChartData = {
       datasets: [{
         label: 'Triangle',
@@ -222,7 +222,7 @@ You can also control point configurations at the dataset level.
        }
       ]
     };
- ```
+```
 
  Which renders the following chart:
  ![Dataset Styles](../../assets/ScatterDatasetStyle.png)

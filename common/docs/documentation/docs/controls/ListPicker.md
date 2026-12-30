@@ -16,7 +16,7 @@ Here is an example of the control:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component:
 
 ```TypeScript
@@ -28,7 +28,7 @@ import { ListPicker } from "@pnp/spfx-controls-react/lib/ListPicker";
 ```TypeScript
 <ListPicker context={this.props.context}
             label="Select your list(s)"
-            placeHolder="Select your list(s)"
+            placeholder="Select your list(s)"
             baseTemplate={100}
             contentTypeId="0x0101"
             includeHidden={false}
@@ -67,7 +67,7 @@ The `ListPicker` control can be configured with the following properties:
 | contentTypeId | string | no | The Id if a content type which must be present in a list in order for the list to appear in the picker.|
 | refreshToggle | boolean | no | If present can be used to force the control to refresh the list of lists by toggling its value|
 
-Enum `LibsOrderBy`
+Enum `LibsOrderBy`. Import it from `@pnp/spfx-controls-react/lib/services/ISPService`.
 
 | Value |
 | ---- |

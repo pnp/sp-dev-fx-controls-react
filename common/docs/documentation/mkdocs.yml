@@ -4,12 +4,12 @@ nav:
   - 'Beta testing': 'beta.md'
   - Guides:
     - Overview: 'guides/index.md'
+    - 'Migrate v3 to v4': 'guides/migrate-to-v4.md'
+    - 'Migrate v1 to v2': 'guides/migrate-from-v1.md'
     - Contributing: 'guides/contributing.md'
     - 'Build, test, and run (Rush)': 'guides/rush.md'
     - 'Minimal Path to Awesome': 'guides/mpa.md'
     - 'Submitting a PR': 'guides/submitting-pr.md'
-    - 'Migrate v1 to v2': 'guides/migrate-from-v1.md'
-    - 'Migrate to v4': 'guides/migrate-to-v4.md'
   - Controls:
     - AccessibleAccordion: 'controls/AccessibleAccordion.md'
     - Accordion: 'controls/Accordion.md'
@@ -44,15 +44,18 @@ nav:
     - FolderExplorer: 'controls/FolderExplorer.md'
     - FolderPicker: 'controls/FolderPicker.md'
     - GridLayout: 'controls/GridLayout.md'
+    - GroupPicker: 'controls/GroupPicker.md'
     - HoverReactionsBar: 'controls/HoverReactionsBar.md'
     - IconPicker: 'controls/IconPicker.md'
     - IFrameDialog: 'controls/IFrameDialog.md'
     - IFramePanel: 'controls/IFramePanel.md'
     - ImagePicker: 'controls/ImagePicker.md'
+    - KPIControl: 'controls/KPIControl.md'
     - ListItemAttachments: 'controls/ListItemAttachments.md'
     - ListItemComments: 'controls/ListItemComments.md'
     - ListItemPicker: 'controls/ListItemPicker.md'
     - ListPicker: 'controls/ListPicker.md'
+    - ListToolbar: 'controls/ListToolbar.md'
     - ListView: 'controls/ListView.md'
     - "ListView: add a contextual menu": 'controls/ListView.ContextualMenu.md'
     - LivePersona: 'controls/LivePersona.md'
@@ -127,4 +130,4 @@ extra:
     - type: 'link'
       link: 'https://aka.ms/sppnp'
 repo_url: https://github.com/pnp/sp-dev-fx-controls-react
-edit_uri: blob/master/docs/documentation/docs
+edit_uri: edit/dev/common/docs/documentation/docs/

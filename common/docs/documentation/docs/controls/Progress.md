@@ -8,7 +8,7 @@ Here is an example of the control in action:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
@@ -83,11 +83,11 @@ export class YourComponent extends React.Component<IYourComponentProps, IYourCom
   }
 
   private async _execute() {
-    for (let i = 0; i <= this.state.actions.length; i++) {
-      this.setState(currentProgressActionIndex: i);
+    for (let i = 0; i <= this.state.progressActions.length; i++) {
+      this.setState({ currentProgressActionIndex: i });
 
-      if (i < this.state.actions.length) {
-        await this.state.actions[i].execute();
+      if (i < this.state.progressActions.length) {
+        await this.state.progressActions[i].execute();
       }
     }
   }

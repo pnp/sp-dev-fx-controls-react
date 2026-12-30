@@ -9,7 +9,7 @@ groups, selection callbacks, and drag-and-drop callbacks.
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control and the types you need from the `DetailsList` module:
 
 ```TypeScript
@@ -310,19 +310,22 @@ The `DetailsList` control can be configured with the following properties:
 | items | readonly T[] | yes | Items to render in the list. |
 | columns | readonly IColumn&lt;T&gt;[] | yes | Columns to render and their rendering, sorting, grouping, and resizing configuration. |
 | getKey | (item: T, index: number) =&gt; React.Key | no | Returns the stable key for a row. The index is used when this is not provided. |
-| setKey | string | no | Key used to identify the list instance. |
+| setKey | string | no | Identifies the data shown in the list. When it changes, an uncontrolled selection is reset to `defaultSelectedKeys`. |
 | height | number | no | Height of the scrollable viewport. Required for practical virtualization and infinite scrolling. |
 | compact | boolean | no | Renders rows with a compact layout. |
-| layoutMode | DetailsListLayoutMode | no | Uses `fixedColumns` or `justified` column layout. |
-| constrainMode | ConstrainMode | no | Uses `unconstrained` or `horizontalConstrained` horizontal layout. |
-| isHeaderVisible | boolean | no | Controls whether the column header is rendered. |
-| selectionMode | DetailsListSelectionMode | no | Uses `none`, `single`, or `multiple` row selection. |
-| checkboxVisibility | CheckboxVisibility | no | Uses `onHover`, `always`, or `hidden` selection checkboxes. |
+| layoutMode | DetailsListLayoutMode | no | Uses `fixedColumns` or `justified` column layout. Default `justified`. |
+| constrainMode | ConstrainMode | no | Accepted, but currently has no effect.                             |
+| isHeaderVisible | boolean | no | Controls whether the column header is rendered. Default `true`. |
+| selectionMode | DetailsListSelectionMode | no | Uses `none`, `single`, or `multiple` row selection. Default `multiple`. |
+| checkboxVisibility | CheckboxVisibility | no | Uses `onHover`, `always`, or `hidden` selection checkboxes. Default `onHover`. |
 | selectedKeys | ReadonlySet&lt;React.Key&gt; or readonly React.Key[] | no | Controlled selected row keys. |
 | defaultSelectedKeys | readonly React.Key[] | no | Initial selected row keys for an uncontrolled list. |
+| isSelectedOnFocus | boolean | no | Selects a row when it receives focus. Default `false`. |
+| selectionPreservedOnEmptyClick | boolean | no | Keeps the selection when the user clicks an empty area of the list. Default `false`. |
 | disabledItemKeys | ReadonlySet&lt;React.Key&gt; or readonly React.Key[] | no | Row keys that cannot be selected or invoked. |
 | onSelectionChanged | (change: IDetailsListSelectionChange&lt;T&gt;) =&gt; void | no | Called after the selected rows change. |
 | onActiveItemChanged | (item: T, index: number, event: React.FocusEvent&lt;HTMLElement&gt;) =&gt; void | no | Called when the active row changes. |
+| initialFocusedIndex | number | no | Index of the row that receives focus when the items are first rendered. Default `0`. |
 | onItemInvoked | (item: T, index: number, event: React.SyntheticEvent) =&gt; void | no | Called when a row is invoked. |
 | onItemContextMenu | (item: T, index: number, event: React.MouseEvent&lt;HTMLElement&gt;) =&gt; void or boolean | no | Handles a row context menu. Return `true` when the event is handled. |
 | onColumnHeaderClick | (event: React.MouseEvent&lt;HTMLElement&gt;, column: IColumn&lt;T&gt;) =&gt; void | no | Handles a column header click, commonly used for sorting. |
@@ -330,8 +333,14 @@ The `DetailsList` control can be configured with the following properties:
 | onColumnResize | (column: IColumn&lt;T&gt;, width: number, columnIndex: number) =&gt; void | no | Called after a column is resized. |
 | columnReorderOptions | IColumnReorderOptions&lt;T&gt; | no | Enables column drag and drop and optionally freezes columns at either edge. |
 | dragDropEvents | IDetailsListRowDragDropEvents&lt;T&gt; | no | Enables row drag and drop callbacks. |
+| onRenderItemColumn | (item: T, index: number, column: IColumn&lt;T&gt;) =&gt; React.ReactNode | no | Renders the content of the cells in columns without their own `onRender`. |
+| onRenderField | (props: IDetailsListFieldProps&lt;T&gt;, defaultRender) =&gt; React.ReactNode | no | Overrides how a cell is rendered, including its container. |
+| onRenderRow | (props: IDetailsRowProps&lt;T&gt;, defaultRender) =&gt; React.ReactNode | no | Overrides how a row is rendered. |
+| onRenderDetailsHeader | (props: IDetailsHeaderProps&lt;T&gt;, defaultRender) =&gt; React.ReactNode | no | Overrides how the header is rendered. |
+| onRenderDetailsFooter | (items: readonly T[]) =&gt; React.ReactNode | no | Renders a footer for the list. |
 | groups | readonly IDetailsListGroup&lt;T&gt;[] | no | Group definitions for the flattened items array. |
 | onToggleGroup | (group: IDetailsListGroup&lt;T&gt;, isCollapsed: boolean) =&gt; void | no | Called when a group is expanded or collapsed. |
+| onRenderGroupHeader | (props: IDetailsGroupHeaderProps&lt;T&gt;, defaultRender) =&gt; React.ReactNode | no | Overrides how a group header is rendered. |
 | enableVirtualization | boolean | no | Enables viewport-based row rendering. |
 | rowHeight | number | no | Row height used by virtualization. |
 | groupHeaderHeight | number | no | Group header height used by virtualization. |
@@ -345,12 +354,20 @@ The `DetailsList` control can be configured with the following properties:
 | isLoading | boolean | no | Displays the initial loading state. |
 | enableShimmer | boolean | no | Renders shimmer rows while loading. |
 | shimmerLines | number | no | Number of shimmer rows. |
+| ariaLabelForShimmer | string | no | Accessible label for the shimmer rows. |
+| onRenderCustomPlaceholder | (rowProps: IDetailsListShimmerRowProps&lt;T&gt;, index?: number, defaultRender?) =&gt; React.ReactNode | no | Overrides how a shimmer row is rendered. |
 | loadingMessage | React.ReactNode | no | Content shown during the initial loading state. |
 | loadingMoreMessage | React.ReactNode | no | Content shown while loading another page. |
 | emptyState | React.ReactNode | no | Content shown when there are no items. |
 | ariaLabelForGrid | string | no | Accessible label for the list grid. |
+| ariaLabelForListHeader | string | no | Accessible label for the list header. |
+| ariaLabelForSelectAllCheckbox | string | no | Accessible label for the checkbox that selects all rows. |
+| ariaLabelForSelectionColumn | string | no | Accessible label for the selection column. |
 | getRowAriaLabel | (item: T) =&gt; string | no | Returns the accessible label for a row. |
+| getRowAriaDescribedBy | (item: T) =&gt; string \| undefined | no | Returns the `aria-describedby` value for a row. |
 | styles | IDetailsListStyles | no | Inline style object for the root, viewport, grid, header, rows, cells, and group headers. |
+| className | string | no | CSS class to apply to the root element. |
+| componentRef | React.Ref&lt;IDetailsList&lt;T&gt;&gt; | no | Gives access to the [component methods](#component-methods). |
 
 ## `IColumn` properties
 
@@ -361,15 +378,33 @@ The `DetailsList` control can be configured with the following properties:
 | fieldName | keyof T &amp; string | no | Item property rendered by the default cell renderer. |
 | minWidth | number | yes | Minimum column width. |
 | maxWidth | number | no | Maximum column width. |
+| currentWidth | number | no | Initial column width. Defaults to `minWidth`. |
+| flexGrow | number | no | Relative share of the remaining width that the column gets in the `justified` layout. Default `1`. |
+| targetWidthProportion | number | no | Used instead of `flexGrow` when `flexGrow` is not set. |
 | isResizable | boolean | no | Enables pointer, keyboard, and double-click resizing. |
 | isRowHeader | boolean | no | Marks the column as the row header for accessibility. |
+| isMultiline | boolean | no | Lets the cell content wrap to several lines. |
+| isPadded | boolean | no | Adds extra padding to the cells. |
+| isIconOnly | boolean | no | Hides the column name in the header. |
+| icon | React.ReactNode | no | Icon to show in the column header. |
 | isSorted | boolean | no | Displays the sorted state. Sorting is handled by the consuming component. |
 | isSortedDescending | boolean | no | Indicates descending sort direction. |
-| isGrouped | boolean | no | Marks the column as the grouping column. |
+| showSortIconWhenUnsorted | boolean | no | Shows the sort icon even when the column isn't sorted. |
+| isFiltered | boolean | no | Shows the filter icon in the column header. |
 | columnActionsMode | ColumnActionsMode | no | Uses `disabled`, `clickable`, or `hasDropdown`. |
+| data | unknown | no | Custom data for your own renderers. The control doesn't read it. |
+| ariaLabel | string | no | Accessible label for the column header. |
+| className | string | no | CSS class to apply to the cells of the column. |
+| headerClassName | string | no | CSS class to apply to the column header. |
+| sortAscendingAriaLabel | string | no | Accessible label for the sort icon when the column is sorted in ascending order. |
+| sortDescendingAriaLabel | string | no | Accessible label for the sort icon when the column is sorted in descending order. |
+| sortableAriaLabel | string | no | Accessible label for the sort icon when the column isn't sorted. |
+| filterAriaLabel | string | no | Accessible label for the filter icon. |
 | onRender | (item: T, index: number, column: IColumn&lt;T&gt;) =&gt; React.ReactNode | no | Renders an individual cell. |
 | onRenderHeader | (column: IColumn&lt;T&gt;) =&gt; React.ReactNode | no | Renders a custom column header. |
-| onColumnClick | (event, column) =&gt; void | no | Handles a column header click. |
+| onColumnClick | (event: React.MouseEvent&lt;HTMLElement&gt;, column: IColumn&lt;T&gt;) =&gt; void | no | Handles a column header click. |
+| onColumnContextMenu | (column: IColumn&lt;T&gt;, event: React.MouseEvent&lt;HTMLElement&gt;) =&gt; void | no | Handles a context menu on the column header. |
+| onColumnKeyDown | (event: React.KeyboardEvent&lt;HTMLElement&gt;, column: IColumn&lt;T&gt;) =&gt; void | no | Handles a key press on the column header. |
 | onColumnResize | (width: number) =&gt; void | no | Handles a resize for this column. |
 
 ## `IColumnReorderOptions` properties
@@ -381,6 +416,20 @@ The `DetailsList` control can be configured with the following properties:
 | onColumnDragStart | (dragStarted: boolean) =&gt; void | no | Called when column dragging starts or ends. |
 | onColumnDrop | (details: IDetailsListColumnDragDropDetails&lt;T&gt;) =&gt; void | no | Called after a column is dropped. |
 | onDragEnd | (location: ColumnDragEndLocation) =&gt; void | no | Called when column dragging ends. |
+
+## Component methods
+
+Pass a ref to `componentRef` to call these methods of `IDetailsList<T>`:
+
+| Method | Description |
+| ---- | ---- |
+| forceUpdate() | Renders the list again. |
+| focusIndex(index, scrollToMode?) | Moves focus to a row and scrolls to it. |
+| scrollToIndex(index, scrollToMode?) | Scrolls to a row. `scrollToMode` is `'auto'` (default), `'top'`, `'bottom'`, or `'center'`. |
+| getStartItemIndexInView() | Returns the index of the first visible item. |
+| updateColumn(column, { width?, newColumnIndex? }) | Changes the width or position of a column. |
+| getSelectedItems() | Returns the selected items. |
+| setSelectedKeys(keys) | Changes the selection. |
 
 ## Enums
 

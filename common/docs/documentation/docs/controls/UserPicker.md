@@ -16,12 +16,11 @@ This control allows you to select one or more user from a AAD via its name or st
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
-import { UserPicker } from '@pnp/spfx-controls-react/lib/userPicker';
-import { IUserInfo } from '@pnp/spfx-controls-react/lib/userPicker/models/IUserInfo';
+import { UserPicker, IUserInfo } from '@pnp/spfx-controls-react/lib/UserPicker';
 ```
 
 - Use the `UserPicker` control in your code as follows:
@@ -74,15 +73,16 @@ The UserPicker control can be configured with the following properties:
 | onSelectedUsers           | (users: IUserInfo[]) => void                                                                                          | no       | captures the event of when the users in the picker has changed. |
 | onRemoveSelectedUser      | (user: IUserInfo) => void                                                                                             | no       | captures the event of when the user in the picker was removed   |
 | placeholder               | string                                                                                                                | no       | placeholder to show                                             |
-| defaultSelectedUsers       | IUserInfo[]                                                                                                           | no       | default users to show on the picker                             |
+| defaultSelectdUsers        | IUserInfo[]                                                                                                           | no       | default users to show on the picker. Note the spelling: the property is named `defaultSelectdUsers` |
 | theme                     | IReadonlyTheme                                                                                                        | no       | theme                                                           |
 | secondaryTextPropertyName | values: "jobTitle" , "department" , "mail", "officeLocation" , "mobilePhone" , "businessPhones" , "userPrincipalName" | no       | secondary text to show on persona card                          |
+| positioning | PositioningShorthand | no | Position of the suggestions popup relative to the input, for example `"above"`. By default it opens below the input with the same width. The type comes from `@fluentui/react-positioning`. |
 
 Interface `IUserInfo` extends `User` interface from `@microsoft/microsoft-graph-types`
 
 | Property  | Type     | Required | Description                       |
 | --------- | -------- | -------- | --------------------------------- |
 | userPhoto | string   | yes      | User photo to show on Person card |
-| presence  | Presence | yes      | User presence                     |
+| presence  | Presence \| undefined | yes      | User presence                     |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/UserPicker)

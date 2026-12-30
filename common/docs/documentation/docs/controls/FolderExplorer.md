@@ -13,7 +13,7 @@ Here is an example of the control:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component:
 
 ```TypeScript
@@ -56,9 +56,9 @@ The `FolderExplorer` control can be configured with the following properties:
 | defaultFolder | IFolder | yes | The default folder to be explored. |
 | canCreateFolders | boolean | no | Allow current user to create folders on the target location. If enabled, you need to ensure that the user has the required permissions. |
 | hiddenBreadcrumb | boolean | no | Hide the breadcrumb control. |
-| initialBreadcrumbItems | IBreadcrumbItem | no | Additional items to be added to the beginning of the breadcrumb. |
+| initialBreadcrumbItems | IBreadcrumbItem[] | no | Additional items to be added to the beginning of the breadcrumb. |
 | hiddenFilterBox | boolean | no | Hide the filter box |
-| onSelect | (folder: IFolder): void | no | Callback function called after a folder is selected. |
+| onSelect | (folder: IFolder) => void | yes | Callback function called after a folder is selected. |
 | orderby | string | no | The name of the folder field on which to sort. Name will be used as default. Other examples: Name, TimeCreated, TimeLastModified |
 | orderAscending | boolean | no | If set to true, results will be sorted in ascending order. Otherwise, descending will be used as default |
 | showFiles | boolean | no | Display files as well as folders. |

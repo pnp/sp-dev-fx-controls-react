@@ -16,11 +16,11 @@ Here is an example of the control:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component:
 
 ```TypeScript
-import { ViewPicker } from "@pnp/spfx-controls-react/lib/ViewPicker";
+import { ViewPicker, orderBy } from "@pnp/spfx-controls-react/lib/ViewPicker";
 ```
 
 - Use the `ViewPicker` control in your code as follows:
@@ -55,7 +55,7 @@ The `ViewPicker` control can be configured with the following properties
 | label | string | no | Label to use for the control. |
 | listId | string | no | The List Id of the list. |
 | placeholder | string | no | Placeholder label to show in the dropdown. |
-| orderBy | Enum | no | How to order the set of views (By ID or Title). |
+| orderBy | orderBy | no | How to order the set of views (By ID or Title). |
 | selectedView | string OR string[] | no | Keys(View Ids) of the selected item(s). If you provide this, you must maintain selection state by observing onSelectionChanged events and passing a new value in when changed. |
 | multiSelect | boolean | no | Optional mode indicates if multi-choice selections is allowed. Default to `false`. |
 | showBlankOption | boolean | no | Whether or not to show a blank option. Default to `false`. |

@@ -1,13 +1,9 @@
 # Taxonomy Picker
 
-On the v4 development branch this control remains available and PnPjs-free. Its
-existing ProcessQuery/internal-suggestion implementation is retained, not
-replaced by Graph. See the [migration and endpoint support notes](../guides/migrate-to-v4.md#taxonomy-endpoint-caveat).
-
 This control allows you to select one or more Terms from a TermSet via its name or TermSet ID. You can also configure the control to select the child terms from a specific term in the TermSet by setting the AnchorId.
 
 !!! note "Disclaimer"
-    This control makes use of the `ProcessQuery` API end-points to retrieve the managed metadata information. This will get changed once the APIs for managing managed metadata will become available.
+    This control uses the SharePoint `ProcessQuery` API endpoints to retrieve the managed metadata information. See [taxonomy endpoints](../guides/migrate-to-v4.md#taxonomy-endpoints).
 
 - Empty term picker:
 
@@ -27,7 +23,7 @@ This control allows you to select one or more Terms from a TermSet via its name 
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript

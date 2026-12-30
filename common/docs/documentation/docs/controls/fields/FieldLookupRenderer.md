@@ -13,7 +13,7 @@ This control renders lookup values. Each lookup item is clickable. Click on the 
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
@@ -35,9 +35,9 @@ The FieldLookupRenderer component can be configured with the following propertie
 | cssProps | React.CSSProperties | no | CSS styles to apply to the renderer. |
 | className | ICssInput | no | CSS classes to apply to the renderer. |
 | lookups | ISPFieldLookupValue[] | yes | Lookup field values. |
-| dispFormUrl | boolean | no | Url of Display form for the list that is referenced by the lookup. |
-| onClick | (args: ILookupClickEventArgs) => {} | no | Custom event handler of lookup item click. If not set the dialog with Display Form will be shown. |
-| fieldId | string | Field's id | |
-| context | IContext | Customizer context. Must be provided if fieldId is set | |
+| dispFormUrl | string  | no | Url of Display form for the list that is referenced by the lookup. |
+| onClick | (args: IFieldLookupClickEventArgs) => void | no | Custom event handler of lookup item click. If not set the dialog with Display Form will be shown. |
+| fieldId | string | no | Field's id. |
+| context | IContext | no | Customizer context. Must be provided if `fieldId` is set. |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/fields/FieldLookupRenderer)

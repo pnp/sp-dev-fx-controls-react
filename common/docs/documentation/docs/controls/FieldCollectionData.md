@@ -20,7 +20,7 @@ The type of data you get returned depends on the fields you defined. For the exa
 
 ## How to use this control in your solutions
 
-1. Check that you installed the `@pnp/spfx-controls-react` dependency. Check out The [getting started](../../#getting-started) page for more information about installing the dependency.
+1. Check that you installed the `@pnp/spfx-controls-react` dependency. Check out The [getting started](../index.md#getting-started) page for more information about installing the dependency.
 2. Import the following modules to your component:
 
 ```TypeScript
@@ -92,10 +92,11 @@ The `FieldCollectionData` control can be configured with the following propertie
 | panelDescription | string | no | Property that allows you to specify a description in the collection panel. | |
 | manageBtnLabel | string | yes | Label of the button to open the panel. | |
 | saveBtnLabel | string | no | Label of the save button. | |
-| saveAndAddBtnLabel | string | yes | Label of the save and add button. | |
-| cancelBtnLabel | string | yes | Label of the cancel button. | |
+| saveAndAddBtnLabel | string | no  | Label of the save and add button. | |
+| cancelBtnLabel | string | no  | Label of the cancel button. | |
 | fields | ICustomCollectionField[] | yes | The fields to be used for the list of collection data. | |
 | value | any[] | yes | The collection data value. | |
+| onChanged | (value: any[]) => void | yes | Called with the updated collection data. | |
 | enableSorting | boolean | no | Specify if you want to be able to sort the items in the collection. | false |
 | disabled | boolean | no | Specify if the control is disabled. | false |
 | disableItemCreation | boolean | no | Allows you to specify if user can create new items. | false |
@@ -143,6 +144,7 @@ Enum `CustomCollectionFieldType`
 | fabricIcon | Name of the [Office UI Fabric icon](https://developer.microsoft.com/en-us/fabric#/styles/icons) |
 | url | URL field |
 | peoplepicker | peoplepicker control |
+| date | Date field |
 | custom | This gives you control over the whole field rendering. Be sure to provide the `onCustomRender` method to render your control in the collection data. |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-property-controls/wiki/FieldCollectionData)

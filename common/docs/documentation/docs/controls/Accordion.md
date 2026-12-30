@@ -12,7 +12,7 @@ Here is an example of the control with custom icons:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - In your component file, import the `Accordion` control as follows:
 
 ```TypeScript
@@ -37,9 +37,9 @@ import { Accordion } from "@pnp/spfx-controls-react/lib/Accordion";
 - For the `Accordion` control with custom icons:
 
 ```TypeScript
-{
-  <Accordion title={item.Question} defaultCollapsed={true} className={"itemCell"} key={index} collapsedIcon={"Rocket"} expandedIcon={"InkingTool"}>
-}
+<Accordion title={item.Question} defaultCollapsed={true} className={"itemCell"} key={index} collapsedIcon={"Rocket"} expandedIcon={"InkingTool"}>
+  {/* content */}
+</Accordion>
 ```
 
 ## Implementation

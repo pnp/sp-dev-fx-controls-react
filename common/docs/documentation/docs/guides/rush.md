@@ -49,6 +49,7 @@ with your GitHub username:
 ```sh
 git clone --branch dev https://github.com/YOUR-GITHUB-USER/sp-dev-fx-controls-react.git
 cd sp-dev-fx-controls-react
+git remote add upstream https://github.com/pnp/sp-dev-fx-controls-react.git
 git switch -c my-contribution
 node --version
 ```
@@ -249,17 +250,24 @@ For code changes, run the same workspace build used by CI:
 node common/scripts/install-run-rush.js rebuild
 ```
 
-For publishable library changes, generate a Rush change file against your pull
-request's target branch. This example targets `dev`; replace `origin/dev` if
-your pull request targets a different branch, or use `upstream/dev` if that remote
-points to the main repository:
+If you changed files in `libraries/spfx-controls-react`, commit them, then generate
+a Rush change file. It compares your branch with `dev` in the main repository:
 
 ```sh
-node common/scripts/install-run-rush.js change --target-branch origin/dev
+git fetch upstream
+node common/scripts/install-run-rush.js change --target-branch upstream/dev
 ```
 
-Describe the user-facing change and commit the generated file under
-`common/changes`. CI verifies change files against the target branch. Follow the
+Rush asks for a description and the type of change:
+
+- **major**: a breaking change, for example a removed or renamed property
+- **minor**: a new control or property
+- **patch**: a bug fix
+- **none**: a change that users of the library don't notice, for example in tests
+
+Describe the change for the users of the library and commit the generated file under
+`common/changes`. CI fails if the change file is missing. Changes in
+`apps/controls-tests` or the documentation don't need one. Follow the
 [pull request guidance](./submitting-pr.md) and include relevant automated and
 browser test results in your pull request.
 
@@ -292,18 +300,16 @@ browser test results in your pull request.
 
 ## Rules and Guidelines
 
-PnPjs must not be reintroduced as a runtime or public-declaration dependency of
-the controls library. Shared migrated requests use `src/services/SPRestClient.ts`;
-form and taxonomy operations live in `DynamicFormService.ts` and
-`SPTaxonomyService.ts`. See the [migration guide](./migrate-to-v4.md) for retry,
-digest and cache behavior. Run `npm test` in the library for regression coverage,
-then the root `rebuild` command for both projects. Check a packed consumer as well as workspace
-linking so local development dependencies cannot hide missing public dependencies.
-
-- **Do not install dependencies with npm, pnpm, or yarn directly**: Use Rush to install dependencies and build the workspace. The checked-in lockfile is `common/config/rush/pnpm-lock.yaml`; run `rush update` after changing dependency manifests.
+- **PnPjs**: Do not add PnPjs as a dependency of the library or use its types in public declarations. For SharePoint requests, use `src/services/SPRestClient.ts`. Form and taxonomy operations are in `DynamicFormService.ts` and `SPTaxonomyService.ts`. See [request behavior](./migrate-to-v4.md#request-behavior-and-support) for retries, digests and caching.
+- **Fluent UI**: Do not add `@uifabric/*` or `@fluentui/react-theme-provider`. They don't support React 18. See the [replacements](./migrate-to-v4.md#dependencies).
+- **Microsoft Graph Toolkit**: Do not add `@microsoft/mgt-*`. The toolkit is retired.
+- **Public dependencies**: If the public types or the code of the library import a package, it must be in `dependencies` or `peerDependencies`. The workspace also installs `devDependencies`, so it can hide a missing one. If you change dependencies, also test the packed library in a separate project.
+- **Do not install dependencies with npm, pnpm, or yarn directly**: Use Rush to install dependencies and build the workspace. The checked-in lockfile is `common/config/rush/pnpm-lock.yaml`; run `node common/scripts/install-run-rush.js update` after changing dependency manifests.
 - **Dependencies in `spfx-controls-react`**: The `spfx-controls-react` package should not contain direct dependencies on SPFx. Instead, use `devDependencies` and `peerDependencies`.
-- **Build warnings**: Rush retains Heft's nonfatal lint warnings in successful builds; compiler, test, and packaging errors still fail the build. `npm run serve` and `npm run start` both use Heft's native development server, replacing the Gulp-dependent fast-serve helper.
+- **Build warnings**: Rush retains Heft's nonfatal lint warnings in successful builds; compiler, test, and packaging errors still fail the build. `npm run serve` and `npm run start` both use Heft's development server.
 - **Consumer compatibility**: The library requires SPFx 1.24.1 or later (below 2.0.0) and React 18.
 - **Registry configuration**: Rush respects the registry configured in your user-level `.npmrc`, including corporate mirrors. Standard registry tarball URLs are omitted from the shared lockfile while integrity hashes are retained, so the lockfile does not force other contributors to use your mirror.
 
 For more detailed information, refer to the [Rushstack documentation](https://rushstack.io/).
+
+![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/guides/Rush)

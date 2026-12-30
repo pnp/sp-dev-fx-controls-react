@@ -21,7 +21,7 @@ Here is an example of the control:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component:
 
 ```TypeScript
@@ -33,7 +33,7 @@ import { ListItemComments } from '@pnp/spfx-controls-react/lib/ListItemComments'
 ```TypeScript
 <ListItemComments webUrl='{"https://contoso.sharepoint.com/sites/ThePerspective"}'
                   listId='dfa283f4-5faf-4d54-b6b8-5bcaf2725af5'
-                  itemId={1}
+                  itemId="1"
                   serviceScope={serviceScope}
                   numberCommentsPerPage={10}
                   label="ListItem Comments"
@@ -54,7 +54,7 @@ You can use ***highlightedCommentId*** to specify the comment you want to highli
 ```TypeScript
 <ListItemComments webUrl='{"https://contoso.sharepoint.com/sites/ThePerspective"}'
                   listId='dfa283f4-5faf-4d54-b6b8-5bcaf2725af5'
-                  itemId={1}
+                  itemId="1"
                   serviceScope={serviceScope}
                   numberCommentsPerPage={10}
                   highlightedCommentId={"1"}
@@ -73,11 +73,11 @@ The `ListItemComments` control can be configured with the following properties:
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
 | serviceScope | ServiceScope | yes | SPFx Service Scope.  |
-| itemId | number | yes | List Item Id.  |
+| itemId | string | yes | List Item Id.  |
 | listId | string | yes | Guid of the list. |
 | webUrl | string | no | URL of the site. By default it uses the current site URL. |
 | label | string | no | Label for control. |
-| numberCommentsPerPage | number  | no | number of comments per page. Possible values: `5` \| `10` \| `15` \| `20` (default `10`). |
+| numberCommentsPerPage | 5 \| 10 \| 15 \| 20 | no | Number of comments per page. Default `10`.                                                |
 | highlightedCommentId | string | no | The comment Id (e.g. "1") you want to highlight. This selected comment will show with different border and background color based on site theme. |
 
 ## MSGraph Permissions required

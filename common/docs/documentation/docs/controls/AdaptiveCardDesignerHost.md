@@ -11,7 +11,7 @@ The control consists of 2 components:
 
 This control shares a lot of code with another control in this library, the "AdaptiveCardHost" control. In this way you have a uniformity of display between the cards created with this designer and those rendered with "AdaptiveCardHost". The same thing goes for the various HostContainer objects, so that you can test the cards with the themes available for "AdaptiveCardHost".
 
-The Adaptive Cards version supported is 1.5, by using the 'adaptivecards' npm package version 2.10.0.
+The Adaptive Cards version supported is 1.5, by using the 'adaptivecards' npm package version 2.11.2.
 
 All Inputs Elements and Actions of Adaptive Cards have been redefined using Fluent UI React, adding and improving features that are not managed in Microsoft's implementation of the "adaptivecards-fluentui" library (Theme support for example).
 
@@ -19,7 +19,7 @@ Thanks to the "context" property that allows you to pass the SPFx context, wheth
 
 This allows, using Adaptive Cards templating syntax and binding feature of the Designer, to access to the context information.
 
-For more info please to refer to the documentation of [AdaptiveCardHost ](http://www.google.com)control
+For more info, please refer to the documentation of the [AdaptiveCardHost](./AdaptiveCardHost.md) control.
 
 Here is an example of the control in action inside a Web Part:
 
@@ -27,7 +27,7 @@ Here is an example of the control in action inside a Web Part:
 
 ## How to use this control in your solutions
 
-* Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+* Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
   
 * In your component file, import the `AdaptiveCardDesignerHost` control as follows:
 
@@ -60,7 +60,6 @@ import { AdaptiveCardDesignerHost, HostContainer, BindingPreviewMode, Versions }
   card={card}
   data={data}
   enableDataBindingSupport={true}
-  hostConfig={hostConfig}
   hostContainers={[]}
   injectAdaptiveCardHostContextProperty={true}
   newCardPayload={newCard}
@@ -83,7 +82,7 @@ The `AdaptiveCardDesignerHost` control can be configured with the following prop
 | Property | Type | Required | Description | Default Value |
 | ---- | ---- | ---- | ---- | ---- |
 | context | BaseComponentContext | true | Set the context from SPFx component | - |
-| theme | IPartialTheme or ITheme | false | Set Fluent UI Theme | - |
+| theme | IPartialTheme \| ITheme | false | Set Fluent UI Theme | - |
 | onSave | (payload: object) => void | true | Callback for saving the card | - |
 | card | object | false | Set Adaptive Card payload | - |
 | data | { "$root": object } | false | Set Data Source for template rendering | - |
@@ -102,7 +101,7 @@ The `AdaptiveCardDesignerHost` control can be configured with the following prop
 | showCopyToJsonToolbarCommand | boolean | false | Show the copy to json button | false |
 | addDefaultAdaptiveCardHostContainer | boolean | false | Add the default Host Containers to the Picker | true |
 | injectAdaptiveCardHostContextProperty | boolean | false | Inject the SPFx Context Property inside the Adaptive Card data object | true |
-| headerText | boolean | false | Set the Header text for the Adaptive Card Designer | - |
-| buttonText | boolean | false | Set the Button text for open the Adaptive Card Designer | - |
+| headerText | string  | true  | Set the Header text for the Adaptive Card Designer | - |
+| buttonText | string  | true  | Set the Button text for open the Adaptive Card Designer | - |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/AdaptiveCardDesignerHost)

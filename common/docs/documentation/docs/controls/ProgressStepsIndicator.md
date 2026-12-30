@@ -8,11 +8,11 @@ Here is an example of the control in action:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - In your component file, import the `ProgressStepsIndicator` control as follows:
 
 ```TypeScript
-import { ProgressStepsIndicator } from '"@pnp/spfx-controls-react/lib/ProgressStepsIndicator';
+import { ProgressStepsIndicator, IStep } from '@pnp/spfx-controls-react/lib/ProgressStepsIndicator';
 
 const progressSteps: IStep[] = [
   { id: 0, title: "Step 1", description: "Step 1 Description" },
@@ -38,14 +38,14 @@ The `ProgressStepsIndicator` control can be configured with the following proper
 
 | Property     | Type           | Required  | Description           | Default      |
 | ------------ | -------------- | --------- | --------------------- | ------------ |
-| steps        | ISteps[]       | yes       | Progress Steps       |              |
-| currentStep  | number         | yes       | index of current step | default is 0 |
-| themeVariant | IReadonlyTheme | undefined | no                    | Theme        |
+| steps        | IStep[]        | yes       | Progress Steps       |              |
+| currentStep  | number         | no        | index of current step | default is 0 |
+| themeVariant | IReadonlyTheme | no        | Theme                 |              |
 
-The `IStep Interface` definition:
+The `IStep` interface definition:
 
 ```TypeScript
-Interface IStep {
+interface IStep {
   id?:number;
   title:string;
   description:string;

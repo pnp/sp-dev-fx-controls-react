@@ -13,7 +13,7 @@ Here is an example of the control:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component:
 
 ```TypeScript
@@ -42,5 +42,5 @@ The `LivePersona` control can be configured with the following properties:
 | serviceScope | ServiceScope          | yes      | The SPFx ServiceScope object loaded from context of web part or extension. |
 | upn          | string                | yes      | User UPN.                                                                  |
 | disableHover | boolean               | no       | If info should not appear on hover.                                        |
-| template     | string \| JSX.Element | yes      | The content to wrap with persona info.                                     |
+| template     | string \| JSX.Element | no       | The content to wrap with persona info.                                     |
 | alwaysShowTemplate | boolean         | no       | Show the template on its own while the persona card is loading or when it can't be loaded. By default nothing is shown in that case. |

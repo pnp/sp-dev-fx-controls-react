@@ -35,7 +35,7 @@ Example of use in Teams as a `TeamsPersonalApp` (note that the titles H1, H2, H3
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - In your component file, import the `EnhancedThemeProvider` control as follows:
 
 ```TypeScript

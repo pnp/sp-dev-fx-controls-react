@@ -1,44 +1,50 @@
 # SharePoint Framework React Controls
 
-This is a open source library that shares a set of reusable React control that can be used in your SharePoint Framework solutions.
+[![npm version](https://img.shields.io/npm/v/@pnp/spfx-controls-react.svg)](https://www.npmjs.com/package/@pnp/spfx-controls-react)
 
-> If you are looking for web part property controls, please check following repository for those - [https://github.com/pnp/sp-dev-fx-property-controls](https://github.com/pnp/sp-dev-fx-property-controls)
+This is an open source library that shares a set of reusable React controls that can be used in your SharePoint Framework solutions.
+
+> If you are looking for web part property controls, please check the following repository for those - [https://github.com/pnp/sp-dev-fx-property-controls](https://github.com/pnp/sp-dev-fx-property-controls)
 
 ## Get Started
 
-More information to get started can be found documentation of this repository: [documentation](https://pnp.github.io/sp-dev-fx-controls-react/).
+```bash
+npm install @pnp/spfx-controls-react --save --save-exact
+```
 
-# Have issues or questions?
+v4 requires SharePoint Framework 1.24.1 or later and React 18. For earlier SPFx versions, see [library versions](https://pnp.github.io/sp-dev-fx-controls-react/#library-versions).
 
-Please use following logic on submitting your questions or issues to right location to ensure that they are noticed and addressed as soon as possible.
+- [Documentation](https://pnp.github.io/sp-dev-fx-controls-react/) - installation, configuration and all available controls
+- [Migrating from v3 to v4](common/docs/documentation/docs/guides/migrate-to-v4.md)
+- [Release notes](https://pnp.github.io/sp-dev-fx-controls-react/about/release-notes/)
 
-* You have general question or challenge with SPFx - use [sp-dev-docs repository issue list](https://github.com/sharepoint/sp-dev-docs/issues).
-* You have issue on specific controls in this package - use [issue list in this repository](https://github.com/pnp/sp-dev-fx-controls-react/issues).
+## Have issues or questions?
+
+Please use the following logic on submitting your questions or issues to the right location to ensure that they are noticed and addressed as soon as possible.
+
+* You have a general question or challenge with SPFx - use the [sp-dev-docs repository issue list](https://github.com/sharepoint/sp-dev-docs/issues).
+* You have an issue with specific controls in this package - use the [issue list in this repository](https://github.com/pnp/sp-dev-fx-controls-react/issues).
 
 ## Contributing
 
-New to Rush or monorepos? Start with the
-[contributor setup guide](common/docs/documentation/docs/guides/rush.md) for
-step-by-step installation, builds, tests, local SharePoint debugging, dependency
-management, and troubleshooting.
+We'd love your help! If you have ideas for new features or feedback, let us know by creating an issue in the [issues list](https://github.com/pnp/sp-dev-fx-controls-react/issues). Before you submit a PR with your improvements, please review the [contribution guidelines](common/docs/documentation/docs/guides/contributing.md).
 
-The repository uses Rush to manage `libraries/spfx-controls-react` and
-`apps/controls-tests`. Use Node.js 22 (22.14.0 or later), then run
-`node common/scripts/install-run-rush.js install` and
-`node common/scripts/install-run-rush.js rebuild` from the repository root.
-Both projects use Heft and SPFx 1.24.1. The library requires SPFx 1.24.1 or later
-and React 18 in consuming projects.
+The repository is a [Rush](https://rushjs.io/) monorepo:
 
-The controls library no longer requires PnPjs. DynamicForm and both taxonomy
-pickers remain available; see the [migration guide](common/docs/documentation/docs/guides/migrate-to-v4.md)
-for the SDK-free submission reference, replacement type imports and endpoint caveats.
-PnP telemetry is separate and unchanged.
+| Folder | Contents |
+| --- | --- |
+| `libraries/spfx-controls-react` | The published library |
+| `apps/controls-tests` | An SPFx solution for trying the controls |
+| `common/docs/documentation` | The documentation site |
 
-To serve the test web part and customizers, build the library first, then run
-`npm run start` inside `apps/controls-tests`. Documentation lives in
-`common/docs/documentation`.
+With Node.js 22 (22.14.0 or later), run these commands from the repository root to install the dependencies and build both projects:
 
-We'd love your help! If you have ideas for new features or feedback, let us know by creating an issue in the [issues list](https://github.com/pnp/sp-dev-fx-controls-react/issues). Before you submit a PR with your improvements, please review our [project guides](https://pnp.github.io/sp-dev-fx-controls-react/guides).
+```bash
+node common/scripts/install-run-rush.js install
+node common/scripts/install-run-rush.js rebuild
+```
+
+New to Rush or monorepos? The [contributor setup guide](common/docs/documentation/docs/guides/rush.md) explains builds, tests, local SharePoint debugging, dependency management, and troubleshooting step by step. Create your branch from `dev` and target `dev` in your PR.
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a
 Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us

@@ -8,7 +8,7 @@ Here is an example of the control in action:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - In your component file, import the `Accordion` control as follows:
 
 ```TypeScript
@@ -55,8 +55,7 @@ import {
                     </p>
                 </AccordionItemPanel>
             </AccordionItem>
-        </Accordion> 
-}
+        </Accordion>
 ```
 
 ## Implementation
@@ -79,7 +78,8 @@ The `Accordion` control can be configured with the following properties:
 | Property | Type | Required | Description | Default |
 | ---- | ---- | ---- | ---- | ---- |
 | className | string | no | Class(es) to apply to element. | "accordion__item" |
-| uuid | string \| number | no | Recommended for use with `onChange`. Will be auto-generated if not provided. | |
+| activeClassName | string | no | Class(es) to apply to the element instead of `className` when the item is expanded. | |
+| uuid | string           | no | Recommended for use with `onChange`. Must be a valid HTML id without whitespace. Will be auto-generated if not provided. | |
 | dangerouslySetExpanded | boolean | no | Enables external control of the expansion. **Warning: This may impact accessibility negatively, use at your own risk** | |
 
 ### AccordionItemHeading
