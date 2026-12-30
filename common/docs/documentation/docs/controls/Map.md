@@ -8,7 +8,7 @@ Here is an example of the control in action:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - In your component file, import the `Map` control as follows:
 
 ```TypeScript
@@ -33,9 +33,10 @@ The `Map` control can be configured with the following properties:
 | coordinates           | ICoordinates                        | yes      | Coordinates required for rendering the control.                                      |          |
 | enableSearch          | boolean                             | no       | Allow the user to search for new locations.                                          |          |
 | zoom                  | number                              | no       | Zoom level for the maps on display (range 1-15).                                     | 10       |
-| width                 | number                              | no       | Width of the maps area in percentage.                                                | 100%     |
+| width                 | string                              | no       | Width of the maps area in percentage, for example `50%`.                             | 100%     |
 | height                | number                              | no       | Height of the maps area.                                                             | 300px    |
 | mapType               | MapType                             | no       | Type of the map to render.                                                           | standard |
+| mapSource | "OpenStreetMap" \| "BingStatic" \| "BingDraggable" | no | Map provider. `mapType` applies only to OpenStreetMap. | OpenStreetMap |
 | loadingMessage        | string                              | no       | Custom loading message.                                                              |          |
 | errorMessage          | string                              | no       | Custom error message.                                                                |          |
 | mapsClassName         | string                              | no       | Custom CSS class name.                                                               |          |

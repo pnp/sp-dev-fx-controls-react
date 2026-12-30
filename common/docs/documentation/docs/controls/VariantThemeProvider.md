@@ -14,7 +14,7 @@ Here is an example of the control in action inside a Web Part:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - In your component file, import the `VariantThemeProvider` control as follows:
 
 ```TypeScript
@@ -28,7 +28,8 @@ const customThemeColors: IThemeColors = {
     primaryColor: "#0078d4",
     textColor: "#323130",
     backgroundColor: "#ffffff"
-  }
+  };
+
 <VariantThemeProvider 
     themeColors={customThemeColors} 
     variantType={VariantType.Neutral}>
@@ -36,7 +37,7 @@ const customThemeColors: IThemeColors = {
 </VariantThemeProvider>
 ```
 
-- Example on use the `VariantThemeProvider` control with the 'Strong' variant on theme passed with the  from the 'theme' property:
+- Example on use the `VariantThemeProvider` control with the 'Strong' variant on the theme passed with the 'theme' property:
 
 ```jsx
 <VariantThemeProvider 

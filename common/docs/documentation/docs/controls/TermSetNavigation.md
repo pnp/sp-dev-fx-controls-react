@@ -8,7 +8,7 @@ This control allows you to navigate and select a Term from a TermSet. You can al
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
@@ -70,10 +70,10 @@ The TermSetNavigation control can be configured with the following properties:
 | themeVariant | IReadonlyTheme | yes | ThemeVariant |
 | termSetId | string | yes | Term Set Id |
 | context | BaseComponentContext | yes | Context of the current web part or extension. |
-| showContextMenu | boolean | no | If `true`, shows ContextMenu for term |
+| showContextMenu | boolean | yes | If `true`, shows ContextMenu for term |
 | contextMenuItems |IContextualMenuItem[] | no | Array of action to show on contextMenu, if is undefined the contextMenu won't be available |
-| onSelected |onSelected?: (term: TermStore.Term) => void| no | Returns Term Selected |
-| onSelectedTermAction | onSelectedTermAction?: (term : TermStore.Term, option:string) => void | no | return  the action selected to to term |
+| onSelected | (term: TermStore.Term) => void            | no | Returns the selected term |
+| onSelectedTermAction | (term: TermStore.Term, option: string) => void                        | no | Returns the action selected in the context menu of a term |
 
 ## MSGraph Permissions required
 

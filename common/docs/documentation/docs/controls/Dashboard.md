@@ -11,18 +11,18 @@ Here is an example of the control in action:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
-import { WidgetSize, Dashboard } from '@pnp/spfx-controls-react/lib/Dashboard';
+import { WidgetSize, Dashboard, IWidgetLink } from '@pnp/spfx-controls-react/lib/Dashboard';
 ```
 
 - Use the `Dashboard` control in your code as follows:
 
 ```TypeScript
 const linkExample = { href: "#" };
-const customizedLinkExample = {
+const customizedLinkExample: IWidgetLink = {
       href: "#",
       title: "This is a customized link!",
       color: "red",
@@ -95,7 +95,7 @@ The Dashboard component can be configured with the following properties:
 | widgets | IWidget[] | yes | Widgets collection. |
 | allowHidingWidget | boolean | no | Specifies if widgets can be hidden from the dashboard. |
 | onWidgetHiding | (widget: IWidget) => void | no | Handler of widget hiding event. |
-| toolbarProps | IToolbarProps | no | Dashboard toolbar props. See [Toolbar](./Toolbar). |
+| toolbarProps | IToolbarProps | no | Dashboard toolbar props. See [Toolbar](./Toolbar.md). |
 | WidgetContentWrapper | React.ComponentType\<React.PropsWithChildren\<any>> | no | Optional component which wraps every Widget component. Useful for a custom error handling or styling. |
 
 Interface `IWidget`

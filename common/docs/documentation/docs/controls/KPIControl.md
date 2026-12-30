@@ -15,9 +15,7 @@ A React component for displaying Key Performance Indicator (KPI) cards in a resp
 
 ## Installation
 
-```bash
-npm install @pnp/spfx-controls-react
-```
+Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 
 ## Example of KPIControl
 
@@ -25,16 +23,22 @@ npm install @pnp/spfx-controls-react
 
 ## Basic Usage
 
+To show your own data, render a card for each KPI. Import the cards and their types from the paths shown here, because `lib/KPIControl` exports only `Kpis`:
+
 ```tsx
 import * as React from 'react';
-import { Kpis } from '@pnp/spfx-controls-react/lib/KPIControl';
+import { KPICard } from '@pnp/spfx-controls-react/lib/controls/KPIControl/KpiCard';
+import { IKpiCardData } from '@pnp/spfx-controls-react/lib/controls/KPIControl/IKpiCardData';
 
-const MyKPIComponent: React.FC = () => {
-  return (
-    <Kpis skeletonCount={3} />
-  );
-};
+const MyKPIComponent: React.FC<{ kpis: IKpiCardData[] }> = ({ kpis }) => (
+  <>
+    {kpis.map((kpi) => <KPICard key={kpi.identifier} dataCard={kpi} />)}
+  </>
+);
 ```
+
+!!! attention
+    The `Kpis` component shows built-in sample data only. It has no property for passing your own KPIs, so use it to preview the layout.
 
 ## Card Variants
 
@@ -46,8 +50,8 @@ The full KPICard displays comprehensive information including footer metrics (Go
 
 ```tsx
 import * as React from 'react';
-import { KPICard } from '@pnp/spfx-controls-react/lib/KPIControl';
-import { IKpiCardData, EGoalMetric } from '@pnp/spfx-controls-react/lib/KPIControl';
+import { KPICard } from '@pnp/spfx-controls-react/lib/controls/KPIControl/KpiCard';
+import { IKpiCardData, EGoalMetric } from '@pnp/spfx-controls-react/lib/controls/KPIControl/IKpiCardData';
 
 const MyKPICard: React.FC = () => {
   const kpiData: IKpiCardData = {
@@ -72,8 +76,8 @@ The compact version displays only essential information: title, goal metric indi
 
 ```tsx
 import * as React from 'react';
-import { KPICardCompact } from '@pnp/spfx-controls-react/lib/KPIControl';
-import { IKpiCardData, EGoalMetric } from '@pnp/spfx-controls-react/lib/KPIControl';
+import { KPICardCompact } from '@pnp/spfx-controls-react/lib/controls/KPIControl/KpiCardCompact';
+import { IKpiCardData, EGoalMetric } from '@pnp/spfx-controls-react/lib/controls/KPIControl/IKpiCardData';
 
 const MyCompactKPICard: React.FC = () => {
   const kpiData: IKpiCardData = {
@@ -112,7 +116,7 @@ const MyCompactKPICard: React.FC = () => {
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| `skeletonCount` | `number` | No | `3` | Number of skeleton cards to display while loading |
+| `skeletonCount` | `number` | No | `3` | Number of skeleton cards for the loading state. Currently has no visible effect, because `Kpis` never loads data |
 | `compact` | `boolean` | No | `false` | When `true`, renders compact KPI cards instead of full cards |
 
 #### Using the compact prop
@@ -154,7 +158,7 @@ interface IKpiCardData {
   description: string;
   /** Card title */
   title?: string;
-  /** Goal metric type - determines if lower or higher is better */
+  /** Goal metric type - determines if lower or higher is better. Higher is better when not set */
   goalMetric?: EGoalMetric;
 }
 ```
@@ -203,23 +207,11 @@ Each KPI card displays:
 
 ### Responsive Layout
 
-The KPI container uses a responsive CSS grid:
+The `Kpis` container uses a responsive CSS grid:
 
 - Auto-fills columns with minimum 280px width
 - Adapts to tablet screens (≤768px) with 240px minimum
 - Single column layout on mobile (≤480px)
-
-### Loading State
-
-When loading, skeleton cards are displayed to provide visual feedback. The number of skeleton cards can be configured via the `skeletonCount` prop.
-
-### Empty State
-
-When no KPIs are configured, a `NoKpisCard` component is displayed with a call-to-action to configure KPIs.
-
-### Error Handling
-
-Errors are displayed using a `ShowError` component with the error message.
 
 ## Examples
 
@@ -227,8 +219,8 @@ Errors are displayed using a `ShowError` component with the error message.
 
 ```tsx
 import * as React from 'react';
-import { KPICard } from '@pnp/spfx-controls-react/lib/KPIControl';
-import { IKpiCardData, EGoalMetric } from '@pnp/spfx-controls-react/lib/KPIControl';
+import { KPICard } from '@pnp/spfx-controls-react/lib/controls/KPIControl/KpiCard';
+import { IKpiCardData, EGoalMetric } from '@pnp/spfx-controls-react/lib/controls/KPIControl/IKpiCardData';
 
 const kpis: IKpiCardData[] = [
   {
@@ -303,8 +295,8 @@ const salesKpi: IKpiCardData = {
 
 ```tsx
 import * as React from 'react';
-import { KPICardCompact } from '@pnp/spfx-controls-react/lib/KPIControl';
-import { IKpiCardData, EGoalMetric } from '@pnp/spfx-controls-react/lib/KPIControl';
+import { KPICardCompact } from '@pnp/spfx-controls-react/lib/controls/KPIControl/KpiCardCompact';
+import { IKpiCardData, EGoalMetric } from '@pnp/spfx-controls-react/lib/controls/KPIControl/IKpiCardData';
 
 const kpis: IKpiCardData[] = [
   {
@@ -353,8 +345,9 @@ You can use both card types in the same dashboard for different purposes:
 
 ```tsx
 import * as React from 'react';
-import { KPICard, KPICardCompact } from '@pnp/spfx-controls-react/lib/KPIControl';
-import { IKpiCardData, EGoalMetric } from '@pnp/spfx-controls-react/lib/KPIControl';
+import { KPICard } from '@pnp/spfx-controls-react/lib/controls/KPIControl/KpiCard';
+import { KPICardCompact } from '@pnp/spfx-controls-react/lib/controls/KPIControl/KpiCardCompact';
+import { IKpiCardData, EGoalMetric } from '@pnp/spfx-controls-react/lib/controls/KPIControl/IKpiCardData';
 
 const primaryKpi: IKpiCardData = {
   identifier: 'primary-kpi',
@@ -386,3 +379,5 @@ const MixedDashboard: React.FC = () => {
   );
 };
 ```
+
+![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/KPIControl)

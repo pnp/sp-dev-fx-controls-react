@@ -12,11 +12,12 @@ Here is an example of the control in action:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
 import { HoverReactionsBar } from '@pnp/spfx-controls-react/lib/HoverReactionsBar';
+import { IEmojiInfo } from '@pnp/spfx-controls-react/lib/controls/HoverReactionsBar/models/IFluentEmoji';
 ```
 
 - Use the `HoverReactionsBar` control in your code as follows:
@@ -35,18 +36,11 @@ import { HoverReactionsBar } from '@pnp/spfx-controls-react/lib/HoverReactionsBa
 - With the `onSelect` property you can get the selected emoji:
 
 ```typescript
-const onSelectEmoji = React.useCallback(async (emoji: string, emojiInfo: IEmojiInfo) => {
+const onSelectEmoji = React.useCallback((emoji: string | undefined, emojiInfo?: IEmojiInfo) => {
   console.log('emoji', emoji);
   console.log('emojiInfo object',emojiInfo);
   setIsOpenHoverReactionBar(false);
 }, []);
-
-onSelect: (emoji: string | undefined, emojiInfo?: IEmojiInfo) => void;
-isOpen: boolean;
-onDismiss: () => void;
-top4Reactions?: string[];
-target: HTMLDivElement;
-themeV8?: Theme;
 ```
 
 ## Implementation
@@ -56,10 +50,10 @@ The HoverReactionsBar control can be configured with the following properties:
 | Property      | Type                                                       | Required | Description                                          |
 | ------------- | ---------------------------------------------------------- | -------- | ---------------------------------------------------- |
 | isOpen        | boolean                                                    | yes      | show hoverReactionsBar                               |
-| onSelected    | onSelect: (emoji: string, emojiInfo?: IEmojiInfo) => void; | yes      | selected Emoji                                       |
+| onSelect      | (emoji: string \| undefined, emojiInfo?: IEmojiInfo) => void | yes      | selected Emoji                                       |
 | top4Reactions | string[]                                                   | no       | name of emojis to show on the bar                    |
 | target        | HTMLDivElement                                             | yes      | container of controls who fire the HoverReactionsBar |
-| onDismiss     | onDismiss: () => void;                                     | yes      | function to call to dismiss HoverReactionsBar        |
-| themeV8       | Theme                                                      | No       | Set Fluent UI Theme                                  |
+| onDismiss     | () => void                                                 | yes      | function to call to dismiss HoverReactionsBar        |
+| themeV8       | Theme                                                      | no       | Set Fluent UI Theme                                  |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/HoverReactionsBar)

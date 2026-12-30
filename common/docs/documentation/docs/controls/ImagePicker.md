@@ -18,7 +18,7 @@ Here is an example of the control in action:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
@@ -36,7 +36,7 @@ import { ImagePicker } from '@pnp/spfx-controls-react/lib/ImagePicker';
   context={appContext} />
 ```
 
-- With the `onFileSelect` property you can get the selected image:
+- With the `onFileSelected` property you can get the selected image:
 
 ```typescript
 const handleFileSelected = React.useCallback(async (file: IFilePickerResult) => {
@@ -44,7 +44,7 @@ const handleFileSelected = React.useCallback(async (file: IFilePickerResult) => 
 }, []);
 ```
 
-- With the `onDelete` property you can execute a callback after delete the image:
+- With the `onDeleteFile` property you can execute a callback after delete the image:
 
 ```typescript
 const onDeleteFile = React.useCallback(async () => {
@@ -54,12 +54,12 @@ const onDeleteFile = React.useCallback(async () => {
 
 ## Implementation
 
-The HoverReactionsBar control can be configured with the following properties:
+The ImagePicker control can be configured with the following properties:
 
 | Property        | Type                                              | Required | Description             |
 | --------------- | ------------------------------------------------- | -------- | ----------------------- |
-| onFileSelected  | onFileSelect: (file: IFilePickerResult ) => void; | yes      | OnSelectedFile Callback |
-| onDeleteFile    | onDeleteFile: () => void                          | yes      | onDeleteFile CallBack   |
+| onFileSelected  | (file: IFilePickerResult) => void                 | yes      | OnSelectedFile Callback |
+| onDeleteFile    | () => void                                        | yes      | onDeleteFile CallBack   |
 | selectedFileUrl | string                                            | yes      | Default Selected Image  |
 | context         | BaseComponentContext                              | yes      | Context                 |
 

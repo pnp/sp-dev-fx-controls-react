@@ -34,7 +34,7 @@ File picker doesn't load all the files that exist in the folder. Instead, it all
 
 ## How to use this control
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following module to your component:
 
 ```TypeScript
@@ -45,7 +45,6 @@ import { FilePicker, IFilePickerResult } from '@pnp/spfx-controls-react/lib/File
 
 ```TypeScript
 <FilePicker
-  bingAPIKey="<BING API KEY>"
   accepts= {[".gif", ".jpg", ".jpeg", ".bmp", ".dib", ".tif", ".tiff", ".ico", ".png", ".jxr", ".svg"]}
   buttonIcon="FileImage"
   onSave={(filePickerResult: IFilePickerResult[]) => { this.setState({filePickerResult }) }}
@@ -79,14 +78,17 @@ The FilePicker component can be configured with the following properties:
 | buttonLabel | string | no | Specifies the label of the file picker button. |
 | buttonIcon | string | no | In case it is provided the file picker will be rendered as an action button. |
 | buttonIconProps | IIconProps | no | In case it is provided the file picker will be rendered as an Icon the and all can define Properties for Icon  |
+| buttonClassName | string | no | CSS class to apply to the button that opens the picker. |
+| panelClassName | string | no | CSS class to apply to the root element of the panel. |
 | defaultFolderAbsolutePath | string | no | Optional string parameter to set a default active folder/library for the SiteFilesTab. E.g. `"https://contoso.sharepoint.com/teams/siteName/documentLibrary/Folder 1/SubFolder 1"`  |
+| webAbsoluteUrl | string | no | Absolute URL of the site to show in the SiteFilesTab. By default it uses the current site. |
 | onSave | (filePickerResult: IFilePickerResult[]) => void | yes | Handler when the file has been selected and picker has been closed. |
 | onChange | (filePickerResult: IFilePickerResult[]) => void | no | Handler when the file selection has been changed. |
 | onCancel | () => void | no | Handler when file picker has been cancelled. |
 | context | BaseComponentContext | yes | Current context. |
 | accepts | string[] | no | Array of strings containing allowed files extensions. E.g. [".gif", ".jpg", ".jpeg", ".bmp", ".dib", ".tif", ".tiff", ".ico", ".png", ".jxr", ".svg"] |
 | required | boolean | no | Sets the label to inform that the value is required. |
-| bingAPIKey | string | no | Used to execute WebSearch. If not provided SearchTab will not be available. The API key can be created on a Azure account ([Bing image search API](https://www.microsoft.com/en-us/bing/apis/bing-image-search-api)), a free version exist for 1000 query per month ([Pricing](https://www.microsoft.com/en-us/bing/apis/pricing)) |
+| bingAPIKey | string | no | Bing Image Search API key for the WebSearchTab. The tab is hidden without a key. **Microsoft [retired the Bing Search APIs](https://learn.microsoft.com/lifecycle/announcements/bing-search-api-retirement) on August 11, 2025**, so new keys are not available.                                                                   |
 | disabled | boolean | no | Specifies if the picker button is disabled |
 | hidden | boolean | no | Specifies if the picker button is hidden (if hidden, panel visibility can still be controlled with isPanelOpen) |
 | itemsCountQueryLimit | number | no | Number of items to obtain when executing REST queries. Default 100. |
@@ -101,9 +103,9 @@ The FilePicker component can be configured with the following properties:
 | hideLinkUploadTab | boolean | no | Specifies if LinkUploadTab should be hidden. |
 | storeLastActiveTab | boolean | no | Specifies if last active tab will be stored after the Upload panel has been closed. Note: the value of selected tab is stored in the queryString hash. Default `true` |
 | isPanelOpen | boolean | no | Specifies if the file picker panel is open by default or not |
-| renderCustomUploadTabContent | (filePickerResult: IFilePickerResult) => JSX.Element \| null | no | Optional renderer to add custom user-defined fields to "Upload" tab |
-| renderCustomMultipleUploadTabContent | (filePickerResult: IFilePickerResult[]) => JSX.Element \| null | no | Optional renderer to add custom user-defined fields to "Multi-Upload" tab |
-| renderCustomLinkTabContent | (filePickerResult: IFilePickerResult) => JSX.Element \| null | no | Optional renderer to add custom user-defined fields to "Link" tab |
+| renderCustomUploadTabContent | (filePickerResult: IFilePickerResult) => JSX.Element \| undefined | no | Optional renderer to add custom user-defined fields to "Upload" tab |
+| renderCustomMultipleUploadTabContent | (filePickerResult: IFilePickerResult[]) => JSX.Element \| undefined | no | Optional renderer to add custom user-defined fields to "Multi-Upload" tab |
+| renderCustomLinkTabContent | (filePickerResult: IFilePickerResult) => JSX.Element \| undefined | no | Optional renderer to add custom user-defined fields to "Link" tab |
 | includePageLibraries | boolean | no | Specifies if Site Pages library to be visible on Sites tab |
 | allowExternalLinks | boolean | no | Specifies if external links should be allowed. |
 | checkIfFileExists | boolean | no | When using file links, this property allows the user to choose if the control should check if the link point to a file that exists or not. |
@@ -112,7 +114,7 @@ The FilePicker component can be configured with the following properties:
 
 Interface `IFilePickerResult`
 
-Provides options for carousel buttons location.
+Represents a file selected in the picker.
 
 | Value | Type | Description |
 | ---- | ---- | ---- |
@@ -121,6 +123,7 @@ Provides options for carousel buttons location.
 | fileAbsoluteUrl | string | Absolute URL of the file. Null in case of file upload. |
 | fileSize | number | Size of the result (in bytes). Set only for file upload |
 | downloadFileContent | () => Promise&lt;File&gt; | Function allows to download file content. Returns File object. |
+| previewDataUrl | string | Data URL of the image preview. Set only for images selected on the Upload tab. |
 
 Enum `FilePickerTab`
 

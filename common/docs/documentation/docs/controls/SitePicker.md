@@ -14,7 +14,7 @@ Here is an example of the control.
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component:
 
 ```TypeScript
@@ -49,6 +49,7 @@ The `SitePicker` control can be configured with the following properties:
 | className | string | no | If provided, additional class name to provide on the dropdown element. |
 | disabled | boolean | no | Whether or not the control is disabled. |
 | initialSites | ISite[] | no | Initial data to load in the 'Selected sites' area (optional). |
+| selectedSites | ISite[] | no | Selected sites. Pass a new value to change the selection after the control is rendered. |
 | isDesc | boolean | no | Specifies if the list is sorted in descending order. Default: `false`. |
 | label | string | no | Label to use for the control. |
 | limitToCurrentSiteCollection | boolean | no | Specifies if the options should be limited by the current site collections. Taken into consideration if selectionMode is set to `web`. |
@@ -60,6 +61,8 @@ The `SitePicker` control can be configured with the following properties:
 | searchPlaceholder | string | no | Search input placeholder text. Displayed until search text is entered. |
 | trimDuplicates | boolean | no | Specifies if the duplicates should be trimmed. false by default. Applicable if mode is set to site or web. |
 | additionalQuery | string | no | If provided will be added to the search query as AND part. Applicable if mode is set to site or web. |
+| hubsiteId | string | no | ID of the hub site whose sites are shown. Applicable if mode is set to `associatedsites`. By default it uses the hub of the current site. |
+| styles | IDropdownStyles | no | Styles to apply to the dropdown. |
 
 Interface `ISite`
 

@@ -10,7 +10,7 @@ Here is an example of the control in action:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following module to your component:
 
 ```TypeScript
@@ -154,7 +154,7 @@ To use `datapromise`, add a function to your web part that returns a `Promise<Ch
         // format your response to ChartData
         const data: Chart.ChartData =
         {
-          labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July']
+          labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
           datasets: [
             {
               label: 'My First dataset',
@@ -191,10 +191,10 @@ If you want, you provide a template to display until the `datapromise` is resolv
 
 ![Data Promise with Loading Template](../assets/ChartControlDataPromise.gif)
 
-You can provide full React controls within the `loadingtemplate`. For example, to use the Office UI Fabric `Spinner` control, you would use the following code:
+You can provide full React controls within the `loadingtemplate`. For example, to use the Fluent UI `Spinner` control, you would use the following code:
 
 ```TypeScript
-import { Spinner, SpinnerSize } from 'office-ui-fabric-react/lib/Spinner';
+import { Spinner, SpinnerSize } from '@fluentui/react/lib/Spinner';
 ...
 <ChartControl
   type='bar'
@@ -212,7 +212,7 @@ You can also provide another template to display when the `datapromise` is rejec
   type='bar'
   datapromise={this._loadAsyncData()}
     loadingtemplate={() => <Spinner size={SpinnerSize.large} label="Loading..."  />}
-  rejectedtemplate={(error: string) => <div>Something went wrong: {error}</div>}
+  rejectedtemplate={(error) => <div>Something went wrong: {String(error)}</div>}
 />
 ```
 
@@ -269,7 +269,7 @@ For example:
 
 ```TypeScript
 <ChartControl type={ChartType.Bar}
-              accessible={{
+              accessibility={{
                 alternateText: 'Text alternative for this canvas graphic is in the data table below.',
                 summary: 'This is the text alternative for the canvas graphic.',
                 caption: 'Votes for favorite pets'
@@ -339,7 +339,7 @@ Defines the type of chart that will be rendered. For more information what data 
 | [Bar](./charts/BarChart.md)                              | [bar](https://www.chartjs.org/docs/latest/charts/bar.html)                                | Vertical bar chart   |
 | [Bubble](./charts/BubbleChart.md)                        | [bubble](https://www.chartjs.org/docs/latest/charts/bubble.html)                          | Bubble chart         |
 | [Doughnut](./charts/DoughnutChart.md)                    | [doughnut](https://www.chartjs.org/docs/latest/charts/doughnut.html)                      | Doughnut chart       |
-| [HorizontalBar](./charts/BarChart.md#horizontalbarchart) | [horizontalBar](https://www.chartjs.org/docs/latest/charts/bar.html#horizontal-bar-chart) | Horizontal bar chart |
+| [HorizontalBar](./charts/BarChart.md#horizontal-bar-chart) | [horizontalBar](https://www.chartjs.org/docs/latest/charts/bar.html#horizontal-bar-chart) | Horizontal bar chart |
 | [Line](./charts/LineChart.md)                            | [line](https://www.chartjs.org/docs/latest/charts/line.html)                              | Line chart           |
 | [Pie](./charts/PieChart.md)                              | [pie](https://www.chartjs.org/docs/latest/charts/doughnut.html)                           | Pie chart            |
 | [PolarArea](./charts/PolarAreaChart.md)                  | [polarArea](https://www.chartjs.org/docs/latest/charts/polar.html)                        | Polar area chart     |
@@ -392,7 +392,7 @@ If a hook is listed as cancellable, you can return `false` to cancel the event.
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
 | afterDatasetsDraw    | (chartInstance: Chart, easing: string, options?: {}) => void | no | Called after the datasets are drawn but after scales are drawn.  |
-| afterDatasetUpdate   | (chartInstance: Chart, options?: {}) => void | no | Called after a dataset was updated.   |
+| afterDatasetsUpdate  | (chartInstance: Chart, options?: {}) => void | no | Called after the datasets were updated.   |
 | afterDraw            | (chartInstance: Chart, easing: string, options?: {}) => void | no | Called after an animation frame was drawn.   |
 | afterEvent           | (chartInstance: Chart, event: Event, options?: {}) => void | no | Called after an event occurs on the chart.   |
 | afterInit | (chartInstance: Chart, options?: {}) => void | no | Called after a chart initializes |
@@ -401,7 +401,7 @@ If a hook is listed as cancellable, you can return `false` to cancel the event.
 | afterTooltipDraw     | (chartInstance: Chart, tooltipData?: {}, options?: {}) => void | no | Called after drawing the `tooltip`. Note that this hook will not be called if the tooltip drawing has been previously cancelled.   |
 | afterUpdate | (chartInstance: Chart, options?: {}) => void | no | Called after a chart updates |
 | beforeDatasetsDraw | (chartInstance: Chart, easing: string, options?: {}) => void | no | Called before the datasets are drawn but after scales are drawn. Cancellable.    |
-| beforeDatasetUpdate| (chartInstance: Chart, options?: {}) => void | no | Called before a dataset is updated. Cancellable.   |
+| beforeDatasetsUpdate | (chartInstance: Chart, options?: {}) => void | no | Called before the datasets are updated. Cancellable.   |
 | beforeDraw         | (chartInstance: Chart, easing: string, options?: {}) => void | no | Called before an animation frame is drawn.  |
 | beforeEvent        | (chartInstance: Chart, event: Event, options?: {}) => void | no | Called when an event occurs on the chart. Cancellable.   |
 | beforeInit | (chartInstance: Chart, options?: {}) => void | no | Called before a chart initializes |

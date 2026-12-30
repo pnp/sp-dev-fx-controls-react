@@ -14,7 +14,7 @@ Here is an example of the control:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component:
 
 ```TypeScript
@@ -126,5 +126,12 @@ The `ComboBoxListItemPicker` control can be configured with the following proper
 | itemLimit | number | no | Maximum number of items to be displayed in the combobox. Default: 100 |
 | label | string | no | Specifies the text describing the combobox ListItemPicker. |
 | orderBy | string | no | Specifies the sequence of the items in the comboBox ,same as $orderBy OData parameter|
+| allowFreeform | boolean | no | Allows the user to enter text that isn't in the list of options. |
+| autoComplete | "on" \| "off" | no | Completes the typed text with the first matching option. |
+| text | string | no | Text to show in the input. |
+| onMenuOpen | () => void | no | Called when the list of options opens. |
+| onMenuDismiss | () => void | no | Called when the list of options closes. |
+| styles | IComboBoxStyles | no | Styles to apply to the combobox. |
+| comboBoxOptionStyles | Partial&lt;IComboBoxOptionStyles&gt; | no | Styles to apply to the options. |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/ComboBoxListItemPicker)

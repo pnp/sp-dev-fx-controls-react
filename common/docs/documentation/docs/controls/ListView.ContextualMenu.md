@@ -2,14 +2,14 @@
 
 ## The ContextualMenu component
 
-In order to create a contextual menu for your list view, you first need to create a new component which will use a combination of an [IconButton](https://developer.microsoft.com/en-us/fabric#/components/button#Variants) and [ContextualMenu](https://developer.microsoft.com/en-us/fabric#/components/contextualmenu) controls from the Office UI Fabric React.
+In order to create a contextual menu for your list view, you first need to create a new component which will use a combination of an [IconButton](https://developer.microsoft.com/en-us/fabric#/components/button#Variants) and [ContextualMenu](https://developer.microsoft.com/en-us/fabric#/components/contextualmenu) controls from Fluent UI React.
 
 Here is some sample code:
 
 ```TypeScript
 import * as React from 'react';
-import { Layer, IconButton, IButtonProps } from 'office-ui-fabric-react';
-import { ContextualMenuItemType } from 'office-ui-fabric-react/lib/ContextualMenu';
+import { Layer, IconButton, IButtonProps } from '@fluentui/react';
+import { ContextualMenuItemType } from '@fluentui/react/lib/ContextualMenu';
 // The following are project specific components
 import { IECBProps } from './IECBProps';
 import styles from './ECB.module.scss';

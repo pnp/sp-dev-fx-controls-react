@@ -14,7 +14,7 @@ Here is how you can use the `ShareDialog` control in your application.
 
 ### 1. Install the Dependency
 
-Ensure you have installed the `@pnp/spfx-controls-react` dependency. Refer to the [getting started](../../#getting-started) page for more details on installing the dependency.
+Ensure you have installed the `@pnp/spfx-controls-react` dependency. Refer to the [getting started](../index.md#getting-started) page for more details on installing the dependency.
 
 ### 2. Import the Control
 
@@ -24,12 +24,14 @@ Import the `ShareDialog` control into your component:
 import { ShareDialog } from "@pnp/spfx-controls-react/lib/ShareDialog";
 
 <ShareDialog
-  context={this.props.context}
-  siteUrl={'https://contoso.sharepoint.com/sites/sitecollection'}
-  listId={'list-id'}
-  itemId={123}
-  name={'Document Name'}
-  onClose={() => { console.log('Dialog closed'); }}
+  isOpen={this.state.isShareDialogOpen}
+  options={{
+    siteUrl: 'https://contoso.sharepoint.com/sites/sitecollection',
+    listId: 'list-id',
+    itemId: 123,
+    name: 'Document Name'
+  }}
+  onClose={() => this.setState({ isShareDialogOpen: false })}
 />
 ```
 
@@ -41,7 +43,7 @@ The `ShareDialog` control can be configured with the following properties:
 |-----------|----------------|----------|---------------------------------------------------------|
 | isOpen    | boolean        | yes      | open or close Dialog                                    |
 | options   | IDialogOptions | yes      |  ShareDialog Options                                    |
-| onClose   | function       | yes      | Callback function executed when the dialog is closed.   |
+| onClose   | () => void     | yes      | Callback function executed when the dialog is closed.   |
 
 ### Interface `IDialogOptions`
 
@@ -49,25 +51,7 @@ The `ShareDialog` control can be configured with the following properties:
 |----------|----------------|----------|-------------------------------------------|
 | siteUrl  | string         | yes      | URL of the site where the item is located.|
 | listId   | string         | yes      | ID of the list containing the item.       |
-| itemId   | string/number  | yes      | ID of the item to be shared.              |
+| itemId   | string \| number | yes      | ID of the item to be shared.              |
 | name     | string         | yes      | Name of the item to be shared.            |
-
-### Example `IDialogOptions` Usage
-
-```typescript
-const dialogOptions: IDialogOptions = {
-  siteUrl: 'https://contoso.sharepoint.com/sites/sitecollection',
-  listId: 'list-id',
-  itemId: 123,
-  name: 'Document Name'
-};
-
-<ShareDialog
-  isOpen: true,
-  options: dialogOptions.
-  onClose={() => { console.log('Dialog closed'); }}
-/>
-
-```
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/ShareDialog)

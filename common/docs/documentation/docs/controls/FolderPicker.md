@@ -21,7 +21,7 @@ Here is an example of the control:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component:
 
 ```TypeScript
@@ -40,19 +40,6 @@ import { FolderPicker, IFolder } from "@pnp/spfx-controls-react/lib/FolderPicker
                 }}                
                 onSelect={this._onFolderSelect}
                 canCreateFolders={true} />
-```
-
-- To use the `FolderExplorer` control to fetch folders from different site collection in your code as follows:
-
-```TypeScript
-<FolderExplorer context={this.props.context}
-                rootFolder={{
-                  Name: 'Documents',
-                  ServerRelativeUrl: `/sites/TestSite2/Shared Documents`
-                }}
-                onSelect={this._onFolderSelect}
-                canCreateFolders={true} 
-                siteAbsoluteUrl="https://xxxx.sharepoint.com/sites/TestSite2"/>
 ```
 
 - The `onSelect` change event returns the selected folder and can be implemented as follows:
@@ -90,6 +77,6 @@ The `FolderPicker` control can be configured with the following properties:
 | required | boolean | no | Is selection required. |
 | disabled | boolean | no | Is the control disabled. |
 | canCreateFolders | boolean | no | Allow current user to create folders on the target location. If enabled, you need to ensure that the user has the required permissions. |
-| onSelect | (folder: IFolder): void | no | Callback function called after a folder is selected. |
+| onSelect | (folder: IFolder): void | yes | Callback function called after a folder is selected. |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/FolderPicker)

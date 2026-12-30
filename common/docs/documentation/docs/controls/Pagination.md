@@ -8,11 +8,11 @@ This control renders a Pagination component which can be used to show limited in
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```typescript
-import { Pagination } from "@pnp/spfx-controls-react/lib/pagination";
+import { Pagination } from "@pnp/spfx-controls-react/lib/Pagination";
 ```
 
 - Use the `Pagination` control in your code as follows:
@@ -45,10 +45,10 @@ The Pagination control can be configured with the following properties:
 | ----------------- | ------- | -------- | --------------------------------------------------------- | ------- |
 | currentPage       | number  | yes      | The page initial selected                                 |         |
 | totalPages        | number  | yes      | The total of page that you want to show on control        |         |
-| onChange          | string  | yes      | When the page number change send the page number selected |         |
-| limiter           | string  | no       | The number of pages showing before the icon               | 3       |
+| onChange          | (page: number) => void | yes      | Called with the selected page number when the page changes |         |
+| limiter           | number  | no       | The number of pages showing before the icon               | 3       |
 | hideFirstPageJump | boolean | no       | Hide the quick jump to the first page                     | false   |
 | hideLastPageJump  | boolean | no       | Hide the quick jump to the last page                      | false   |
-| limiterIcon       | string  | no       | Limiter icon form Fluent IU                               | More    |
+| limiterIcon       | string  | no       | Name of the Fluent UI icon shown for the skipped pages    | More    |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/Pagination)

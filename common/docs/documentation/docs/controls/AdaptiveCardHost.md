@@ -24,7 +24,7 @@ This allows, using Adaptive Cards templating syntax, to access to the context in
 - "spSiteInfo": Current Site information retrieved from the SPFx context object.
 - "spWebInfo": Current Web information retrieved from the SPFx context object.
 
-The Adaptive Cards version supported is 1.5, by using the 'adaptivecards' npm package version 2.10.0.
+The Adaptive Cards version supported is 1.5, by using the 'adaptivecards' npm package version 2.11.2.
 
 Here is an example of the control in action inside a Web Part:
 
@@ -36,7 +36,7 @@ Here is an example of the previous Web Part (using different Card), hosted as a 
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - In your component file, import the `AdaptiveCardHost` control as follows:
 
 ```TypeScript
@@ -151,10 +151,10 @@ The `AdaptiveCardHost` control can be configured with the following properties:
 | data | { "$root": object } | no | Set Data Source for template rendering. |
 | style | React.CSSProperties | no | Set CSS Style. |
 | className | string | no | Set CSS Class. |
-| theme | IPartialTheme or ITheme | no | Set Fluent UI Theme. Used only if the "themeType" property is set to 'ThemeType.SharePoint'. If not set or set to null or not defined, the theme passed through context (for example by `EnhancedThemeProvider`) will be used, or the default theme of the page will be loaded. When the applied theme changes the card is redrawn, which clears unsaved input values. A new theme object with the same values does not redraw it. However, the Theme object will be automatically injected into the data object, so that it can be used by the Adaptive Cards binding engine. |
-| themeType | ThemeType | no | Select the Type of Theme you want to use. If it is not set or set to null or undefined, the 'ThemeType.SharePoint' value will be used and the "theme" property or the theme passed through the context or default page will be loaded. In other cases, the chosen Microsoft Teams theme will be applied. |
+| theme | IPartialTheme \| ITheme | no | Set Fluent UI Theme. Used only if the "themeType" property is set to `AdaptiveCardHostThemeType.SharePoint`. If not set or set to null or not defined, the theme passed through context (for example by `EnhancedThemeProvider`) will be used, or the default theme of the page will be loaded. When the applied theme changes the card is redrawn, which clears unsaved input values. A new theme object with the same values does not redraw it. However, the Theme object will be automatically injected into the data object, so that it can be used by the Adaptive Cards binding engine. |
+| themeType | AdaptiveCardHostThemeType | no | Select the Type of Theme you want to use. If it is not set or set to null or undefined, the `AdaptiveCardHostThemeType.SharePoint` value will be used and the "theme" property or the theme passed through the context or default page will be loaded. In other cases, the chosen Microsoft Teams theme will be applied. |
 | hostConfig | object | no | Set custom HostConfig. |
-| onInvokeAction | (action: IAdaptiveCardActionResult) => void | yes | Invoked every time an Action is performed. |
+| onInvokeAction | (action: IAdaptiveCardHostActionResult) => void | yes | Invoked every time an Action is performed. |
 | onError | (error: Error) => void | yes | Invoked every time an exception occurs in the rendering phase. |
 | onSetCustomElements | (registry: CardObjectRegistry&lt;CardElement&gt;) => void | no | Invoked to manage Elements to the current Adaptive Card instance. |
 | onSetCustomActions | (registry: CardObjectRegistry&lt;Action&gt;) => void | no | Invoked to manage Actions to the current Adaptive Card instance. |

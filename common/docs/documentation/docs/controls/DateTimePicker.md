@@ -21,7 +21,7 @@ Here are some examples of the control:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component. The DateConvention and TimeConvention controls if the time of day controls are shown and the time format used (12 hours/24 hours).
 
 ```TypeScript
@@ -60,12 +60,13 @@ The `DateTimePicker` control can be configured with the following properties:
 | firstWeekOfYear | FirstWeekOfYear | no | Defines when the first week of the year should start. |
 | key | string | no | A unique key that indicates the identity of this control |
 | onGetErrorMessage | function | no | The method is used to get the validation error message and determine whether the input value is valid or not. See [this documentation](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/web-parts/guidance/validate-web-part-property-values) to learn how to use it. |
+| deferredValidationTime | number | no | Validation starts after the user stops typing for this number of milliseconds. Default: `200`. |
 | showGoToToday | boolean | no | Controls whether the "Go to today" link should be shown or not |
 | isMonthPickerVisible | boolean | no | Controls whether the month picker is shown beside the day picker or hidden. |
 | showMonthPickerAsOverlay | boolean | no | Show month picker on top of date picker when visible. |
 | showWeekNumbers | boolean | no | Controls whether the calendar should show the week number (weeks 1 to 53) before each week row |
 | allowTextInput | boolean | no | Whether the user is allowed to enter a date as text instead of picking one from the date picker. |
-| strings | IDatePickerStrings | no | Localized strings to use in the DateTimePicker |
+| strings | IDateTimePickerStrings | no | Localized strings to use in the DateTimePicker |
 | value | Date | no | Default value of the DatePicker, if any |
 | onChange | function | no | Callback issued when date or time is changed |
 | showSeconds | boolean | no | Specifies, if seconds dropdown should be shown, defaults to false. |

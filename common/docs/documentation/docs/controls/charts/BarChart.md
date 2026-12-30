@@ -251,6 +251,7 @@ const data: Chart.ChartData = {
               ],
             backgroundColor: 'red'
           }
+        ]
     };
 ```
 
@@ -270,6 +271,7 @@ const data: Chart.ChartData = {
               ],
             backgroundColor: ['red', 'green', 'blue']
           }
+        ]
     };
 ```
 

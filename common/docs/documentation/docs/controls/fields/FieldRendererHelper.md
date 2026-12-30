@@ -4,7 +4,7 @@ FieldRendererHelper class is used to automatically apply needed Field Control ba
 
 ## How to use this class in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../index.md#getting-started) page for more information about installing the dependency.
 
 - Import the following modules to your component:
 
@@ -12,10 +12,10 @@ FieldRendererHelper class is used to automatically apply needed Field Control ba
 import { FieldRendererHelper } from "@pnp/spfx-controls-react/lib/Utilities";
 ```
 
-- Use the `FieldRendererHelper.getFieldRenderer` method to asynchronously request proper React control (As the method returns `Promise` it should be called in one of React component lifecycle methods, for example, `componentWillMount` that will occur before `render`):
+- Use the `FieldRendererHelper.getFieldRenderer` method to asynchronously request proper React control (As the method returns `Promise` it should be called in one of React component lifecycle methods, for example, `componentDidMount`):
 
 ```TypeScript
-public componentWillMount() {
+public componentDidMount(): void {
     FieldRendererHelper.getFieldRenderer(fieldValue, {
       className: this.props.className,
       cssProps: this.props.cssProps

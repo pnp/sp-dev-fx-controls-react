@@ -15,7 +15,7 @@ Here is an example of the control:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component:
 
 ```TypeScript
@@ -55,11 +55,11 @@ The `MyTeams` control can be configured with the following properties:
 
 | Property                    | Type                                      | Required | Description                                   |
 | --------------------------- | ----------------------------------------- | -------- | --------------------------------------------- |
-| webPartContext              | WebPartContext                            | yes      | The context object of the SPFx loaded webpart |
+| webPartContext              | BaseComponentContext                      | yes      | The context object of the SPFx loaded webpart or customizer |
 | title                       | string                                    | no       | Title of WebPart                              |
 | themeVariant                | IReadonlyTheme                            | no       | themeVariant                                  |
 | enablePersonCardInteraction | boolean                                   | no       | Show Person Card on hover                     |
-| onSelectedChannel           | (teamId:string,channelId:string) => void; | no       | callBack with TeamId and ChannelId Selected   |
+| onSelectedChannel           | (teamsId: string, channelId: string) => void | no       | callBack with TeamId and ChannelId Selected   |
 
 ## MSGraph Permissions required
 

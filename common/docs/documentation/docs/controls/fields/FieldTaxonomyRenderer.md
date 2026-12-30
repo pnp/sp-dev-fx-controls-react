@@ -10,7 +10,7 @@ This control renders terms from Managed Metadata field.
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
@@ -31,6 +31,6 @@ The FieldTaxonomyRenderer component can be configured with the following propert
 | --------- | ------------------- | -------- | ------------------------------------- |
 | cssProps  | React.CSSProperties | no       | CSS styles to apply to the renderer.  |
 | className | ICssInput           | no       | CSS classes to apply to the renderer. |
-| terms     | ITerm[]             | yes      | Managed Metadata terms.               |
+| terms     | ITerm \| ITerm[]    | yes      | Managed Metadata terms.               |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/fields/FieldTaxonomyRenderer)

@@ -12,7 +12,7 @@ Although it is best used with the Fabric UI [DocumentCard control](https://devel
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
@@ -81,9 +81,9 @@ import {
   IDocumentCardPreviewProps,
   DocumentCardLocation,
   DocumentCardType
-} from 'office-ui-fabric-react/lib/DocumentCard';
-import { ImageFit } from 'office-ui-fabric-react/lib/Image';
-import { ISize } from 'office-ui-fabric-react/lib/Utilities';
+} from '@fluentui/react/lib/DocumentCard';
+import { ImageFit } from '@fluentui/react/lib/Image';
+import { ISize } from '@fluentui/react/lib/Utilities';
 
 ...
 
@@ -145,7 +145,7 @@ The grid layout control can be configured with the following properties:
 | ---- | ---- | ---- | ---- |
 | ariaLabel | string | no | The accessible text you wish to display for the grid control. We recommend that you use `"List of content, use right and left arrow keys to navigate, arrow down to access details."`. |
 | items | any[] | yes | The array of items you wish to display. |
-| listProps | IListProps | no | Provides additional list properties to customize the underlying list. |
+| listProps | Partial&lt;IListProps&gt; | no | Provides additional list properties to customize the underlying list. |
 | onRenderGridItem | function | yes | onRenderGridItem handler for the grid layout. Use this handler to specify how you wish to render each grid item |
 | itemPadding | number | no | Gap between items. |
 | itemMinWidth | number | no | Minimum width for each item. |

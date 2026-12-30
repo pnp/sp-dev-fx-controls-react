@@ -18,7 +18,7 @@ Icon picker always opens a new dialog where you can pick an icon. The dialog dis
 
 ## How to use this control
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following module to your component:
 
 ```TypeScript
@@ -51,10 +51,10 @@ The IconPicker component can be configured with the following properties:
 | onCancel | () => void | no | Handler when the panel is closed. |
 | onChange | (iconName: string) => void | no | Handler when the icon selection has been changed. |
 | disabled | boolean | no | Specifies if the picker button is disabled |
-| buttonClassName | boolean | no | If provided, additional class name will be added to the picker button |
-| panelClassName | boolean | no | If provided, additional class name will be added to the picker panel |
+| buttonClassName | string  | no | If provided, additional class name will be added to the picker button |
+| panelClassName | string  | no | If provided, additional class name will be added to the picker panel |
 | currentIcon | string | no | Specifies default selected icon |
-| renderOption | `dialog`, `panel` | no | Specifies how to render list of Icons, Values :  'Panel' or 'Dialog' default value 'Panel' |
+| renderOption | 'panel' \| 'dialog' | no | Specifies how to render the list of icons. Default value `'panel'`                         |
 | useStartsWithSearch | boolean | no | Specifies if we need to use `startsWith` when searching for the icons. |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/IconPicker)

@@ -8,7 +8,7 @@ Here is an example of the control in action:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
@@ -46,7 +46,7 @@ The IFrameDialog component can be configured with the following properties:
 | modalProps | IModalProps | no | Props to be passed through to Modal. |
 | onDismiss | (ev?: React.MouseEvent<HTMLButtonElement>) => any | no | A callback function for when the Dialog is dismissed from the close button or light dismiss. Can also be specified separately in content and modal. |
 | url | string | yes | iframe Url |
-| iframeOnload | iframeOnLoad?: (iframe: any) => {} | no | iframe's onload event handler |
+| iframeOnLoad | (iframe: HTMLIFrameElement) => void | no | iframe's onload event handler |
 | width | string | yes | iframe's width |
 | height | string | yes | iframe's height |
 | allowFullScreen | boolean | no | Specifies if iframe content can be displayed in a full screen |
@@ -56,6 +56,6 @@ The IFrameDialog component can be configured with the following properties:
 | name | string | no | Specifies the name of an iframe |
 | sandbox | string | no | Enables an extra set of restrictions for the content in an iframe |
 | scrolling | string | no | Specifies whether or not to display scrollbars in an iframe |
-| seamless | string | no | When present, it specifies that the iframe should look like it is a part of the containing document (no borders or scrollbars) |
+| seamless | boolean | no | When present, it specifies that the iframe should look like it is a part of the containing document (no borders or scrollbars) |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/IFrameDialog)

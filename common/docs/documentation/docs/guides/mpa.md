@@ -8,13 +8,18 @@ debugging, and troubleshooting.
 
 ## Install prerequisites
 
-Before you start contributing to this project, you will need Node.js. You can use [Node Version Manager](https://github.com/nvm-sh/nvm) or [Node Version Switcher](https://github.com/jasongin/nvs) to switch between different versions of Node.js.
+Before you start contributing to this project, you will need Node.js 22 (22.14.0 or later). You can use [Node Version Manager](https://github.com/nvm-sh/nvm) or [Node Version Switcher](https://github.com/jasongin/nvs) to switch between different versions of Node.js. The repository does not support other Node.js versions, even if SPFx does.
 
-As this project is based on SPFx, it aligns with the following [development compatibility matrix](https://learn.microsoft.com/sharepoint/dev/spfx/compatibility#spfx-development-environment-compatibility):
+## Version compatibility
+
+The table shows which SPFx and Node.js versions you can use in **your solution** with each version of the controls. As this project is based on SPFx, it aligns with the following [development compatibility matrix](https://learn.microsoft.com/sharepoint/dev/spfx/compatibility#spfx-development-environment-compatibility):
 
 | Version | SPFx Version Supported | Node Versions Supported |
 | ------- | ---------------------- | ----------------------- |
-| 4.0.0   | 1.24.1                 | 22                      |
+| 4.0.0   | 1.24.1 or later        | 22, 24, 26              |
+| 3.26.0  | 1.23.2                 | 22                      |
+| 3.25.0  | 1.23.0                 | 22                      |
+| 3.24.0  | 1.22.2                 | 22                      |
 | 3.23.0  | 1.21.1                 | 22                      |
 | 3.22.0  | 1.21.1                 | 22                      |
 | 3.21.0  | 1.21.0                 | 22                      |
@@ -61,12 +66,14 @@ As this project is based on SPFx, it aligns with the following [development comp
 | 1.11.0  | 1.10                   | 8, 10                   |
 
 !!! important
-    Because of this SPFx dependency, SPFx projects that are using PnP React Reusable Controls have to use the exact same version. For example, if your project is using version 1.21.0 of SPFx, the version of PnP Controls has to be version 3.21.0. Otherwise, you'll have to cast SPFx objects to `any` to avoid compatibility mismatch issues.
+    v3 and earlier are built for one exact SPFx version. For example, if your project is using version 1.21.0 of SPFx, the version of PnP Controls has to be version 3.21.0. Otherwise, you'll have to cast SPFx objects to `any` to avoid compatibility mismatch issues.
+
+    v4 uses the SPFx version of your project, so it works with SPFx 1.24.1 and later 1.x versions.
 
 ## Get the local version of the project
 
 - fork this repository
-- clone your fork
+- clone your fork and create a branch from `dev`
 - in the command line, run the following commands:
   - `node common/scripts/install-run-rush.js install` to restore workspace dependencies
   - `node common/scripts/install-run-rush.js rebuild` to build the library and test app
@@ -117,11 +124,15 @@ To update the host component, open the _TestForm_ React component at `apps/contr
 
 ### Documentation
 
-SharePoint Framework React Controls uses [MkDocs](http://www.mkdocs.org) to publish documentation pages. See more information about installing MkDocs on your operating system at <http://www.mkdocs.org/#installation>.
+SharePoint Framework React Controls uses [MkDocs](https://www.mkdocs.org) to publish documentation pages. The site is updated when changes are pushed to the `master` branch.
 
-Also, documentation uses custom MkDocs theme that should be installed as well. See [Material theme for MkDocs](https://squidfunk.github.io/mkdocs-material/). Currently, documentation is working with version 3.1.0.
+The documentation uses version 3.1.0 of the [Material theme for MkDocs](https://squidfunk.github.io/mkdocs-material/). With Python 3 on your machine, this command installs both MkDocs and the theme:
 
-Once you have MkDocs installed on your machine, in the command line:
+```sh
+pip install mkdocs-material==3.1.0
+```
+
+Then, in the command line:
 
 - run `cd ./common/docs/documentation` to change directory to where the manual pages are stored
 - run `mkdocs serve` to start the local web server with MkDocs and view the documentation in the web browser

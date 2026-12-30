@@ -10,7 +10,7 @@ It has **no dependency on any adapter** — it works directly from the SPFx `Web
 
 ## Installation
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - The picker embedded in an **iframe** must authenticate with SharePoint tokens. Declare these delegated permissions in `config/package-solution.json`:
 
 ```jsonc
@@ -30,8 +30,8 @@ It has **no dependency on any adapter** — it works directly from the SPFx `Web
 To use the SPFilePicker Control in your React project, import it as follows:
 
 ```typescript
-import { SPFilePicker } from '@pnp/spfx-controls-react/lib/controls/SPFilePicker';
-import { ISPFilePickerItem } from '@pnp/spfx-controls-react/lib/controls/SPFilePicker';
+import { SPFilePicker } from '@pnp/spfx-controls-react/lib/SPFilePicker';
+import { ISPFilePickerItem } from '@pnp/spfx-controls-react/lib/SPFilePicker';
 ```
 
 ## SPFilePicker Props
@@ -117,7 +117,7 @@ Here’s an example of how to integrate the SPFilePicker Control in a React comp
 ```typescript
 import * as React from 'react';
 import { FluentProvider, webLightTheme } from '@fluentui/react-components';
-import { SPFilePicker, ISPFilePickerItem } from '@pnp/spfx-controls-react/lib/controls/SPFilePicker';
+import { SPFilePicker, ISPFilePickerItem } from '@pnp/spfx-controls-react/lib/SPFilePicker';
 import type { WebPartContext } from '@microsoft/sp-webpart-base';
 
 export const MyComponent: React.FC<{ context: WebPartContext }> = ({ context }) => {
@@ -156,7 +156,7 @@ ReactDom.render(element, this.domElement);
 For a fully custom surface, use the engine hook directly. It handles the `postMessage` handshake, token flow, and command responses; you render the iframe yourself.
 
 ```typescript
-import { useSPFilePicker } from '@pnp/spfx-controls-react/lib/controls/SPFilePicker';
+import { useSPFilePicker } from '@pnp/spfx-controls-react/lib/SPFilePicker';
 
 const { isOpen, isLoading, iframeRef, open, close, markLoaded } = useSPFilePicker({
   context,

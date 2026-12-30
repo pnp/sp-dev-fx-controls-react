@@ -1,73 +1,34 @@
-# sp-dev-fx-controls-react-tests
+# Controls test application
 
-## Summary
+This SPFx solution is used to try the controls from `libraries/spfx-controls-react` in SharePoint and Microsoft Teams. It is not published. The controls come from the local library through the `workspace:*` dependency, not from npm.
 
-Short summary on functionality and used technologies.
+![SPFx version](https://img.shields.io/badge/SPFx-1.24.1-green.svg)
 
-[picture of the solution in action, if possible]
+## What it contains
 
-## Used SharePoint Framework Version
+| Component | Folder |
+| --- | --- |
+| _Controls Test_ web part. Select the controls to show in its property pane | `src/webparts/controlsTest` |
+| Application customizer | `src/extensions/testApp` |
+| Form customizer | `src/extensions/testForm` |
+| Field customizer for the field controls | `src/extensions/ootbFields` |
 
-![version](https://img.shields.io/badge/version-1.24.1-green.svg)
+## Run it
 
-## Applies to
+You need Node.js 22 (22.14.0 or later) and a SharePoint Online development site.
 
-- [SharePoint Framework](https://aka.ms/spfx)
-- [Microsoft 365 tenant](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-developer-tenant)
+1. From the repository root, install the dependencies and build both projects:
 
-> Get your own free development tenant by subscribing to [Microsoft 365 developer program](http://aka.ms/o365devprogram)
+    ```bash
+    node common/scripts/install-run-rush.js install
+    node common/scripts/install-run-rush.js rebuild
+    ```
 
-## Prerequisites
+2. Follow [Run the test application in SharePoint](../../common/docs/documentation/docs/guides/rush.md#run-the-test-application-in-sharepoint) to trust the development certificate and configure your page.
+3. In `apps/controls-tests`, run `npm run start`.
 
-Use Node.js 22.14.0 or later within the Node 22 release line and a SharePoint
-Online development tenant. Dependencies are installed through Rush from the
-repository root; the controls library is linked through `workspace:*`.
-
-## Solution
-
-| Solution    | Author(s)                                               |
-| ----------- | ------------------------------------------------------- |
-| folder name | Author details (name, company, twitter alias with link) |
-
-## Version history
-
-| Version | Date             | Comments        |
-| ------- | ---------------- | --------------- |
-| 1.1     | March 10, 2021   | Update comment  |
-| 1.0     | January 29, 2021 | Initial release |
+See [Minimal Path to Awesome](../../common/docs/documentation/docs/guides/mpa.md#run-the-project-locally) for the debug URLs of the customizers.
 
 ## Disclaimer
 
 **THIS CODE IS PROVIDED _AS IS_ WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, MERCHANTABILITY, OR NON-INFRINGEMENT.**
-
----
-
-## Minimal Path to Awesome
-
-- Clone this repository
-- From the repository root, run `node common/scripts/install-run-rush.js install`.
-- Run `node common/scripts/install-run-rush.js rebuild` to build and package the library and test app in dependency order.
-- Follow the [local development instructions](../../common/docs/documentation/docs/guides/rush.md#run-the-test-application-in-sharepoint) to trust the development certificate and configure your SharePoint development page.
-- Change to `apps/controls-tests` and run `npm run start` (or its alias `npm run serve`) to serve with Heft.
-
-## Features
-
-Description of the extension that expands upon high-level summary above.
-
-This extension illustrates the following concepts:
-
-- topic 1
-- topic 2
-- topic 3
-
-> Notice that better pictures and documentation will increase the sample usage and the value you are providing for others. Thanks for your submissions advance.
-
-> Share your web part with others through Microsoft 365 Patterns and Practices program to get visibility and exposure. More details on the community, open-source projects and other activities from http://aka.ms/m365pnp.
-
-## References
-
-- [Getting started with SharePoint Framework](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-developer-tenant)
-- [Building for Microsoft teams](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/build-for-teams-overview)
-- [Use Microsoft Graph in your solution](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/web-parts/get-started/using-microsoft-graph-apis)
-- [Publish SharePoint Framework applications to the Marketplace](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/publish-to-marketplace-overview)
-- [Microsoft 365 Patterns and Practices](https://aka.ms/m365pnp) - Guidance, tooling, samples and open-source controls for your Microsoft 365 development

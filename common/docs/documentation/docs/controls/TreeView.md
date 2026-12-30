@@ -20,7 +20,7 @@ Here are examples of the control in action:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
@@ -92,10 +92,10 @@ The `TreeView` control can be configured with the following properties:
 |--------------------------------|----------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------|
 | items                          | ITreeItem[]                | yes      | An array of tree items to display. refer [example](#example-of-array-of-tree-items-used-to-render-control-as-in-2nd-screenshot). |
 | defaultExpanded                | boolean                    | no       | Specify if the tree items are displayed as expanded by default (defaults to false).                                                |
-| selectionMode                  | enum                       | no       | Specifies the selection mode of tree view (defaults to Single selection).                                                            |
+| selectionMode                  | TreeViewSelectionMode      | no       | Specifies the selection mode of tree view (defaults to Single selection).                                                            |
 | selectChildrenIfParentSelected | boolean                    | no       | Specifies if the children should be selected when parent item is selected (defaults to false). __Deprecated__: prefer usage of `selectChildrenMode` for more flexibility.                                      |
 | selectChildrenMode | SelectChildrenMode                    | no       | Specifies if the children should be selected when parent item is selected (defaults to None). Flagged enum, values can be combined eg. `SelectChildrenMode.Select \| SelectChildrenMode.Unselect`                                     |
-| showCheckboxes                 | boolean                    | yes      | Specify if the checkboxes should be displayed for selection.                                                                       |
+| showCheckboxes                 | boolean                    | no       | Specify if the checkboxes should be displayed for selection.                                                                       |
 | treeItemActionsDisplayMode     | TreeItemActionsDisplayMode | no       | Specifies the display mode of the tree item actions.                                                                                 |
 | defaultSelectedKeys            | string[]                   | no       | Specifies keys of items to be selected by default.                                                                                   |
 | expandToSelected               | boolean                    | no       | Specifies if the tree view is expanded to display selected nodes.                                                                                   |
@@ -152,7 +152,7 @@ Specifies the list of actions for the tree item.
 | Property             | Type                                 | Required | Description |
 |----------------------|--------------------------------------|----------|----------------------------------------------------------------------------------------------------------------------------|
 | id                   | string                               | yes      | Unique id of the action.                                                                                                   |
-| title                | string                               | yes      | Title of the action.                                                                                                       |
+| title                | string                               | no       | Title of the action.                                                                                                       |
 | iconProps            | IIconProps                           | no       | Name of the icon to be used to display action.                                                                             |
 | hidden               | boolean                              | no       | Specify if the action is hidden. This could be used for instance when you want to invoke the action right after rendering. |
 | invokeActionOnRender | boolean                              | no       | Specifies if you want to invoke the action on render.                                                                      |

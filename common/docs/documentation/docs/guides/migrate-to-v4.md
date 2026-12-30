@@ -1,14 +1,52 @@
-# Migrating to v4
+# Migrating from v3 to v4
 
-This guide describes the PnPjs and Microsoft Graph Toolkit removal and the Fluent UI theme and utility package changes on the v4 development branch. It does not imply that v4 has been released or cover every change from earlier controls versions. The branch requires SPFx 1.24.1 or later (below 2.0.0), React 18 and the supported Node 22 development toolchain.
+v4 moves the controls to SharePoint Framework (SPFx) 1.24.1 and React 18, and removes the PnPjs, Microsoft Graph Toolkit and `@uifabric` dependencies. All v3 controls are still available, and their import paths (`@pnp/spfx-controls-react/lib/...`) have not changed.
+
+This guide compares v4 with v3.26.0. If you are on an earlier v3 version, also read the [release notes](../about/release-notes.md) of the versions in between.
+
+## What you need to change
+
+Most of the work is the SPFx and React upgrade. In the code that uses the controls, check these cases:
+
+| If your solution... | Do this |
+| --- | --- |
+| Uses SPFx 1.23 or earlier, or React 17 | [Upgrade SPFx and React](#upgrade-your-solution). v4 does not support them |
+| Uses `DynamicForm` with `returnListItemInstanceOnSubmit`, or reads the second argument of `onSubmitted` | [Rename the property and use the item reference](#dynamicform-submission) |
+| Imports types from `@pnp/sp` to use them with the controls | [Import them from this library](#public-type-imports) |
+| Imports `@pnp/sp`, `@uifabric/*` or `@microsoft/mgt-*` without listing them in its own `package.json` | [Add the package or switch to the replacement](#dependencies) |
+| Uses `EnhancedThemeProvider`, `VariantThemeProvider` or `@fluentui/react-theme-provider` | [Check the theme changes](#fluent-ui-theme-provider) |
+| Uses `AdaptiveCardHost` inside `EnhancedThemeProvider` | [Check the card's theme](#breaking-changes) |
+| Uses `MyTeams` | [Check the permissions and the person card](#microsoft-graph-toolkit) |
+| Uses custom actions in `ModernTaxonomyPicker`, `TaxonomyPanelContents` or `TaxonomyTree` | [Check the arguments of the update callback](#taxonomy-update-callback) |
+
+## Requirements
+
+| | v3.26.0 | v4 |
+| --- | --- | --- |
+| SPFx | 1.23.2 | 1.24.1 or later, below 2.0.0 |
+| React | 17.0.1 | 18.3.1 or later, below 19.0.0 |
+| `@types/react` | 17.x | 18.2.79 or later, below 19.0.0 |
+| Node.js | 22 | 22 (22.14.0 or later), 24 or 26 |
+
+In v4, SPFx and React are peer dependencies. In v3, they were regular dependencies pinned to exact versions. Your project now decides which SPFx and React versions are used.
+
+## Upgrade your solution
+
+1. Upgrade your project to SPFx 1.24.1 or later. The [CLI for Microsoft 365](https://pnp.github.io/cli-microsoft365/cmd/spfx/project/project-upgrade) generates a report with the changes to make: `npx -p @pnp/cli-microsoft365@latest m365 spfx project upgrade --toVersion 1.24.1 --output md`
+2. Move your code to React 18. Follow [Upgrade to React 18 in SharePoint Framework 1.24](https://learn.microsoft.com/sharepoint/dev/spfx/react-18-upgrade), which explains how to replace `ReactDom.render` with `createRoot`.
+3. Install v4 of the controls: `npm install @pnp/spfx-controls-react@4 --save --save-exact`
+4. Go through the table in [What you need to change](#what-you-need-to-change).
+5. Build the solution, then test the controls you use on a SharePoint page.
+
+You don't need to change the `ControlStrings` entry in `config/config.json` or your telemetry opt-out code.
 
 ## Dependencies
 
-The controls no longer require `@pnp/sp`, `@pnp/common` or `@pnp/odata`. Requests use SPFx HTTP clients. Do not install PnPjs solely for these controls. Applications that use PnPjs themselves may keep their own dependency at their chosen version.
+The controls no longer require `@pnp/sp`, `@pnp/common` or `@pnp/odata`. Requests use the SPFx HTTP clients. If your own code uses PnPjs, keep it in your `package.json` at the version you choose.
 
-All controls remain available, including DynamicForm, ModernTaxonomyPicker and classic TaxonomyPicker. `@pnp/telemetry-js` is separate from PnPjs and remains unchanged, including its opt-out mechanism.
+`@pnp/telemetry-js` is separate from PnPjs and has not changed.
 
-The controls also no longer depend on `@fluentui/react-theme-provider`, `@uifabric/icons`, `@uifabric/react-hooks` or `@uifabric/utilities`. These packages only support React 17 and earlier. The controls use their Fluent UI v8 equivalents instead. If your code imports one of the removed packages without listing it in your own `package.json`, switch to the replacement:
+The controls also no longer depend on `@fluentui/react-theme-provider`, `@uifabric/icons`, `@uifabric/react-hooks` or `@uifabric/utilities`. These packages only support React 17 and earlier. If your code imports one of them without listing it in your own `package.json`, switch to the replacement:
 
 | Previous import | Replacement |
 | --- | --- |
@@ -67,32 +105,29 @@ The controls no longer depend on `@microsoft/mgt-react` and `@microsoft/mgt-spfx
 
 ## Public type imports
 
-Import the control's data contracts from the controls library instead of PnPjs:
+Import the types used by the controls from this library instead of PnPjs:
 
 | Previous import | Replacement |
 | --- | --- |
 | `ITermInfo`, `ITermSetInfo`, `ITermStoreInfo` from `@pnp/sp/taxonomy` | `@pnp/spfx-controls-react/lib/ModernTaxonomyPicker` |
 | `IFileInfo` from `@pnp/sp/files` | `@pnp/spfx-controls-react/lib/Common` |
 | `ISiteUserInfo`, `IFieldInfo`, `INavNodeInfo`, `IInstalledLanguageInfo`, `ChoiceFieldFormatType` | `@pnp/spfx-controls-react/lib/Common` |
-| DynamicForm callback's PnPjs `IItem` | `IDynamicFormItemReference` from `@pnp/spfx-controls-react/lib/DynamicForm` |
+| `IItem` in the `DynamicForm` callback | `IDynamicFormItemReference` from `@pnp/spfx-controls-react/lib/DynamicForm` |
 
-Taxonomy data retains the SharePoint response shape, including parent, children count and tagging metadata. These objects are data, not queryable SDK instances.
+These types only describe the data that SharePoint returns. The objects have no PnPjs methods.
 
-The library-owned `ISiteUserInfo` retains SharePoint's `IsShareByEmailGuestUser`
-boolean, alongside `IsEmailAuthenticationGuestUser`; consumers can keep reading
-both properties after updating the type import.
+### Taxonomy update callback
 
-All three taxonomy action-renderer interfaces use `TaxonomyTreeUpdateCallback`:
-`(newTerms, parents, updatedTerms, deletedTerms)`. Direct `TaxonomyPanelContents`
-consumers must not interpret the second argument as updated terms or the third
-as deleted terms; its earlier declaration omitted the parents argument.
+The action renderers of `ModernTaxonomyPicker`, `TaxonomyPanelContents` and `TaxonomyTree` now share one callback type, `TaxonomyTreeUpdateCallback`. Its arguments are `(newTerms, parents, updatedTerms, deletedTerms)`.
+
+If you use `TaxonomyPanelContents` directly, check your code. Its v3 type declaration left out the `parents` argument, so the second argument is not the updated terms and the third is not the deleted terms. See [custom actions](../controls/ModernTaxonomyPicker.md#custom-actions-without-pnpjs) for an example.
 
 ## DynamicForm submission
 
-Previously, the callback could receive a live PnPjs item:
+In v3, `onSubmitted` could receive a PnPjs item. In v4, it receives a plain reference to the saved item, and `returnListItemInstanceOnSubmit` is renamed to `returnListItemReferenceOnSubmit`.
 
 ```tsx
-// Before migration
+// Before
 <DynamicForm
   context={context}
   listId={listId}
@@ -101,9 +136,8 @@ Previously, the callback could receive a live PnPjs item:
 />
 ```
 
-Use the saved data directly:
-
 ```tsx
+// After
 import { DynamicForm, IDynamicFormItemReference } from "@pnp/spfx-controls-react/lib/DynamicForm";
 
 <DynamicForm
@@ -117,49 +151,66 @@ import { DynamicForm, IDynamicFormItemReference } from "@pnp/spfx-controls-react
 />
 ```
 
-Rename `returnListItemInstanceOnSubmit` to `returnListItemReferenceOnSubmit`. It still defaults to `true`; `false` omits the second argument. The reference has no `.get()`, `.update()` or other SDK methods. Consumers that need them can construct their own SDK object from the reference.
+The property still defaults to `true`; `false` omits the second argument. The reference has no `.get()`, `.update()` or other methods. If you need them, create your own PnPjs item from the reference. The same callback applies to items, uploaded documents, folders and document sets.
 
-The same callback contract applies to item creation/update, uploaded documents, folders and document sets. A follow-up read supplies saved data and the current ETag. If a resource has already been persisted but a later step fails, `onSubmitError` receives an error with `saveCommitted: true` and `itemReference`; do not automatically submit the create operation again.
+### Handling errors
 
-For incomplete uploads or metadata updates, `partialCommit: true` and `failedPhase` (`identify`, `upload` or `metadata`) distinguish partial persistence from a fully saved item whose final `read` failed. The error reference includes the server-relative path when known; `listItemId` can be absent if identification itself failed. Successful callbacks are invoked once, and callback errors do not trigger a write retry.
+If `onSubmitError` receives a `DynamicFormSaveError`, **something was already saved before the error happened**. Do not submit a create operation again, because that can create a duplicate. Other errors mean that the form got no confirmation that anything was saved.
 
-If `onSubmitted` throws or its promise rejects after a successful save,
-`onSubmitError` receives a `DynamicFormSaveError` with `saveCommitted: true`,
-`partialCommit: false` and `failedPhase: "callback"`. Its `itemReference` retains
-the saved item identity and ETag, even when `returnListItemReferenceOnSubmit` is
-false, and `originalError` contains the callback failure. Do not retry the write
-to recover from a consumer callback failure.
+```tsx
+import { DynamicForm, DynamicFormSaveError } from "@pnp/spfx-controls-react/lib/DynamicForm";
 
-Both values of `useModernTaxonomyPicker` remain supported. Existing field overrides, validation, formatting, images, attachments, file selection and taxonomy fields are retained. File uploads retain the existing 10 MB chunk and overwrite defaults. Encoded folder paths remain supported and are decoded once; actual path case is preserved. Changing the web, list or item invalidates pending work so it cannot write to or update the replacement form.
+<DynamicForm
+  context={context}
+  listId={listId}
+  onSubmitError={(data, error) => {
+    if (error instanceof DynamicFormSaveError) {
+      console.warn(`Saved, but the ${error.failedPhase} step failed`, error.itemReference);
+    } else {
+      console.error("The form was not saved", error);
+    }
+  }}
+/>
+```
 
-Submission is locked before asynchronous validation, so repeated clicks cannot
-start duplicate saves. Cancelled, rejected and failed submissions release that
-lock. Each form load captures its own services, web and props; obsolete loads stop
-between asynchronous phases instead of issuing requests against a replacement
-target.
+`DynamicFormSaveError` has these properties:
 
-Changing targets also clears the previous field values, selected file, content
-type, ETag, validation state and formatting. Submission stays blocked until the
-replacement form has loaded successfully; a failed reload cannot submit old
-values to the new target.
+| Property | Meaning |
+| --- | --- |
+| `partialCommit` | `true` if the save is incomplete, for example because the file was created but its metadata was not updated |
+| `failedPhase` | The step that failed: `identify`, `upload`, `metadata`, `read` or `callback`. `callback` means that your `onSubmitted` handler threw an error or rejected |
+| `itemReference` | The saved item. `listItemId` is missing if the item could not be identified |
+| `originalError` | The error that caused the failure |
+
+### Other behavior changes
+
+- Repeated clicks can't start a second save. The form can be submitted again after a submission is canceled or fails.
+- Changing the web, list or item clears the previous values and cancels pending work. Submission stays blocked until the new form is loaded.
+
+Field overrides, validation, custom formatting, attachments, file selection and both values of `useModernTaxonomyPicker` are still supported.
 
 ## Request behavior and support
 
-The replacement transport applies to the migrated PnPjs request paths, not every pre-existing request made anywhere in the library:
+These rules apply to the requests that used PnPjs in v3. Other requests in the library have not changed.
 
-- Up to seven application-level attempts, including the initial request. Missing/invalid `Retry-After` uses exponential delays starting at 100 ms; valid seconds or HTTP-date values are honored.
-- Explicit throttling responses can be retried. Reads and known replay-safe operations also handle transient 503/504 responses. Creates, conditional updates and upload finalization are not blindly repeated after an uncertain response.
-- Permission, validation and ETag conflict errors are surfaced rather than repeatedly retried. The existing folder/document-set metadata-update conflict policy permits up to three 100 ms retries, within the request's overall budget.
-- Batch results are correlated by MIME `Content-ID`, not response position. Successful user resolutions retain the order of the requested distinct login names, and only eligible failed entries are retried. Missing, duplicate or unknown response IDs are reported rather than guessed. SharePoint changesets are not transactions.
-- Digest acquisition has the same status-aware retry handling, with per-client/web in-memory caching and expiration. Credentials/digests are not stored persistently.
-- List-item entity type names retain a five-day local-storage cache. This caches metadata, not list-item data. Blocked storage is reported and does not prevent the request.
+- A request is sent up to seven times, including the first attempt. The delay follows the `Retry-After` header, or grows exponentially from 100 ms if there is none.
+- Throttled requests are retried. Reads and other operations that are safe to repeat are also retried after a 503 or 504 response. Creates, conditional updates and the last step of an upload are not repeated when the outcome is unknown.
+- Permission, validation and ETag conflict errors are reported without repeated retries, except for up to three quick retries when the metadata of a folder or document set is updated.
+- In batches, only failed entries that are safe to repeat are retried.
+- Request digests are kept in memory only. List item entity type names are cached in local storage for five days.
 
-SPFx handles browser credentials and its own authentication recovery. Seven attempts is an application retry limit, not a guarantee about every authentication-related wire request inside SPFx. Retry/cache settings are internal, not new public control props.
+The retry and cache settings can't be configured.
 
-## Taxonomy endpoint caveat
+## Taxonomy endpoints
 
-ModernTaxonomyPicker continues using SharePoint `/_api/v2.1/termstore`, including `searchTerm`, `getLegacyChildren` and parent expansion. Classic TaxonomyPicker retains its existing ProcessQuery/internal-suggestions implementation.
+`ModernTaxonomyPicker` uses the SharePoint `/_api/v2.1/termstore` endpoints and `TaxonomyPicker` uses `ProcessQuery`, as in v3. The pickers themselves need no Microsoft Graph permissions. The documented Microsoft Graph API does not provide everything the pickers need, so they do not use it.
 
-These APIs are intentionally retained to preserve behavior that the documented Graph term model does not fully expose. Undocumented endpoints have no public compatibility guarantee. No Graph-only fallback fabricates tagging availability or silently removes functionality. Existing SharePoint-backed taxonomy reads introduce no new Graph consent requirement; consumer-provided Graph actions still require their own permissions.
+Some of these endpoints are not documented and Microsoft can change them. If a picker fails, [report an issue](https://github.com/pnp/sp-dev-fx-controls-react/issues) with the HTTP status, the correlation ID and the operation that failed. Do not include tokens, request digests or personal data.
 
-Live behavior must be verified in a suitable SharePoint tenant; mocked tests alone cannot establish endpoint compatibility. When reporting a failure, include the HTTP status, request/correlation ID where available, and which operation failed. Do not publish digests, tokens, personal data or full sensitive request payloads.
+## Need help?
+
+If something in this guide is missing or wrong, [create an issue](https://github.com/pnp/sp-dev-fx-controls-react/issues).
+
+Do you have a fork or an open pull request based on the v3 code? See [moving v3 changes to the new layout](./contributing.md#moving-v3-changes-to-the-new-layout).
+
+![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/guides/MigrateToV4)

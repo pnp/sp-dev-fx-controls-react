@@ -12,7 +12,7 @@ Here is an example of the control:
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the control into your component:
 
 ```TypeScript
@@ -68,5 +68,6 @@ The `ListItemPicker` control can be configured with the following properties:
 | label                    | string                 | no       | Specifies the text describing the ListItemPicker.                                                            |
 | enableDefaultSuggestions | boolean                | no       | Enable default suggestions. All options are displayed by default when clicking on the control.               |
 | itemsQueryCountLimit     | number                 | no       | Number of items to display in a lookup field                                                                 |
+| styles | IBasePickerStyles | no | Styles to apply to the picker. |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/ListItemPicker)

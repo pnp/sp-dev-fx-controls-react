@@ -1,12 +1,5 @@
 # People Picker
 
-The v4 migration removes PnPjs from the remaining user-resolution path. Graph
-group-member suggestions retain successful SharePoint user resolutions when
-other batch entries fail; failures are logged and eligible failed entries are
-retried. Persona IDs are strings, including ensured numeric SharePoint IDs.
-See [request behavior](../guides/migrate-to-v4.md#request-behavior-and-support);
-this does not change every existing Graph/people-search request's retry policy.
-
 This control renders a People picker field which can be used to select one or more users from a SharePoint group or site. The control can be configured as mandatory. It will show a custom error message if field is empty.
 
 - Empty People Picker control with error message and tooltip:
@@ -23,7 +16,7 @@ This control renders a People picker field which can be used to select one or mo
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```typescript
@@ -49,7 +42,6 @@ const peoplePickerContext: IPeoplePickerContext = {
     disabled={true}
     searchTextLimit={5}
     onChange={this._getPeoplePickerItems}
-    showHiddenInUI={false}
     principalTypes={[PrincipalType.User]}
     resolveDelay={1000} />
 ```
@@ -69,6 +61,10 @@ Sometimes, depending on how your organization is configured regarding users and 
 ## Enable external users search
 
 To enable external users search, the `allowUnvalidated` property must be set to `true`. Behind the scenes, it will include returned values from search with `EntityData.PrincipalType` set to `UNVALIDATED_EMAIL_ADDRESS`.
+
+## User resolution
+
+When `groupId` is the ID of a Microsoft 365 group, the control resolves the group members to site users in batches. If some of them can't be resolved, the control logs the errors, retries the requests that can be retried, and keeps the users that were resolved. The `id` of a returned persona is always a string, including numeric SharePoint user IDs. See [request behavior](../guides/migrate-to-v4.md#request-behavior-and-support).
 
 ## Implementation
 
@@ -103,6 +99,8 @@ The People picker control can be configured with the following properties:
 | styles | Partial&lt;IBasePickerStyles&gt; | no | Styles to apply on control | |
 | searchTextLimit | number | no | Specifies the minimum character count needed to begin retrieving search results. | 2 |
 | useSubstrateSearch | boolean | no | When `true`, performs a wider search using Microsoft 365 Substrate. | false |
+| validateOnFocusOut | boolean | no | When `true`, the control also validates its value when it loses focus. | false |
+| resultFilter | (result: IPersonaProps[]) => IPersonaProps[] | no | Filters the search results before they are shown, for example to show only users from a specific domain. | |
 
 Enum `PrincipalType`
 

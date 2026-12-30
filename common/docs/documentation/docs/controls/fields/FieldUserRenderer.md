@@ -13,7 +13,7 @@ This control renders each referenced user/group as a link on a separate line. Ho
 
 ## How to use this control in your solutions
 
-- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../#getting-started) page for more information about installing the dependency.
+- Check that you installed the `@pnp/spfx-controls-react` dependency. Check out the [getting started](../../index.md#getting-started) page for more information about installing the dependency.
 - Import the following modules to your component:
 
 ```TypeScript
@@ -34,7 +34,7 @@ The FieldUserRenderer component can be configured with the following properties:
 | --------- | ------------------- | -------- | -------------------------------------------------------------------------------------------------------------- |
 | cssProps  | React.CSSProperties | no       | CSS styles to apply to the renderer.                                                                           |
 | className | ICssInput           | no       | CSS classes to apply to the renderer.                                                                          |
-| users     | IPrincipal          | no       | Users/groups to be displayed as they appear in `event.fieldValue` for Field Customizer's `onRenderCell` event. |
+| users     | IPrincipal[]        | no       | Users/groups to be displayed as they appear in `event.fieldValue` for Field Customizer's `onRenderCell` event. |
 | context   | IContext            | yes      | SPFx context.                                                                                                  |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-controls-react/wiki/controls/fields/FieldUserRenderer)
